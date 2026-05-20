@@ -1,0 +1,43 @@
+<article itemscope itemtype="https://schema.org/BlogPosting">
+
+  <!-- Image -->
+  {{#post.hasImage}}
+  <div class="mb-8" itemprop="image" itemscope itemtype="https://schema.org/ImageObject">
+    <img ix-src="{{post.image}}?fit=crop&ar=9:5&h=800" ix-sizes="auto" loading="lazy" alt="{{post.title}}" itemprop="image" class="w-full h-full object-contain object-center rounded{{settings.rounded_corners}}" />
+    <meta itemprop="url" content="{{post.image}}" />
+    <meta itemprop="width" content="500" />
+    <meta itemprop="height" content="500" />
+  </div>
+  {{/post.hasImage}}
+
+  <!-- Title -->
+  <div class="max-w-3xl mx-auto">
+    <h1 itemprop="headline" class="mb-4 font-heading text-center text-h1">
+      {{post.title}}
+    </h1>
+  </div>
+
+  <!-- Author and date -->
+  <p class="text-center text-primary mb-8">
+    <meta itemprop="datePublished dateModified" content="{{post.date}}">
+    <span>{{post.date_pretty}}</span> &ndash; <span itemprop="author">{{post.author}}</span>
+  </p>
+
+  <!-- Publisher -->
+  <div itemprop="publisher" itemscope itemtype="https://schema.org/Organization">
+    <div itemprop="logo" itemscope itemtype="https://schema.org/ImageObject">
+      <meta itemprop="url" content="{{#assets}}logo.png{{/assets}}">
+      <meta itemprop="width" content="150">
+      <meta itemprop="height" content="150">
+    </div>
+    <meta itemprop="name" content="{{shop.name}}">
+  </div>
+
+  <!-- Content -->
+  <div itemprop="articleBody" class="max-w-3xl mx-auto">
+    <div class="applyTailwindClasses">
+      {{{post.content}}}
+    </div>
+  </div>
+
+</article>

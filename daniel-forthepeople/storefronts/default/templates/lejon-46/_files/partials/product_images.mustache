@@ -1,0 +1,142 @@
+<div class="images-wrapper flex flex-col w-full md:w-7/12 mb-8 md:mb-0">
+
+  <!-- Ribbon container -->
+  <div class="relative z-10" data-qb-selector="product-apps-ribbon" data-product-id="{{product.id}}"></div>
+  
+
+  <!-- Slider main container -->
+  <div class="relative w-full mx-auto overflow-hidden rounded{{settings.rounded_corners}} swiper products-swiper-main group">
+    <div class="swiper-wrapper" id="products-photo-gallery">
+
+      {{#product.images}}
+      <div data-image-id="{{image_id}}" class="swiper-slide flex text-center justify-center items-center">
+        <link itemprop="image" href="{{image}}">
+        
+        <a href="{{image}}?auto=format" class="fullscreen block w-full h-full mx-auto cursor-zoom-in" aria-label="Fullscreen" data-pswp-width="1200" data-pswp-height="1200">
+          <img loading="lazy" ix-src="{{image}}" ix-sizes="auto" class="block w-full h-full mx-auto object-center object-contain" alt="{{product.title}}">
+        </a>
+        
+        <div class="swiper-lazy-preloader block w-16 h-16 border-8 border-primary -mt-8 -ml-8" style="border-bottom-color: transparent"></div>
+
+      </div>
+      {{/product.images}}
+
+    </div>
+
+    <!-- Navigation -->
+    {{#product.images.1}}
+    <div class="md:opacity-0 group-hover:opacity-100 swiper-button-next block text-body transition duration-default hover:text-primary focus:outline-none h-auto w-auto z-10">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-12 h-12">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+      </svg>
+    </div>
+    <div class="md:opacity-0 group-hover:opacity-100 swiper-button-prev block text-body transition duration-default hover:text-primary focus:outline-none h-auto w-auto z-10">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-12 h-12">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+      </svg>
+    </div>
+    {{/product.images.1}}
+
+  </div>
+
+  <!-- Slider thumbnails -->
+  {{#var_if}}{{#product.images.1}}true{{/product.images.1}}=true=hidden md:block!hidden|save:hide_thumbnails{{/var_if}}
+  {{#product.images.1}}
+  <div class="mt-4 {{#var_get}}hide_thumbnails{{/var_get}}">
+    <div class="relative overflow-hidden w-full mx-auto h-32 box-border swiper products-swiper-thumbs group">
+      <div class="swiper-wrapper">
+        
+        {{#product.images}}
+        <div class="swiper-slide cursor-pointer h-full w-1/4 overflow-hidden rounded{{settings.rounded_corners}}">
+          <img loading="lazy" ix-src="{{image}}?w=320&h=320" class="h-full w-full mx-auto {{#settings.productpage_thumbnails_crop}}object-cover{{/settings.productpage_thumbnails_crop}}{{^settings.productpage_thumbnails_crop}}object-contain{{/settings.productpage_thumbnails_crop}} object-center" alt="Image">
+        </div>
+        {{/product.images}}
+
+      </div>
+
+      <!-- Navigation -->
+      {{#product.images.1}}
+      <div class="md:opacity-0 group-hover:opacity-100 swiper-button-next block text-body transition duration-default hover:text-primary  focus:outline-none h-auto w-auto z-10">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+        </svg>
+      </div>
+      <div class="md:opacity-0 group-hover:opacity-100 swiper-button-prev block text-body transition duration-default hover:text-primary focus:outline-none h-auto w-auto z-10">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+        </svg>
+      </div>
+      {{/product.images.1}}
+
+    </div>
+  </div>
+  {{/product.images.1}}
+
+</div>
+
+<!-- Initialize Swiper -->
+<script>
+let swiperMain, swiperThumbs, fullscreenLightbox;
+
+  document.addEventListener('DOMContentLoaded', () => {
+
+    // Thumbnails
+    {{#product.images.1}}
+    swiperThumbs = new Swiper(".products-swiper-thumbs", {
+      slidesPerView: 'auto',
+      spaceBetween: 15,
+      slideToClickedSlide: true,
+      watchSlidesProgress: true,
+      navigation: {
+        nextEl: ".swiper-button-next",
+        prevEl: ".swiper-button-prev",
+      },
+    })
+    {{/product.images.1}}
+
+    // Main
+    swiperMain = new Swiper(".products-swiper-main", {
+      loop: true,
+      slidesPerView: 1,
+      autoHeight: true,
+      navigation: {
+        nextEl: ".swiper-button-next",
+        prevEl: ".swiper-button-prev",
+      },
+      {{#product.images.1}}
+      thumbs: {
+        swiper: swiperThumbs,
+      },
+      {{/product.images.1}}
+      keyboard: {
+        enabled: true,
+        onlyInViewport: false,
+      }
+    })
+
+  })
+</script>
+
+<!-- Photoswipe -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    fullscreenLightbox = new PhotoSwipeLightbox({
+      gallery: '#products-photo-gallery',
+      children: '.fullscreen',
+      
+      showHideAnimationType: 'fade',
+      showAnimationDuration: 500,
+      hideAnimationDuration: 500,
+      
+      bgOpacity: 0.95,
+      pswpModule: PhotoSwipe
+    });
+
+    // Sync sliders
+    fullscreenLightbox.on('contentActivate', ({content}) => {
+      swiperMain.slideTo(content.index);
+    });
+
+    fullscreenLightbox.init();
+  })
+</script>

@@ -1,0 +1,15 @@
+{{#is_sideseparator}}
+<div data-qb-element="sideseparator" class="sidebar-separator {{element.size}}">
+  <div class="relative">
+    {{#element.text}}
+    <div class="{{element.separator_position}} text-sm font-medium text-gray-600 py-2">
+      {{#lang}}{{element.text}}{{/lang}}
+    </div>
+    {{/element.text}}
+    {{^element.text}}
+    <hr class="border-gray-200 {{element.type}}" />
+    {{/element.text}}
+  </div>
+</div>
+{{/is_sideseparator}}
+

@@ -1,0 +1,612 @@
+<div
+  itemscope itemtype="https://schema.org/Product"
+  data-qb-area="product"
+  data-qb-selector="product"
+  data-product-id="{{product.id}}"
+  x-data="productData({
+    productID: '{{product.id}}',
+    available: {{#product.soldOut}}false{{/product.soldOut}}{{^product.soldOut}}true{{/product.soldOut}},
+    quantity: '{{product.stock}}',
+    sku: '{{product.sku}}',
+    productImages: [{{#product.images}}'{{image}}',{{/product.images}}],
+    price: '{{^user.logged_out_hide_prices}}{{product.price}}{{/user.logged_out_hide_prices}}',
+    before_price: '{{^user.logged_out_hide_prices}}{{product.before_price}}{{/user.logged_out_hide_prices}}',
+    options:
+    {{#product.hasOptions}}
+      [
+      {{#product.options}}
+        {
+          id: '{{option_id}}',
+          title: '{{option_title}}',
+          values: [
+            {{#option_values}}
+              {
+                id: '{{id}}',
+                title: `{{name}}`,
+                image_id: '{{image_id}}',
+              },
+            {{/option_values}}
+          ]
+        },
+      {{/product.options}}
+      ]
+    {{/product.hasOptions}}
+    {{^product.hasOptions}}
+      null
+    {{/product.hasOptions}},
+    images: [{{#product.images}}
+      {
+        id: '{{image_id}}',
+        image: '{{image}}',
+      },
+    {{/product.images}}]    
+  })"
+  itemscope itemtype="https://schema.org/Product"
+>
+
+  <section class="py-16">
+    <div class="container mx-auto">
+      <div class="flex gap-size-2 flex-wrap md:flex-nowrap">
+        
+        <!-- Product images -->
+        {{>product_images}}
+
+        <div class="w-full md:w-5/12">
+          <div class="mb-10 text-{{settings.productpage_text_alignment}}">
+            <div class="flex items-center justify-between"></div>
+            
+            <!-- Structured data -->
+            <div itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+              <meta itemprop="price" content="{{^user.logged_out_hide_prices}}{{product.price_raw}}{{/user.logged_out_hide_prices}}">
+              <meta itemprop="itemCondition" content="https://schema.org/NewCondition">
+              <meta itemprop="priceCurrency" content="{{product.currency}}">
+              <link itemprop="availability" href="{{#product.soldOut}}https://schema.org/OutOfStock{{/product.soldOut}}{{^product.soldOut}}https://schema.org/InStock{{/product.soldOut}}">
+              <meta itemprop="url" content="{{url_current}}">
+            </div>
+
+            <meta itemprop="sku" content="{{product.sku}}">
+            {{#product.supplier_sku}}
+            <meta itemprop="mpn" content="{{product.supplier_sku}}">
+            {{/product.supplier_sku}}
+            {{#product.supplier_name}}
+            <meta itemprop="brand" content="{{product.supplier_name}}">
+            {{/product.supplier_name}}
+
+            <!-- Product title -->
+            <h1 itemprop="name" class="font-heading text-h1">{{product.title}}</h1>
+
+            <!-- Product price -->
+            <div class="block mt-4 mb-8">
+              <hr class="border-foreground opacity-10 mb-4">
+
+              <div class="flex justify-between items-center">
+
+                {{^user.logged_out_hide_prices}}
+                <div class="flex-1 text-{{settings.productpage_text_alignment}}" data-qb-selector="product-price-container">
+
+                  <!-- Current price -->
+                  <span x-text="variant?.price" class="text-h2 {{#product.has_before_price}}text-discounted-price{{/product.has_before_price}}{{^product.has_before_price}}text-accent{{/product.has_before_price}}">&nbsp;</span>
+
+                  <!-- Before price -->
+                  {{#product.has_before_price}}
+                  <span class="text-h4 line-through opacity-30 ml-2" x-text="variant?.before_price"></span>
+                  {{/product.has_before_price}}
+
+                </div>
+                {{/user.logged_out_hide_prices}}
+
+                <!-- Reviews summary -->
+                {{#shop.app.productreviews}}
+                <a href="#reviews">
+                  <span class="flex h-8 items-center justify-{{settings.productpage_text_alignment}} hidden-empty reviews-total" data-qb-selector="product-apps-reviews-total"></span>
+                </a>
+                {{/shop.app.productreviews}}
+            
+              </div>
+
+              <hr class="border-foreground opacity-10 mt-4">
+            </div>
+
+            <!-- Product description (short) -->
+            {{#settings.productpage_show_shortdesc}}
+            {{#var_if}}{{settings.productpage_text_alignment}}=center=text-{{settings.productpage_text_alignment}} max-w-md mx-auto|save:description_spacing{{/var_if}}
+            <p data-qb-setting="productpage_show_shortdesc" class="opacity-70 {{#var_get}}description_spacing{{/var_get}}" itemprop="description" content="{{seo.description}}">{{{seo.description}}}</p>
+            {{/settings.productpage_show_shortdesc}}
+
+          </div>
+
+          <!-- Variants and CTA container -->
+          <div class="bg-card shadow-default rounded{{settings.rounded_corners}} {{#settings.card_text_padding}}px-{{settings.card_text_padding}} py-{{settings.card_text_padding}}{{/settings.card_text_padding}} mb-6">
+        <div class="mx-auto">
+
+          <template x-if="options && outOfStock === false">
+            <template x-for="option in options">
+          
+          <!-- Component -->
+          <div class="mt-6 mb-4">
+            
+            <!-- Label -->
+            <div class="flex items-center gap-size mb-2">
+              <span class="font-semibold" x-text="option.title"></span>
+
+              <template x-if="['color', 'image'].includes(option.type)">
+            <span 
+              class="font-bold text-primary"
+              x-text="option.values.find(o => o.id === option.selected)?.title"></span>
+              </template>
+            </div>
+
+            <!-- Button -->
+            <template x-if="option.type === 'button'">
+              <div class="flex flex-wrap gap-size">
+            <template x-for="value in option.values">
+              <div>
+                <input 
+              type="radio" 
+              name="variant" 
+              :value="value.id" 
+              :id="`radio-${option.id}-${value.id}`" 
+              x-model="option.selected" 
+              class="hidden">
+                <label 
+                :for="`radio-${option.id}-${value.id}`"
+                class="relative input-py input-px cursor-pointer bg-card overflow-hidden block text-center text-sm border input-rounding"
+                :class="value.id === option.selected ? 'button-text-primary bg-primary border-primary' : 'border-foreground hover:border-primary'"
+              >
+                <span x-text="value.title"></span>
+                </label>
+              </div>
+            </template>
+              </div>
+            </template>
+
+            <!-- Image -->
+            <template x-if="option.type === 'image'">
+              <div class="flex flex-wrap gap-size">
+            <template x-for="value in option.values">
+              <div class="w-1/5 sm:w-1/5 max-h-48">
+                <input 
+              type="radio" 
+              name="variant" 
+              :value="value.id" 
+              :id="`radio-${option.id}-${value.id}`" 
+              x-model="option.selected" 
+              class="hidden"
+                >
+                <label 
+                :for="`radio-${option.id}-${value.id}`"
+                class="relative h-full overflow-hidden block text-center font-bold font-heading border cursor-pointer input-rounding"
+                :class="value.id === option.selected ? 'text-primary border-primary opacity-100' : 'opacity-50 text-gray-600 hover:border-primary'"
+              >
+              <img class="object-cover w-full h-full" :ix-src="value.image" ix-sizes="auto" alt="">
+                </label>
+              </div>
+            </template>
+              </div>
+            </template>
+
+            <!-- Color -->
+            <template x-if="option.type === 'color'">
+              <div class="flex flex-wrap gap-size">
+            <template x-for="value in option.values">
+              <div class="w-8 h-8">
+                <input 
+                              type="radio" 
+                              name="variant" 
+                              :value="value.id" 
+                              :id="`radio-${option.id}-${value.id}`" 
+                              x-model="option.selected" 
+              class="hidden"
+                >
+                <label 
+                              :for="`radio-${option.id}-${value.id}`"
+                              class="w-8 h-8 -m-0.5 relative p-0.5 rounded-full flex items-center justify-center cursor-pointer"
+                              :class="value.id === option.selected ? `ring-1 ring-offset-2 ring-primary` : ''"
+                              :style="`background-color: ${value.color}`"
+              >
+                </label>
+              </div>
+            </template>
+              </div>
+            </template>
+
+            <!-- Select -->
+            <template x-if="option.type === 'select'">
+              <select
+              class="appearance-none cursor-pointer input-bg input-text input-py input-px pr-10 input-border input-rounding block w-full"
+              x-model="option.selected"
+            >
+              <template x-for="value in option.values">
+            <option 
+              :value="value.id" 
+              x-text="value.title"
+              x-bind:selected="value.id === option.selected"
+            ></option>
+              </template>
+            </select>
+            </template>
+          </div>
+            </template>
+          </template>
+          
+          <!-- Product property fields (default container) -->
+          <div class="qs-cart"></div>
+
+          <!-- Pre-order box container -->
+          <template x-if="variant?.available && variant?.preorder > 0 && preOrderSettings.info_display_type == 'box'">
+            <div data-qb-selector="product-apps-preorder-box" class="block product-current-stock-status py-2 px-4 rounded mb-4 bg-gray-500 bg-opacity-10 text-info text-center text-sm">&nbsp;</div>
+          </template>
+
+          <!-- Show stock availability status -->
+          <div x-data="{outOfStockStatus:'{{settings.productpage_show_stockstatus}}'}">
+            <template x-if="outOfStockStatus != 'hidden'">
+          <div data-qb-setting="productpage_show_stockstatus" class="text-center">
+
+            <!-- Available -->
+            <template x-if="variant?.available && outOfStockStatus == 'show'">
+              
+            <div class="block py-2 px-4 rounded mb-4 bg-green-500 bg-opacity-10 text-green-600 text-center text-sm">
+              <span x-text="'{{settings.productpage_txt_instock}}'" class="product-current-stock-status"></span>
+              {{#settings.productpage_show_stockqty}}
+              <span class="ml-1 opacity-50"><span x-text="(variant.qty > 0) ? ' (' + variant.qty + ' {{#lang}}pc{{/lang}})' : ''"></span></span>
+              {{/settings.productpage_show_stockqty}}
+            </div>
+            </template>
+
+            <!-- Not available -->
+            <template x-if="!variant?.available">
+              <span x-text="(options.length == 0) ? '{{settings.productpage_text_outofstock}}' : '{{settings.productpage_text_variant_outofstock}}'" class="block product-current-stock-status py-2 px-4 rounded mb-4 bg-rose-500 bg-opacity-10 text-red-600 text-center text-sm"></span>
+            </template>
+
+          </div>
+            </template>
+          </div>
+          
+          <!-- Sold-out text from shop settings -->
+          {{#product.soldOut}}
+            {{#shop.soldout_text}}
+            <div class="mb-4 text-sm">
+          {{&shop.soldout_text}}
+            </div>
+            {{/shop.soldout_text}}
+          {{/product.soldOut}}
+          
+          <!-- CTA: Add to cart -->
+          {{^user.logged_out_hide_add_to_cart}}
+          <div class="flex flex-wrap mb-6 items-center gap-2">
+          
+                {{#settings.productpage_show_cart_quantity_picker}}{{^product.soldOut}}
+                <div data-qb-setting="productpage_show_cart_quantity_picker" class="flex flex-0">
+                  <div class="inline-flex items-center font-bold text-gray-500 input-bg input-text border input-border overflow-hidden input-rounding">
+                    
+                    <!-- Minus -->
+                    <button 
+                      class="h-full px-4 input-bg hover:text-body hover:bg-gray-100 hover:bg-opacity-10 focus:outline-none"
+                      @click="quantity = Math.max(1, quantity - 1)"
+                      :disabled="!available"
+                      aria-label="{{#lang}}Decrease quantity{{/lang}}"
+                    >
+                      <svg width="12" height="2" viewBox="0 0 12 2" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <g>
+                          <rect x="12" width="2" height="12" transform="rotate(90 12 0)" fill="currentColor"></rect>
+                        </g>
+                      </svg></button>
+
+                    <!-- Quantity -->
+                    <input
+                      class="w-9 m-0 button-py text-center bg-transparent input-text border-0 focus:ring-transparent focus:outline-none"
+                      x-model="quantity"
+                      :disabled="!available"
+                      type="number"
+                      placeholder="1"
+                      min="1"
+                      step="1"
+                      @input="quantity = Math.floor(Number(quantity))"
+                    >
+
+                    <!-- Plus -->
+                    <button
+                      class="h-full px-4 input-bg hover:text-body hover:bg-gray-100 hover:bg-opacity-10 focus:outline-none" 
+                      @click="quantity = Number(quantity) + 1"
+                      :disabled="!available"
+                      aria-label="{{#lang}}Increase quantity{{/lang}}"
+                    >
+                      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <g>
+                          <rect x="5" width="2" height="12" fill="currentColor"></rect>
+                          <rect x="12" y="5" width="2" height="12" transform="rotate(90 12 5)" fill="currentColor"></rect>
+                        </g>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                {{/product.soldOut}}{{/settings.productpage_show_cart_quantity_picker}}
+
+                <!-- Add to cart button -->
+                <div class="flex flex-1 {{#settings.productpage_show_cart_quantity_picker}}lg:w-2/3{{/settings.productpage_show_cart_quantity_picker}}">
+                  <a
+                    data-qb-setting="productpage_ctabtn_text"
+                    data-qb-product-available-text="{{settings.productpage_ctabtn_text}}"
+                    data-qb-product-unavailable-text="{{settings.productpage_ctabtn_soldouttext}}"
+                    class="qs-cart-submit flex w-full justify-center cursor-pointer bg-primary border border-primary text-center button-text-primary font-bold button-py px-2 button-rounding transition duration-default"
+                    :class="{'opacity-20 cursor-not-allowed' : !available || quantity <= 0, 'hover-opacity' : available && quantity > 0}"
+                    x-bind:disabled="!available || quantity <= 0"
+                    @click="available && quantity > 0 && $store.cart.add({
+                      productID: productID,
+                      variant: variant?.id,
+                      quantity: quantity
+                    })"
+                    x-text="qs_store_apps_data['product'].hasVariants && getProductCtaLabel() !== undefined ? getProductCtaLabel() : (available ? '{{settings.productpage_ctabtn_text}}' : '{{settings.productpage_ctabtn_soldouttext}}')"
+                  >&nbsp;</a>
+
+                  <!-- Wishlist -->
+                  <div class="flex" data-qb-selector="product-apps-wishlist"></div>
+                </div>
+
+                <!-- Product watch -->
+                <div class="w-full" data-qb-selector="product-apps-productwatch"></div>
+
+              </div>
+              {{/user.logged_out_hide_add_to_cart}}
+            
+            </div>
+
+            <!-- Various structured information -->
+            <div>
+              <table class="w-full text-left text-sm border-collapse">
+                <tbody>
+                  
+                  <!-- SKU -->
+                  {{#settings.productpage_show_sku}}
+                  <template x-if="variant?.sku">
+                  <tr data-qb-setting="productpage_show_sku" class="border-b border-gray-500/20 last:border-0">
+                    <td class="w-1/3 py-4">{{#lang}}Article Number{{/lang}}</td>
+                    <td class="w-2/3 py-4"><span x-text="variant.sku"></span></td>
+                  </tr>
+                  </template>
+                  {{/settings.productpage_show_sku}}
+
+                  <!-- Supplier -->
+                  {{#settings.productpage_show_supplier_name}}
+                  {{#product.supplier_name}}
+                  <tr data-qb-setting="productpage_show_supplier_name" class="border-b border-gray-500/20 last:border-0">
+                    <td class="w-1/3 py-4">{{#lang}}Supplier{{/lang}}</td>
+                    <td class="w-2/3 py-4">{{product.supplier_name}}</td>
+                  </tr>
+                  {{/product.supplier_name}}
+                  {{/settings.productpage_show_supplier_name}}
+
+                  <!-- Custom data fields -->
+                  <!-- Place your custom data fields here if you want
+                  {{#product.datafield_1}}
+                  <tr class="border-b border-gray/50 last:border-0">
+                    <td class="w-1/3 py-4">ETIKETT HÄR</td>
+                    <td class="w-2/3 py-4">{{product.datafield_1}}</td>
+                  </tr>
+                  {{/product.datafield_1}}
+
+                  {{#product.datafield_2}}
+                  <tr class="border-b border-gray/50 last:border-0">
+                    <td class="w-1/3 py-4">ETIKETT HÄR</td>
+                    <td class="w-2/3 py-4">{{product.datafield_2}}</td>
+                  </tr>
+                  {{/product.datafield_2}}
+
+                  {{#product.datafield_3}}
+                  <tr class="border-b border-gray/50 last:border-0">
+                    <td class="w-1/3 py-4">ETIKETT HÄR</td>
+                    <td class="w-2/3 py-4">{{product.datafield_3}}</td>
+                  </tr>
+                  {{/product.datafield_3}}
+                  -->
+
+                </tbody>
+              </table>
+
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Sections -->
+    <div class="container max-w-4xl mx-auto mt-16" x-data="{ selected:null }">
+    <div class="max-w-3xl mx-auto">
+
+      <!-- Product description (full) -->
+      {{#product.description}}
+      <hr class="border-foreground opacity-10">
+      <div x-data="{expanded:true}">
+        <div @click="expanded = !expanded" class="flex justify-between items-center py-6 cursor-pointer">
+          <button
+            data-qb-setting="productpage_description_text"
+            class="block font-heading text-h3 focus:outline-none" id="sectionProductDescription">
+            {{#lang}}{{settings.productpage_description_text}}{{/lang}}
+          </button>
+          <div class="flex h-full flex-col">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+              stroke="currentColor" class="w-8 h-8 transform duration-default" :class="expanded ? '-rotate-90' : 'rotate-90'">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"></path>
+            </svg>
+          </div>
+        </div>
+        <div x-show="expanded"
+          x-transition:enter='transition ease-out duration-default transform'
+          x-transition:enter-start='opacity-0 -translate-y-4'
+          x-transition:enter-end='opacity-100 translate-y-0'
+          x-transition:leave='transition ease-in duration-default transform'
+          x-transition:leave-start='opacity-100 translate-y-0'
+          x-transition:leave-end='opacity-0 -translate-y-4'
+          aria-labelledby="sectionProductDescription"
+        >
+          <hr class="border-foreground opacity-10">
+          <div class="applyTailwindClasses py-6">
+            {{{product.description}}}
+          </div>
+        </div>
+      </div>
+      {{/product.description}}
+
+      <!-- Product content section tabs -->
+      {{#product.content_sections}}
+      <hr class="border-foreground opacity-10">
+      <div x-data="{expanded:false}">
+        <div @click="expanded = !expanded" class="flex justify-between items-center py-6 cursor-pointer">
+          <button
+            class="block font-heading text-h3 focus:outline-none" id="content-{{id}}">
+            {{#lang}}{{title}}{{/lang}}
+          </button>
+          <div class="flex h-full flex-col">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+              stroke="currentColor" class="w-8 h-8 transform duration-default" :class="expanded ? '-rotate-90' : 'rotate-90'">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"></path>
+            </svg>
+          </div>
+        </div>
+        <div x-show="expanded"
+          x-transition:enter='transition ease-out duration-default transform'
+          x-transition:enter-start='opacity-0 -translate-y-4'
+          x-transition:enter-end='opacity-100 translate-y-0'
+          x-transition:leave='transition ease-in duration-default transform'
+          x-transition:leave-start='opacity-100 translate-y-0'
+          x-transition:leave-end='opacity-0 -translate-y-4'
+          aria-labelledby="content-{{id}}"
+        >
+          <hr class="border-foreground opacity-10">
+          <div class="applyTailwindClasses py-6">
+            {{{content}}}
+          </div>
+        </div>
+      </div>
+      {{/product.content_sections}}
+      
+      <!-- Reviews -->
+      {{#shop.app.productreviews}}
+      <hr class="border-foreground opacity-10">
+      <div x-data="{expanded:true}" id="reviews">
+        <div @click="expanded = !expanded" class="flex justify-between items-center py-6 cursor-pointer">
+          <div class="flex flex-1">
+            <button
+              class="block font-heading text-h3 focus:outline-none" id="sectionProductReviews">
+              {{#lang}}{{settings.productpage_reviews_text}}{{/lang}}
+            </button>
+            <div data-qb-selector="product-apps-reviews-total" class="flex items-center ml-4"></div>
+          </div>
+          <div class="flex h-full flex-col">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+              stroke="currentColor" class="w-8 h-8 transform duration-default" :class="expanded ? '-rotate-90' : 'rotate-90'">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"></path>
+            </svg>
+          </div>
+        </div>
+        <div x-cloak
+          x-show="expanded"
+          x-transition:enter='transition ease-out duration-default transform'
+          x-transition:enter-start='opacity-0 -translate-y-4'
+          x-transition:enter-end='opacity-100 translate-y-0'
+          x-transition:leave='transition ease-in duration-default transform'
+          x-transition:leave-start='opacity-100 translate-y-0'
+          x-transition:leave-end='opacity-0 -translate-y-4'
+          aria-labelledby="sectionProductReviews"
+        >
+          <hr class="border-foreground opacity-10">
+          <div data-qb-selector="product-apps-reviews"></div>
+
+          <div x-data="{showForm: false}" class="block w-full my-6">
+            
+            <!-- Reviews form -->
+            <div data-qb-selector="product-apps-reviews-form" data-language='{
+              "name": "{{#lang}}Name{{/lang}}",
+              "email": "{{#lang}}Email{{/lang}}",
+              "message": "{{#lang}}Message{{/lang}}",
+              "yourRating": "{{#lang}}Choose Your Rating{{/lang}}",
+              "submitReview": "{{#lang}}Submit review{{/lang}}"
+            }' class="mb-8"></div>
+
+            <!-- Button to show form -->
+            <div x-show="!showForm" class="flex justify-center">
+              <div @click="showForm = !showForm" data-qb-selector="product-apps-reviews-write-review" class="inline-block mx-auto justify-center cursor-pointer bg-primary text-center button-text-primary font-bold button-py button-px button-rounding mt-2 mb-6 transition duration-100 hover-opacity">{{#lang}}Write a review{{/lang}}</div>
+              <hr class="border-foreground opacity-10">
+            </div>
+            
+            <!-- Reviews -->
+            <div x-data="{ reviews: [], visibleReviews: 5 }" data-qb-selector="product-apps-reviews-items">
+              
+              <template x-for="(review, index) in reviews.slice(0, visibleReviews)" :key="index">
+                <div class="flex gap-8 pb-8 mb-8 border-b last:border-0">
+                  <div class="flex-0 w-40">
+                    
+                    <!-- Verified buyer -->
+                    <div x-show="review.verified_buyer == 1" class="flex items-center mb-2 text-green-600">
+                      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 0 1-1.043 3.296 3.745 3.745 0 0 1-3.296 1.043A3.745 3.745 0 0 1 12 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 0 1-3.296-1.043 3.745 3.745 0 0 1-1.043-3.296A3.745 3.745 0 0 1 3 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 0 1 1.043-3.296 3.746 3.746 0 0 1 3.296-1.043A3.746 3.746 0 0 1 12 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 0 1 3.296 1.043 3.746 3.746 0 0 1 1.043 3.296A3.745 3.745 0 0 1 21 12Z" /></svg>
+                      <span class="ml-2 text-sm">{{#lang}}Verified Buyer{{/lang}}</span>
+                    </div>
+                    
+                    <!-- Reviewer -->
+                    <span x-text="review.name" class="block font-bold mb-2"></span>
+                    
+                    <!-- Rating -->
+                    <div class="flex">
+                      <template x-for="star in 5">                
+                        <svg aria-hidden="true" class="w-5 h-5" :class="star <= review.rating ? 'text-orange-400 qb-review-star-active' : 'opacity-10'" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                      </template>
+                    </div>
+
+                    <!-- Date -->
+                    <span x-text="review.date" class="block mt-2 opacity-40 text-sm"></span>
+
+                  </div>
+                  <div x-data="{ expanded: false, contentHeight: 0 }"
+                       x-init="$nextTick(() => { contentHeight = $refs.reviewContent.offsetHeight })"
+                       class="relative flex-1">
+                    
+                    <!-- Variation -->
+                    <div x-show="review.variant_name" class="flex items-center gap-2 mb-2 opacity-40 text-sm">
+                      <span>{{#lang}}Reviewed variant{{/lang}}:</span>
+                      <span x-text="review.variant_name" class="block"></span>
+                    </div>
+
+                    <!-- Content -->
+                    <div class="relative overflow-hidden" :style="{ maxHeight: expanded ? 'none' : '150px' }" x-ref="reviewContent">
+                      <p x-text="review.content" class="italic"></p>
+                      <p x-show="review.reply" x-text="review.reply" class="block pt-4 pl-8 opacity-50"></p>
+
+                      <!-- Fade -->
+                      <div x-show="contentHeight >= 150 && !expanded" class="absolute bottom-0 w-full h-12 bg-gradient-to-b from-transparent to-body"></div>
+                    </div>
+
+                    <!-- Button to show more -->
+                    <button @click="expanded = !expanded" x-show="contentHeight >= 150 && !expanded" class="pointer cursor-pointer border border-text-body bg-transparent px-4 py-2 mt-4 hover-opacity">
+                      {{#lang}}Show{{/lang}}
+                    </button>
+
+                  </div>
+                </div>
+              </template>
+
+              <!-- Show more button -->
+              <div x-show="visibleReviews < reviews.length" class="text-center mb-8">
+                <button @click="visibleReviews += 10" class="inline-block cursor-pointer border border-text-body bg-transparent text-center text-body font-bold py-3 px-8 uppercase transition duration-200 hover-opacity">{{#lang}}Show more{{/lang}}</button>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+      {{/shop.app.productreviews}}
+
+    </div>
+    </div>
+
+  </section>
+
+  <!-- Related products -->
+  {{#settings.use_productpage_rp}}
+    {{#has_related_products}}
+      {{>product_related}}
+    {{/has_related_products}}
+  {{/settings.use_productpage_rp}}
+</div>

@@ -1,0 +1,167 @@
+{{#is_sidemenu}}
+<div x-data="{ expandFirstLevel: '{{settings.sidebar_expand_first_level}}' === '1' }"
+     data-qb-element="sidemenu" class="sidebar-menu" id="categoriesMenu" role="menu">
+  {{#element.title}}
+  <h4 class="mb-4 text-lg font-bold {{element.text_align}}" data-qb-setting="title">
+    {{#lang}}{{element.title}}{{/lang}}
+  </h4>
+  {{/element.title}}
+
+  <ul class="space-y-1">
+    {{#linklist.main}}
+    <li class="sidebar-item {{element.sidemenu_font_size}}">
+      {{^hasChildren}}
+      <!-- Enkel länk utan barn -->
+      <a href="{{url}}" 
+         class="sidemenu-main-link block px-4 py-3 text-sm font-medium rounded{{settings.rounded_corners}} transition-colors duration-200 {{#element.sidemenu_highlight_current}}{{#current}}border-l-2 border-primary{{/current}}{{/element.sidemenu_highlight_current}}"
+         title="{{name}}">
+        {{name}}
+      </a>
+      {{/hasChildren}}
+      
+      {{#hasChildren}}
+      <!-- Länk med barn (nivå 1) -->
+      <div x-data="{ open: expandFirstLevel || {{#current}}true{{/current}}{{^current}}false{{/current}} }" class="sidebar-parent">
+        <div class="sidemenu-main-link flex items-center justify-between px-4 py-3 rounded{{settings.rounded_corners}} transition-colors duration-200 {{#element.sidemenu_highlight_current}}{{#current}}border-l-2 border-primary{{/current}}{{/element.sidemenu_highlight_current}}">
+          <a href="{{url}}" class="flex-1 text-sm font-medium" title="{{name}}">
+            {{name}}
+          </a>
+          <button x-show="!expandFirstLevel"
+                  @click="open = !open" 
+                  class="ml-2 p-1 hover:opacity-70 transition-opacity"
+                  aria-label="{{#lang}}Toggle submenu{{/lang}}">
+            <svg xmlns="http://www.w3.org/2000/svg" 
+                 fill="none" 
+                 viewBox="0 0 24 24" 
+                 stroke-width="2" 
+                 stroke="currentColor" 
+                 class="w-4 h-4 transition-transform duration-200"
+                 :class="{'rotate-180': open}">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </button>
+        </div>
+        
+        <!-- Nivå 2 undermenyer -->
+        <div x-show="open" 
+             x-transition:enter="transition ease-out duration-200"
+             x-transition:enter-start="opacity-0 -translate-y-2"
+             x-transition:enter-end="opacity-100 translate-y-0"
+             x-transition:leave="transition ease-in duration-150"
+             x-transition:leave-start="opacity-100 translate-y-0"
+             x-transition:leave-end="opacity-0 -translate-y-2"
+             x-cloak
+             class="sidemenu-submenu-container mt-1 pl-4 space-y-1">
+          {{#children}}
+          <div class="sidebar-item-level-2">
+            {{^hasChildren2}}
+            <!-- Nivå 2 länk utan barn -->
+            <a href="{{url}}" 
+               class="sidemenu-submenu-link block px-4 py-2 text-sm rounded{{settings.rounded_corners}} transition-colors duration-200 {{#element.sidemenu_highlight_current}}{{#current}}font-semibold border-l-2 border-primary{{/current}}{{/element.sidemenu_highlight_current}}"
+               title="{{name}}">
+              {{name}}
+            </a>
+            {{/hasChildren2}}
+            
+            {{#hasChildren2}}
+            <!-- Nivå 2 länk med barn -->
+            <div x-data="{open: {{#current}}true{{/current}}{{^current}}false{{/current}}}" class="sidebar-parent-level-2">
+              <div class="sidemenu-submenu-link flex items-center justify-between px-4 py-2 rounded{{settings.rounded_corners}} transition-colors duration-200 {{#element.sidemenu_highlight_current}}{{#current}}font-semibold border-l-2 border-primary{{/current}}{{/element.sidemenu_highlight_current}}">
+                <a href="{{url}}" class="flex-1 text-sm" title="{{name}}">
+                  {{name}}
+                </a>
+                <button @click="open = !open" 
+                        class="ml-2 p-1 hover:opacity-70 transition-opacity"
+                        aria-label="{{#lang}}Toggle submenu{{/lang}}">
+                  <svg xmlns="http://www.w3.org/2000/svg" 
+                       fill="none" 
+                       viewBox="0 0 24 24" 
+                       stroke-width="2" 
+                       stroke="currentColor" 
+                       class="w-3 h-3 transition-transform duration-200"
+                       :class="{'rotate-180': open}">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                  </svg>
+                </button>
+              </div>
+              
+              <!-- Nivå 3 undermenyer -->
+              <div x-show="open" 
+                   x-transition:enter="transition ease-out duration-200"
+                   x-transition:enter-start="opacity-0 -translate-y-2"
+                   x-transition:enter-end="opacity-100 translate-y-0"
+                   x-transition:leave="transition ease-in duration-150"
+                   x-transition:leave-start="opacity-100 translate-y-0"
+                   x-transition:leave-end="opacity-0 -translate-y-2"
+                   x-cloak
+                   class="mt-1 ml-4 space-y-1">
+                {{#children}}
+                <div class="sidebar-item-level-3">
+                  {{^hasChildren3}}
+                  <!-- Nivå 3 länk utan barn -->
+                  <a href="{{url}}" 
+                     class="sidemenu-submenu-link block px-4 py-2 text-xs rounded{{settings.rounded_corners}} transition-colors duration-200 {{#element.sidemenu_highlight_current}}{{#current}}font-semibold border-l-2 border-primary{{/current}}{{/element.sidemenu_highlight_current}} opacity-90"
+                     title="{{name}}">
+                    {{name}}
+                  </a>
+                  {{/hasChildren3}}
+                  
+                  {{#hasChildren3}}
+                  <!-- Nivå 3 länk med barn -->
+                  <div x-data="{open: {{#current}}true{{/current}}{{^current}}false{{/current}}}" class="sidebar-parent-level-3">
+                    <div class="sidemenu-submenu-link flex items-center justify-between px-4 py-2 rounded{{settings.rounded_corners}} transition-colors duration-200 {{#element.sidemenu_highlight_current}}{{#current}}font-semibold border-l-2 border-primary{{/current}}{{/element.sidemenu_highlight_current}} opacity-90">
+                      <a href="{{url}}" class="flex-1 text-xs" title="{{name}}">
+                        {{name}}
+                      </a>
+                      <button @click="open = !open" 
+                              class="ml-2 p-1 hover:opacity-70 transition-opacity"
+                              aria-label="{{#lang}}Toggle submenu{{/lang}}">
+                        <svg xmlns="http://www.w3.org/2000/svg" 
+                             fill="none" 
+                             viewBox="0 0 24 24" 
+                             stroke-width="2" 
+                             stroke="currentColor" 
+                             class="w-3 h-3 transition-transform duration-200"
+                             :class="{'rotate-180': open}">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                        </svg>
+                      </button>
+                    </div>
+                    
+                    <!-- Nivå 4 undermenyer -->
+                    <div x-show="open" 
+                         x-transition:enter="transition ease-out duration-200"
+                         x-transition:enter-start="opacity-0 -translate-y-2"
+                         x-transition:enter-end="opacity-100 translate-y-0"
+                         x-transition:leave="transition ease-in duration-150"
+                         x-transition:leave-start="opacity-100 translate-y-0"
+                         x-transition:leave-end="opacity-0 -translate-y-2"
+                         x-cloak
+                         class="mt-1 ml-4 space-y-1">
+                      {{#children}}
+                      <!-- Nivå 4 länk (sista nivån) -->
+                      <a href="{{url}}" 
+                         class="sidemenu-submenu-link block px-4 py-2 text-xs rounded{{settings.rounded_corners}} transition-colors duration-200 {{#element.sidemenu_highlight_current}}{{#current}}font-semibold border-l-2 border-primary{{/current}}{{/element.sidemenu_highlight_current}} opacity-80"
+                         title="{{name}}">
+                        {{name}}
+                      </a>
+                      {{/children}}
+                    </div>
+                  </div>
+                  {{/hasChildren3}}
+                </div>
+                {{/children}}
+              </div>
+            </div>
+            {{/hasChildren2}}
+          </div>
+          {{/children}}
+        </div>
+      </div>
+      {{/hasChildren}}
+    </li>
+    {{/linklist.main}}
+  </ul>
+</div>
+{{/is_sidemenu}}
+

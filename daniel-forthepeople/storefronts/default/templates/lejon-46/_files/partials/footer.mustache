@@ -1,0 +1,238 @@
+{{#var_if}}{{#settings.show_footer_socialicons}}1{{/settings.show_footer_socialicons}}{{#settings.use_footer_menu}}1{{/settings.use_footer_menu}}{{#settings.show_footer_newsletter_signup}}1{{/settings.show_footer_newsletter_signup}}{{#settings.use_footer_paymentmethods}}1{{/settings.use_footer_paymentmethods}}==hidden|save:hide_footer{{/var_if}}
+<section data-qb-area="footer" class="bg-footer text-center lg:text-left">
+  <div class="container py-8 md:py-12 mx-auto {{#var_get}}hide_footer{{/var_get}}">
+    <div class="flex flex-wrap justify-between">
+
+      <!-- Footer menu -->
+      {{#settings.use_footer_menu}}
+      <div class="w-full sm:w-1/3 mb-10 lg:mb-0">
+        
+        <h5 data-qb-setting="footer_menu_heading" class="text-h5 font-bold mb-5 text-footer">
+          {{#lang}}{{settings.footer_menu_heading}}{{/lang}}
+        </h5>
+
+        <ul data-qb-setting="use_footer_menu" class="opacity-70">
+          {{#linklist.footer}}
+          <li class="mb-2">
+            <a class="inline-block text-footer hover:opacity-50" href="{{url}}">{{name}}</a>
+          </li>
+          {{/linklist.footer}}
+        </ul>
+      </div>
+      {{/settings.use_footer_menu}}
+
+        
+      <!-- Social media link -->
+      {{#settings.show_footer_socialicons}}
+      <div class="w-full sm:w-1/3 mb-10 lg:mb-0">
+        <div data-qb-setting="show_footer_socialicons" class="text-footer mb-3">
+
+          <h5 class="text-h5 font-bold mb-5 text-footer">
+            {{#lang}}Social Media{{/lang}}
+          </h5>
+
+          <div class="opacity-70">
+
+            {{#settings.link_facebook}}
+            <a class="inline-block mr-4 hover-opacity" aria-label="Facebook" href="{{settings.link_facebook}}" target="_blank">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24">
+                <path fill="currentColor" d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"></path>
+              </svg>
+            </a>
+            {{/settings.link_facebook}}
+            {{#settings.link_linkedin}}
+            <a class="inline-block mr-4 hover-opacity" aria-label="LinkedIn" href="{{settings.link_linkedin}}" target="_blank">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24">
+                <path fill="currentColor" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+              </svg>
+            </a>
+            {{/settings.link_linkedin}}
+            {{#settings.link_x}}
+            <a class="inline-block mr-4 hover-opacity" aria-label="X" href="{{settings.link_x}}" target="_blank">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 1200 1227">
+                <path fill="currentColor" d="M714.163 519.284 1160.89 0h-105.86L667.137 450.887 357.328 0H0l468.492 681.821L0 1226.37h105.866l409.625-476.152 327.181 476.152H1200L714.137 519.284h.026ZM569.165 687.828l-47.468-67.894-377.686-540.24h162.604l304.797 435.991 47.468 67.894 396.2 566.721H892.476L569.165 687.854v-.026Z"/>
+              </svg>          
+            </a>
+            {{/settings.link_x}}
+            {{#settings.link_instagram}}
+            <a class="inline-block mr-4 hover-opacity" aria-label="Instagram" href="{{settings.link_instagram}}" target="_blank">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24">
+                <path fill="currentColor" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path>
+              </svg>
+            </a>
+            {{/settings.link_instagram}}
+            {{#settings.link_youtube}}
+            <a class="inline-block mr-4 hover-opacity" aria-label="Youtube" href="{{settings.link_youtube}}" target="_blank">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24">
+                <path fill="currentColor" d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"></path>
+              </svg>
+            </a>
+            {{/settings.link_youtube}}
+            {{#settings.link_snapchat}}
+            <a class="inline-block mr-4 hover-opacity" aria-label="Snapchat" href="{{settings.link_snapchat}}" target="_blank">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24">
+                <path fill="currentColor" d="M5.829 4.533c-.6 1.344-.363 3.752-.267 5.436-.648.359-1.48-.271-1.951-.271-.49 0-1.075.322-1.167.802-.066.346.089.85 1.201 1.289.43.17 1.453.37 1.69.928.333.784-1.71 4.403-4.918 4.931-.251.041-.43.265-.416.519.056.975 2.242 1.357 3.211 1.507.099.134.179.7.306 1.131.057.193.204.424.582.424.493 0 1.312-.38 2.738-.144 1.398.233 2.712 2.215 5.235 2.215 2.345 0 3.744-1.991 5.09-2.215.779-.129 1.448-.088 2.196.058.515.101.977.157 1.124-.349.129-.437.208-.992.305-1.123.96-.149 3.156-.53 3.211-1.505.014-.254-.165-.477-.416-.519-3.154-.52-5.259-4.128-4.918-4.931.236-.557 1.252-.755 1.69-.928.814-.321 1.222-.716 1.213-1.173-.011-.585-.715-.934-1.233-.934-.527 0-1.284.624-1.897.286.096-1.698.332-4.095-.267-5.438-1.135-2.543-3.66-3.829-6.184-3.829-2.508 0-5.014 1.268-6.158 3.833z"></path>
+              </svg>
+            </a>
+            {{/settings.link_snapchat}}
+            {{#settings.link_pinterest}}
+            <a class="inline-block mr-4 hover-opacity" aria-label="Pinterest" href="{{settings.link_pinterest}}" target="_blank">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24">
+                <path fill="currentColor" d="M12 0c-6.627 0-12 5.372-12 12 0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738.098.119.112.224.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146 1.124.347 2.317.535 3.554.535 6.627 0 12-5.373 12-12 0-6.628-5.373-12-12-12z" fill-rule="evenodd" clip-rule="evenodd"></path>
+              </svg>
+            </a>
+            {{/settings.link_pinterest}}
+            {{#settings.link_tiktok}}
+            <a class="inline-block hover-opacity" aria-label="TikTok" href="{{settings.link_tiktok}}" target="_blank">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 2859 3333">
+                <path fill="currentColor" d="M2081 0c55 473 319 755 778 785v532c-266 26-499-61-770-225v995c0 1264-1378 1659-1932 753-356-583-138-1606 1004-1647v561c-87 14-180 36-265 65-254 86-398 247-358 531 77 544 1075 705 992-358V1h551z"></path>
+              </svg>
+            </a>
+            {{/settings.link_tiktok}}
+          </div>
+
+        </div>
+      </div>
+      {{/settings.show_footer_socialicons}}
+
+      <!-- Newsletter signup -->
+      {{#settings.show_footer_newsletter_signup}}
+      <div class="w-full sm:w-1/3">
+        <h5 data-qb-setting="footer_newsletter_header" class="text-h5 font-bold mb-5 text-footer">{{#lang}}{{settings.footer_newsletter_header}}{{/lang}}</h5>
+
+        <form id="footer_newsletter_form" action="{{newsletter_endpoint}}"
+          data-txt-failed='<span class="mr-2">ℹ️</span> {{#lang}}Please enter your e-mail address{{/lang}}'
+          data-txt-error='<span class="mr-2">💭</span> {{#lang}}An error has occurred, try again later{{/lang}}'
+          data-txt-success='<span class="mr-2">✅</span> {{#lang}}You have now subscribed to our newsletter!{{/lang}}'>
+
+          <div class="flex items-center pl-3 pr-2 py-2 input-bg button-rounding">
+            <input
+              data-qb-setting="footer_newsletter_placeholder_text"
+              class="w-full px-2 inline-block bg-transparent border-none input-text outline-none"
+              type="email" name="email" placeholder="{{#lang}}{{settings.footer_newsletter_placeholder_text}}{{/lang}}"
+              aria-label="{{#lang}}{{settings.footer_newsletter_placeholder_text}}{{/lang}}">
+            <button data-qb-setting="footer_newsletter_button_text" type="submit" class="ml-auto inline-block px-3 py-2 bg-primary text-white hover-opacity text-footer font-bold transition duration-default button-rounding" href="#">{{#lang}}{{settings.footer_newsletter_button_text}}{{/lang}}</button>
+          </div>
+        </form>
+
+        <script>
+          function logSubmit(event) {
+            event.preventDefault()
+
+            fetch(event.target.action, {
+              method: 'POST',
+              body: new FormData(event.target),
+            })
+            .then(function(response) {
+              if (response.ok) {
+                return response.json()
+              }
+              return Promise.reject(response)
+            })
+            .then(function(data) {
+              if (data.success || data.success == 0) {
+                form.querySelector('input[name="email"]').value = ''
+
+                Alpine.store('notifications').addNotification({htmlContent: event.target.dataset.txtSuccess});
+              } else if (data.error) {
+                Alpine.store('notifications').addNotification({htmlContent: event.target.dataset.txtFailed});
+              }
+            }).catch(function (error) {
+              Alpine.store('notifications').addNotification({htmlContent: event.target.dataset.txtError});
+            });
+          }
+
+          const form = document.getElementById("footer_newsletter_form");
+          form.addEventListener("submit", logSubmit);
+        </script>
+
+      </div>
+      {{/settings.show_footer_newsletter_signup}}
+
+    </div>
+
+    <div>
+      <!-- Payment methods -->
+      {{#settings.use_footer_paymentmethods}}
+      <div data-qb-setting="use_footer_paymentmethods" class="flex justify-center items-center gap-size flex-wrap mt-10">
+
+        {{#settings.paymentmethod_apple_pay}}
+        <img loading="lazy" class="h-10 p-2 w-auto bg-white/10 rounded{{settings.rounded_corners}}" src="{{#assets_payment}}payment-apple-pay.svg{{/assets_payment}}" width="35" height="23" alt="Payment with Apple Pay">
+        {{/settings.paymentmethod_apple_pay}}
+
+        {{#settings.paymentmethod_google_pay}}
+        <img loading="lazy" class="h-10 p-2 w-auto bg-white/10 rounded{{settings.rounded_corners}}" src="{{#assets_payment}}payment-google-pay.svg{{/assets_payment}}" width="42" height="23" alt="Payment with Google Pay">
+        {{/settings.paymentmethod_google_pay}}
+
+        {{#settings.paymentmethod_visa_color}}
+        <img loading="lazy" class="h-10 p-2 w-auto bg-white/10 rounded{{settings.rounded_corners}}" src="{{#assets_payment}}payment-visa-blue.svg{{/assets_payment}}" width="70" height="23" alt="Payment with Visa">
+        {{/settings.paymentmethod_visa_color}}
+
+        {{#settings.paymentmethod_mastercard_color}}
+        <img loading="lazy" class="h-10 p-2 w-auto bg-white/10 rounded{{settings.rounded_corners}}" src="{{#assets_payment}}payment-mastercard.svg{{/assets_payment}}" width="37" height="23" alt="Payment with Mastercard">
+        {{/settings.paymentmethod_mastercard_color}}
+
+        {{#settings.paymentmethod_klarna_color}}
+        <img loading="lazy" class="h-10 p-2 w-auto bg-white/10 rounded{{settings.rounded_corners}}" src="{{#assets_payment}}payment-klarna.svg{{/assets_payment}}" width="41" height="23" alt="Payment with Klarna">
+        {{/settings.paymentmethod_klarna_color}}
+
+        {{#settings.paymentmethod_kustom_color}}
+        <img loading="lazy" class="h-10 p-2 w-auto bg-white/10 rounded{{settings.rounded_corners}}" src="{{#assets_payment}}payment-kustom.svg{{/assets_payment}}" width="41" height="23" alt="Payment with Kustom">
+        {{/settings.paymentmethod_kustom_color}}
+
+        {{#settings.paymentmethod_qliro_color}}
+        <img loading="lazy" class="h-10 p-2 w-auto bg-white/10 rounded{{settings.rounded_corners}}" src="{{#assets_payment}}payment-qliro-color.svg{{/assets_payment}}" width="41" height="23" alt="Payment with Qliro">
+        {{/settings.paymentmethod_qliro_color}}
+
+        {{#settings.paymentmethod_stripe_color}}
+        <img loading="lazy" class="h-10 p-2 w-auto bg-white/10 rounded{{settings.rounded_corners}}" src="{{#assets_payment}}payment-stripe-color.svg{{/assets_payment}}" width="41" height="23" alt="Payment with Stripe">
+        {{/settings.paymentmethod_stripe_color}}
+
+        {{#settings.paymentmethod_payson_color}}
+        <img loading="lazy" class="h-10 p-1 w-auto bg-white/10 rounded{{settings.rounded_corners}}" src="{{#assets_payment}}payment-payson.svg{{/assets_payment}}" width="73" height="23" alt="Payment with Payson">
+        {{/settings.paymentmethod_payson_color}}
+
+        {{#settings.paymentmethod_nets_color}}
+        <img loading="lazy" class="h-10 p-2 w-auto bg-white/10 rounded{{settings.rounded_corners}}" src="{{#assets_payment}}payment-nets.svg{{/assets_payment}}" width="77" height="23" alt="Payment with Nets">
+        {{/settings.paymentmethod_nets_color}}
+
+        {{#settings.paymentmethod_mobilepay_color}}
+        <img loading="lazy" class="h-10 p-2 w-auto bg-white/10 rounded{{settings.rounded_corners}}" src="{{#assets_payment}}payment-mobilepay-color.svg{{/assets_payment}}" width="70" height="23" alt="Payment with MobilePay">
+        {{/settings.paymentmethod_mobilepay_color}}
+
+        {{#settings.paymentmethod_paypal_color}}
+        <img loading="lazy" class="h-10 p-2 w-auto bg-white/10 rounded{{settings.rounded_corners}}" src="{{#assets_payment}}payment-paypal-color.svg{{/assets_payment}}" width="85" height="23" alt="Payment with Paypal">
+        {{/settings.paymentmethod_paypal_color}}
+
+        {{#settings.paymentmethod_svea_color}}
+        <img class="h-10 p-2 w-auto bg-white/10 rounded{{settings.rounded_corners}}" src="{{#assets_payment}}payment-svea-color.svg{{/assets_payment}}" width="61" height="23" alt="Payment with Svea"/>
+        {{/settings.paymentmethod_svea_color}}
+
+        {{#settings.paymentmethod_vipps_color}}
+        <img loading="lazy" class="h-10 p-2 w-auto bg-white/10 rounded{{settings.rounded_corners}}" src="{{#assets_payment}}payment-vipps-color.svg{{/assets_payment}}" width="56" height="23" alt="Payment with Vipps">
+        {{/settings.paymentmethod_vipps_color}}
+
+        {{#settings.paymentmethod_swish_color}}
+        <img loading="lazy" class="h-10 p-2 w-auto bg-white/10 rounded{{settings.rounded_corners}}" src="{{#assets_payment}}payment-swish.png{{/assets_payment}}" width="75" height="23" alt="Payment with Swish">
+        {{/settings.paymentmethod_swish_color}}
+
+      </div>
+      {{/settings.use_footer_paymentmethods}}
+    </div>
+  </div>
+
+  <div>
+    <hr class="border-foreground opacity-10">
+    <div class="container mx-auto">
+      <div class="py-8 text-center">
+        <p class="text-footer text-sm opacity-50">
+          <!-- Copyright -->
+          © {{year_current}} {{shop.name}}
+          {{#settings.use_footer_poweredby}}
+          <span data-qb-setting="use_footer_poweredby">&ndash; {{{powered_by_quickbutik}}}</span>
+          {{/settings.use_footer_poweredby}}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

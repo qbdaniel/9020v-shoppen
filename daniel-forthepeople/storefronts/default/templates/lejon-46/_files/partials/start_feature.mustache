@@ -1,0 +1,83 @@
+{{#is_feature}}
+<section data-qb-element="feature" class="my-16">
+  <div class="container mx-auto">
+    <div class="grid grid-cols-1 sm:grid-cols-2 justify-center gap-24">
+      
+      <!-- Image -->
+      <div class="w-full {{^element.image_first_column}}order-2{{/element.image_first_column}}">
+        <img ix-src="{{element.image}}" ix-sizes="auto" class="relative w-full rounded{{settings.rounded_corners}}" alt="{{#lang}}{{element.title}}{{/lang}}">
+      </div>
+
+      <!-- Content -->
+      <div class="w-full">
+
+        <!-- Title -->
+        <h2 data-qb-setting="title" class="text-h1 font-heading font-bold mb-6">{{#lang}}{{element.title}}{{/lang}}</h2>
+        
+        <!-- Description -->
+        <p data-qb-setting="description" class="text-lg mb-8">{{#lang}}{{element.description}}{{/lang}}</p>
+        
+        <!-- Button -->
+        {{#element.button_url}}
+        <a data-qb-setting="button_text" href="{{#lang}}{{element.button_url}}{{/lang}}" aria-label="{{#lang}}{{element.button_text}}{{/lang}}" class="inline-block bg-primary text-white hover:bg-black font-bold -my-4 mb-16 button-py button-px button-rounding">{{#lang}}{{element.button_text}}{{/lang}}</a>
+        {{/element.button_url}}
+
+        <div class="grid grid-cols-2 md:grid-cols-none md:grid-flow-col gap-12">
+
+          <!-- USP 1 -->
+          {{#element.feature_usp1_text}}
+          <div>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-primary mb-6" role="img" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+            </svg>
+            
+            {{#element.feature_usp1_title}}
+            <h4 data-qb-setting="feature_usp1_title" class="text-lg font-bold mb-2">{{#lang}}{{element.feature_usp1_title}}{{/lang}}</h4>
+            {{/element.feature_usp1_title}}
+
+            {{#element.feature_usp1_text}}
+            <p data-qb-setting="feature_usp1_text">{{#lang}}{{element.feature_usp1_text}}{{/lang}}</p>
+            {{/element.feature_usp1_text}}
+          </div>
+          {{/element.feature_usp1_text}}
+
+          <!-- USP 2 -->
+          {{#element.feature_usp2_text}}
+          <div>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-primary mb-6" role="img" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+            </svg>
+            
+            {{#element.feature_usp2_title}}
+            <h4 data-qb-setting="feature_usp2_title" class="text-lg font-bold mb-2">{{#lang}}{{element.feature_usp2_title}}{{/lang}}</h4>
+            {{/element.feature_usp2_title}}
+
+            {{#element.feature_usp2_text}}
+            <p data-qb-setting="feature_usp2_text">{{#lang}}{{element.feature_usp2_text}}{{/lang}}</p>
+            {{/element.feature_usp2_text}}
+          </div>
+          {{/element.feature_usp2_text}}
+
+          <!-- USP 3 -->
+          {{#element.feature_usp3_text}}
+          <div>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-primary mb-6" role="img" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+            </svg>
+            
+            {{#element.feature_usp3_title}}
+            <h4 data-qb-setting="feature_usp3_title" class="text-lg font-bold mb-2">{{#lang}}{{element.feature_usp3_title}}{{/lang}}</h4>
+            {{/element.feature_usp3_title}}
+
+            {{#element.feature_usp3_text}}
+            <p data-qb-setting="feature_usp3_text">{{#lang}}{{element.feature_usp3_text}}{{/lang}}</p>
+            {{/element.feature_usp3_text}}
+          </div>
+          {{/element.feature_usp3_text}}
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+{{/is_feature}}

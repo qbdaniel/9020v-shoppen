@@ -1,0 +1,42 @@
+<a href="{{url}}">
+<article itemscope itemtype="https://schema.org/BlogPosting" class="bg-card shadow-default w-full h-full pb-6 rounded{{settings.rounded_corners}} overflow-hidden">
+
+	<div itemprop="publisher" itemscope itemtype="https://schema.org/Organization">
+		<div itemprop="logo" itemscope itemtype="https://schema.org/ImageObject">
+			<meta itemprop="url" content="{{#assets}}logo.png{{/assets}}">
+			<meta itemprop="width" content="150">
+			<meta itemprop="height" content="150">
+		</div>
+		<meta itemprop="name" content="{{shop.name}}">
+	</div>
+	<meta itemprop="datePublished dateModified" content="{{date}}">
+	<meta itemprop="author" content="{{author}}">
+
+  <!-- Post image -->
+  {{#hasImage}}
+  <div itemprop="image" itemscope itemtype="https://schema.org/ImageObject">
+    <img class="w-full object-cover object-center" alt="{{title}}"
+      ix-src="{{image}}?fit=crop&ar=9:5&h=400" ix-sizes="auto">
+    <meta itemprop="url" content="{{image}}">
+  </div>
+  {{/hasImage}}
+
+  <div class="{{#settings.card_text_padding}}px-{{settings.card_text_padding}}{{/settings.card_text_padding}} mt-6">
+
+    <!-- Title -->
+    <h3 itemprop="headline" class="flex justify-between items-center mb-4 font-heading font-bold text-h4">
+      <span>{{title}}</span>
+    </h3>
+
+    <!-- Short post text -->
+    <div class="opacity-80 mb-6" itemprop="articleBody">
+      {{{content_short}}}
+    </div>
+
+    <!-- Author -->
+    <span class="block text-sm font-bold">{{author}}</span>
+
+  </div>
+
+</article>
+</a>

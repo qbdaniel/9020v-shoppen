@@ -1,0 +1,29 @@
+<section class="py-16">
+  <div class="container mx-auto">
+
+    {{#snippet}}
+    <div class="text-center">
+      {{{snippet}}}
+    </div>
+    {{/snippet}}
+    
+    {{#page.content}}
+    <div class="applyTailwindClasses">
+      {{{page.content}}}
+    </div>
+    {{/page.content}}
+
+    {{^page.content}}
+    <div class="flex flex-wrap items-center">
+      <div class="w-full max-w-4xl mx-auto pb-20">
+        <h1 class="mb-8 font-heading text-center text-h1">{{#lang}}Thank you for ordering!{{/lang}}</h1>
+        <p class="text-center">
+          {{#lang}}We have received your order, you will shortly receive an confirmation to your email.{{/lang}}
+        </p>
+        {{{snippet}}}
+      </div>
+    </div> 
+    {{/page.content}}
+
+  </div>
+</section>

@@ -1,0 +1,249 @@
+{{#is_slider}}
+
+<style>
+  @media(min-width:768px) {
+    .slider-{{number}} {
+      height: {{element.slider_desktop_height}}px;
+    }
+  }
+
+  @media(max-width:768px) {
+    .slider-{{number}} {
+      height: {{element.slider_mobile_height}}px;
+    }
+  }
+</style>
+
+<section data-qb-element="slider" {{^element.fullwidth}}class="my-16"{{/element.fullwidth}}>
+  <div class="{{^element.fullwidth}}container mx-auto{{/element.fullwidth}}">
+    <!-- Swiper Container -->
+    <div 
+      class="slider-{{number}} hero-slider swiper relative overflow-hidden {{^element.fullwidth}}rounded{{settings.rounded_corners}}{{/element.fullwidth}}"
+      data-slider-id="{{number}}"
+      data-autoplay="{{element.autoplay}}"
+      data-autoplay-delay="{{element.autoplay_delay}}"
+      data-desktop-height="{{element.slider_desktop_height}}"
+      data-mobile-height="{{element.slider_mobile_height}}">
+    
+    <div class="swiper-wrapper">
+      <!-- Slide 1 -->
+      <div class="swiper-slide relative">
+        {{#element.use_image1_mobile}}
+          <!-- Använd separat mobilbild är aktiverad - visa rätt bild på rätt enhet -->
+          <div class="absolute inset-0 bg-cover bg-center slider-image-{{element.mobile_image_fit}} hidden md:block" style="background-image: url('{{element.image1}}&q=70&auto=format&fit=crop&w=2000');">
+            {{#element.image1_overlay}}
+            <div class="absolute inset-0 bg-{{element.image1_overlay}}-overlay"></div>
+            {{/element.image1_overlay}}
+          </div>
+          <div class="absolute inset-0 bg-cover bg-center slider-image-{{element.mobile_image_fit}} block md:hidden" style="background-image: url('{{element.image1_mobile}}&q=70&auto=format&fit=crop&w=1200');">
+            {{#element.image1_overlay}}
+            <div class="absolute inset-0 bg-{{element.image1_overlay}}-overlay"></div>
+            {{/element.image1_overlay}}
+          </div>
+        {{/element.use_image1_mobile}}
+        {{^element.use_image1_mobile}}
+          <!-- Använd samma bild överallt -->
+          <div class="absolute inset-0 bg-cover bg-center slider-image-{{element.mobile_image_fit}}" style="background-image: url('{{element.image1}}&q=70&auto=format&fit=crop&w=2000');">
+            {{#element.image1_overlay}}
+            <div class="absolute inset-0 bg-{{element.image1_overlay}}-overlay"></div>
+            {{/element.image1_overlay}}
+          </div>
+        {{/element.use_image1_mobile}}
+        
+        {{#element.fullwidth}}
+        <div class="flex h-full container mx-auto">
+        {{/element.fullwidth}}
+        
+        <div class="relative h-full flex items-center {{^element.fullwidth}}px-4 sm:px-6 lg:px-8{{/element.fullwidth}}{{#element.fullwidth}}w-full px-8 xl:px-16{{/element.fullwidth}}">
+          <div class="w-full text-{{element.image1_text_position}}">
+            <div class="max-w-2xl {{#var_if}}{{element.image1_text_position}}=center=mx-auto text-center{{/var_if}}{{#var_if}}{{element.image1_text_position}}=right=ml-auto{{/var_if}}">
+              {{#element.image1_title}}
+              <h2 
+                data-qb-setting="image1_title" 
+                class="text-h1 sm:text-5xl lg:text-6xl font-heading font-bold mb-4 text-{{element.image1_text_color}} leading-tight">
+                {{#lang}}{{element.image1_title}}{{/lang}}
+              </h2>
+              {{/element.image1_title}}
+              
+              {{#element.image1_description}}
+              <p 
+                data-qb-setting="image1_description" 
+                class="text-lg sm:text-xl mb-8 text-{{element.image1_text_color}} opacity-90">
+                {{#lang}}{{element.image1_description}}{{/lang}}
+              </p>
+              {{/element.image1_description}}
+              
+              {{#element.image1_button_text}}
+              <a 
+                data-qb-setting="image1_button_text"
+                href="{{#lang}}{{element.image1_button_link}}{{/lang}}" 
+                class="inline-block bg-primary hover:bg-black text-white font-bold button-py button-px button-rounding transition-all duration-200">
+                {{#lang}}{{element.image1_button_text}}{{/lang}}
+              </a>
+              {{/element.image1_button_text}}
+            </div>
+          </div>
+        </div>
+        
+        {{#element.fullwidth}}
+        </div>
+        {{/element.fullwidth}}
+      </div>
+
+      <!-- Slide 2 -->
+      {{#element.use_image2}}
+      <div class="swiper-slide relative">
+        {{#element.use_image2_mobile}}
+          <!-- Använd separat mobilbild är aktiverad - visa rätt bild på rätt enhet -->
+          <div class="absolute inset-0 bg-cover bg-center slider-image-{{element.mobile_image_fit}} hidden md:block" style="background-image: url('{{element.image2}}&q=70&auto=format&fit=crop&w=2000');">
+            {{#element.image2_overlay}}
+            <div class="absolute inset-0 bg-{{element.image2_overlay}}-overlay"></div>
+            {{/element.image2_overlay}}
+          </div>
+          <div class="absolute inset-0 bg-cover bg-center slider-image-{{element.mobile_image_fit}} block md:hidden" style="background-image: url('{{element.image2_mobile}}&q=70&auto=format&fit=crop&w=1200');">
+            {{#element.image2_overlay}}
+            <div class="absolute inset-0 bg-{{element.image2_overlay}}-overlay"></div>
+            {{/element.image2_overlay}}
+          </div>
+        {{/element.use_image2_mobile}}
+        {{^element.use_image2_mobile}}
+          <!-- Använd samma bild överallt -->
+          <div class="absolute inset-0 bg-cover bg-center slider-image-{{element.mobile_image_fit}}" style="background-image: url('{{element.image2}}&q=70&auto=format&fit=crop&w=2000');">
+            {{#element.image2_overlay}}
+            <div class="absolute inset-0 bg-{{element.image2_overlay}}-overlay"></div>
+            {{/element.image2_overlay}}
+          </div>
+        {{/element.use_image2_mobile}}
+        
+        {{#element.fullwidth}}
+        <div class="flex h-full container mx-auto">
+        {{/element.fullwidth}}
+        
+        <div class="relative h-full flex items-center {{^element.fullwidth}}px-4 sm:px-6 lg:px-8{{/element.fullwidth}}{{#element.fullwidth}}w-full px-8 xl:px-16{{/element.fullwidth}}">
+          <div class="w-full text-{{element.image2_text_position}}">
+            <div class="max-w-2xl {{#var_if}}{{element.image2_text_position}}=center=mx-auto text-center{{/var_if}}{{#var_if}}{{element.image2_text_position}}=right=ml-auto{{/var_if}}">
+              {{#element.image2_title}}
+              <h2 
+                data-qb-setting="image2_title" 
+                class="text-h1 sm:text-5xl lg:text-6xl font-heading font-bold mb-4 text-{{element.image2_text_color}} leading-tight">
+                {{#lang}}{{element.image2_title}}{{/lang}}
+              </h2>
+              {{/element.image2_title}}
+              
+              {{#element.image2_description}}
+              <p 
+                data-qb-setting="image2_description" 
+                class="text-lg sm:text-xl mb-8 text-{{element.image2_text_color}} opacity-90">
+                {{#lang}}{{element.image2_description}}{{/lang}}
+              </p>
+              {{/element.image2_description}}
+              
+              {{#element.image2_button_text}}
+              <a 
+                data-qb-setting="image2_button_text"
+                href="{{#lang}}{{element.image2_button_link}}{{/lang}}" 
+                class="inline-block bg-primary hover:bg-black text-white font-bold button-py button-px button-rounding transition-all duration-200">
+                {{#lang}}{{element.image2_button_text}}{{/lang}}
+              </a>
+              {{/element.image2_button_text}}
+            </div>
+          </div>
+        </div>
+        
+        {{#element.fullwidth}}
+        </div>
+        {{/element.fullwidth}}
+      </div>
+      {{/element.use_image2}}
+
+      <!-- Slide 3 -->
+      {{#element.use_image3}}
+      <div class="swiper-slide relative">
+        {{#element.use_image3_mobile}}
+          <!-- Använd separat mobilbild är aktiverad - visa rätt bild på rätt enhet -->
+          <div class="absolute inset-0 bg-cover bg-center slider-image-{{element.mobile_image_fit}} hidden md:block" style="background-image: url('{{element.image3}}&q=70&auto=format&fit=crop&w=2000');">
+            {{#element.image3_overlay}}
+            <div class="absolute inset-0 bg-{{element.image3_overlay}}-overlay"></div>
+            {{/element.image3_overlay}}
+          </div>
+          <div class="absolute inset-0 bg-cover bg-center slider-image-{{element.mobile_image_fit}} block md:hidden" style="background-image: url('{{element.image3_mobile}}&q=70&auto=format&fit=crop&w=1200');">
+            {{#element.image3_overlay}}
+            <div class="absolute inset-0 bg-{{element.image3_overlay}}-overlay"></div>
+            {{/element.image3_overlay}}
+          </div>
+        {{/element.use_image3_mobile}}
+        {{^element.use_image3_mobile}}
+          <!-- Använd samma bild överallt -->
+          <div class="absolute inset-0 bg-cover bg-center slider-image-{{element.mobile_image_fit}}" style="background-image: url('{{element.image3}}&q=70&auto=format&fit=crop&w=2000');">
+            {{#element.image3_overlay}}
+            <div class="absolute inset-0 bg-{{element.image3_overlay}}-overlay"></div>
+            {{/element.image3_overlay}}
+          </div>
+        {{/element.use_image3_mobile}}
+        
+        {{#element.fullwidth}}
+        <div class="flex h-full container mx-auto">
+        {{/element.fullwidth}}
+        
+        <div class="relative h-full flex items-center {{^element.fullwidth}}px-4 sm:px-6 lg:px-8{{/element.fullwidth}}{{#element.fullwidth}}w-full px-8 xl:px-16{{/element.fullwidth}}">
+          <div class="w-full text-{{element.image3_text_position}}">
+            <div class="max-w-2xl {{#var_if}}{{element.image3_text_position}}=center=mx-auto text-center{{/var_if}}{{#var_if}}{{element.image3_text_position}}=right=ml-auto{{/var_if}}">
+              {{#element.image3_title}}
+              <h2 
+                data-qb-setting="image3_title" 
+                class="text-h1 sm:text-5xl lg:text-6xl font-heading font-bold mb-4 text-{{element.image3_text_color}} leading-tight">
+                {{#lang}}{{element.image3_title}}{{/lang}}
+              </h2>
+              {{/element.image3_title}}
+              
+              {{#element.image3_description}}
+              <p 
+                data-qb-setting="image3_description" 
+                class="text-lg sm:text-xl mb-8 text-{{element.image3_text_color}} opacity-90">
+                {{#lang}}{{element.image3_description}}{{/lang}}
+              </p>
+              {{/element.image3_description}}
+              
+              {{#element.image3_button_text}}
+              <a 
+                data-qb-setting="image3_button_text"
+                href="{{#lang}}{{element.image3_button_link}}{{/lang}}" 
+                class="inline-block bg-primary hover:bg-black text-white font-bold button-py button-px button-rounding transition-all duration-200">
+                {{#lang}}{{element.image3_button_text}}{{/lang}}
+              </a>
+              {{/element.image3_button_text}}
+            </div>
+          </div>
+        </div>
+        
+        {{#element.fullwidth}}
+        </div>
+        {{/element.fullwidth}}
+      </div>
+      {{/element.use_image3}}
+
+    </div>
+
+    <!-- Navigation - Only show if there are multiple slides -->
+    {{#element.use_image2}}
+    <div class="swiper-button-prev hidden lg:flex items-center justify-center">
+      <svg class="w-6 h-6" aria-hidden="true">
+        <use href="#icon--chevron-left"></use>
+      </svg>
+    </div>
+    <div class="swiper-button-next hidden lg:flex items-center justify-center">
+      <svg class="w-6 h-6" aria-hidden="true">
+        <use href="#icon--chevron-right"></use>
+      </svg>
+    </div>
+    {{/element.use_image2}}
+
+    <!-- Pagination - Only show if there are multiple slides -->
+    {{#element.use_image2}}
+    <div class="swiper-pagination"></div>
+    {{/element.use_image2}}
+    </div>
+  </div>
+</section>
+{{/is_slider}}
+

@@ -1,0 +1,29 @@
+  <!-- Campaign bar -->
+  {{#settings.show_campaignbar}}
+  <div data-qb-area="campaignbar" data-qb-setting="show_campaignbar" id="campaignbar" class="flex bg-campaignbar group">
+    <div class="container text-center">
+
+      {{#settings.navbar_campaignbar_url}}
+      <a href="{{settings.navbar_campaignbar_url}}">
+      {{/settings.navbar_campaignbar_url}}
+
+        <div class="flex justify-center items-center">
+          <span class="block py-4 font-bold text-campaignbar">
+          {{settings.navbar_campaignbar_text}}
+          </span>
+
+          <!-- Icon (arrow) -->
+          {{#settings.navbar_campaignbar_url}}
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="relative w-6 h-6 ml-2 text-campaignbar left-0 group-hover:left-2 duration-default">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+          {{/settings.navbar_campaignbar_url}}
+        </div>
+
+      {{#settings.navbar_campaignbar_url}}
+      </a>
+      {{/settings.navbar_campaignbar_url}}
+    </div>
+  </div>
+  {{/settings.show_campaignbar}}
+

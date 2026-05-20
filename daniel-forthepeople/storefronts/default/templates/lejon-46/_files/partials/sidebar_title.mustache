@@ -1,0 +1,13 @@
+{{#is_sidetitle}}
+<div data-qb-element="sidetitle" class="sidebar-title">
+  <{{element.type}} data-qb-setting="title" class="font-bold {{element.text_align}}">
+    {{#lang}}{{element.title}}{{/lang}}
+  </{{element.type}}>
+  {{#element.optional_text}}
+  <p data-qb-setting="optional_text" class="mt-2 opacity-70 {{element.text_align}}">
+    {{#lang}}{{element.optional_text}}{{/lang}}
+  </p>
+  {{/element.optional_text}}
+</div>
+{{/is_sidetitle}}
+

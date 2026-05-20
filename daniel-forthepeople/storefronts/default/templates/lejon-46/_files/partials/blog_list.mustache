@@ -1,0 +1,42 @@
+<div class="mb-10 text-center">
+  
+  <!-- Tag -->
+  {{#isBlogTag}}
+  <p class="text-lg opacity-7 mb-6">
+    {{#lang}}Showing tagged posts with{{/lang}} "{{blog.title_current}}".
+    <a href="{{blog.url}}">{{#lang}}Show all posts here{{/lang}}</a>.
+  </p>
+  {{/isBlogTag}}
+
+  {{#isBlogDate}}
+    <i>{{#lang}}Showing posts from{{/lang}} {{blog.archive_date}}</i>
+  {{/isBlogDate}}
+
+  <!-- Filter by tag -->
+  {{#blog.filter_tags}}
+  <div>
+    <span class="lg:mr-2 mb-2 lg:mb-0 block lg:inline-block">{{#lang}}Sort by tag{{/lang}}:</span>
+    <a href="{{blog.url}}"
+      class="inline-block bg-primary py-1 px-4 button-rounding text-xs text-white transition duration-default hover-opacity {{^isBlogTag}}active{{/isBlogTag}}">{{#lang}}Latest{{/lang}}</a>
+    {{#available_tags}}
+      <a href="{{url}}" class="inline-block bg-primary py-1 px-4 button-rounding text-xs text-white mb-1 transition duration-default hover-opacity {{#current}}active{{/current}}">{{#lang}}{{title}}{{/lang}}</a>
+    {{/available_tags}}
+  </div>
+  {{/blog.filter_tags}}
+
+</div>
+
+<div>
+  {{#element.title}}
+  <h1 class="text-h4">{{#lang}}{{element.title}}{{/lang}}</h1>
+  {{/element.title}}
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-size">
+    
+    <!-- Blog posts -->
+    {{#posts}}
+      {{>blog_item}}
+    {{/posts}}
+
+  </div>
+</div>

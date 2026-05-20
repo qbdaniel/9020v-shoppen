@@ -1,0 +1,3779 @@
+[
+  {
+    "name": "theme_info",
+    "version": "1.6.10",
+    "logo": "",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Tailwind",
+        "presets": []
+      }
+    ],
+    "language_base": "sv",
+    "languages": {
+      "da": {},
+      "no": {}
+    }
+  },
+  {
+    "name": "Allmänt",
+    "id": "general",
+    "settings": [
+      {
+        "type": "header",
+        "content": ""
+      },
+      {
+        "type": "checkbox",
+        "id": "use_favicon",
+        "default": "false",
+        "label": "Använd favicon?",
+        "info": "Lägg till en ikon för din webbutik"
+      },
+      {
+        "type": "image",
+        "id": "favicon.png",
+        "label": "Favicon",
+        "max-width": 64,
+        "max-height": 64,
+        "info": "Bör laddas upp i PNG-format"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_breadcrumbs",
+        "default": "true",
+        "label": "Visa breadcrumbs"
+      },
+      {
+        "type": "select",
+        "id": "card_padding",
+        "default": "",
+        "label": "Marginal på kort",
+        "options": [
+          {
+            "label": "Ingen",
+            "value": ""
+          },
+          {
+            "label": "Använd marginaler",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "card_text_padding",
+        "default": "4",
+        "label": "Marginal på korttext",
+        "options": [
+          {
+            "label": "Ingen",
+            "value": ""
+          },
+          {
+            "label": "Använd marginaler",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "type": "checkbox",
+        "id": "product_lists_show_price",
+        "default": "true",
+        "label": "Produktlistor: Visa priser"
+      },
+      {
+        "type": "checkbox",
+        "id": "product_lists_show_second_image_on_hover",
+        "default": "true",
+        "label": "Produktlistor: Visa andra bilden på hover"
+      },
+      {
+        "type": "checkbox",
+        "id": "product_lists_show_from_label",
+        "default": "false",
+        "label": "Produktlistor: Visa 'Från' på produkter med varianter"
+      },
+      {
+        "type": "checkbox",
+        "id": "product_lists_show_buy_functionality",
+        "default": "true",
+        "label": "Produktlistor: Visa köpknapp"
+      },
+      {
+        "type": "select",
+        "id": "product_lists_show_stockstatus",
+        "default": "hidden",
+        "label": "Produktlistor: Lagerstatus",
+        "options": [
+          {
+            "label": "Visa inte",
+            "value": "hidden"
+          },
+          {
+            "label": "Visa endast ej i lager",
+            "value": "show_out_of_stock"
+          },
+          {
+            "label": "Visa alltid",
+            "value": "show"
+          }
+        ]
+      },
+      {
+        "id": "list_per_row_desktop",
+        "type": "select",
+        "label": "Antal produkter per rad",
+        "default": "4",
+        "options": [
+          {
+            "label": "2 per rad",
+            "value": "2"
+          },
+          {
+            "label": "3 per rad",
+            "value": "3"
+          },
+          {
+            "label": "4 per rad",
+            "value": "4"
+          },
+          {
+            "label": "5 per rad",
+            "value": "5"
+          }
+        ]
+      },
+      {
+        "id": "list_per_row_tablet",
+        "type": "select",
+        "label": "Läsplatta: Antal produkter per rad",
+        "default": "2",
+        "options": [
+          {
+            "label": "2 per rad",
+            "value": "2"
+          },
+          {
+            "label": "3 per rad",
+            "value": "3"
+          }
+        ]
+      },
+      {
+        "id": "list_per_row_mobile",
+        "type": "select",
+        "label": "Mobil: Antal produkter per rad",
+        "default": "1",
+        "options": [
+          {
+            "label": "1 per rad",
+            "value": "1"
+          },
+          {
+            "label": "2 per rad",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "type": "checkbox",
+        "id": "list_image_crop",
+        "default": "false",
+        "label": "Beskär produktbilder",
+        "info": "Beskär produktbilder för ett enhetligt intryck"
+      },
+      {
+        "id": "list_image_aspect_ratio",
+        "type": "select",
+        "label": "Produktbildens proportioner",
+        "info": "",
+        "default": "3/4",
+        "options": [
+          {
+            "label": "Kvadrat 1:1",
+            "value": "1/1"
+          },
+          {
+            "label": "Landskap 4:3",
+            "value": "4/3"
+          },
+          {
+            "label": "Landskap 3:2",
+            "value": "3/2"
+          },
+          {
+            "label": "Porträtt 3:4",
+            "value": "3/4"
+          }
+        ]
+      },
+      {
+        "id": "categories_image_aspect_ratio",
+        "type": "select",
+        "label": "Kategoribilders proportioner",
+        "info": "",
+        "default": "3/4",
+        "options": [
+          {
+            "label": "Kvadrat (1:1)",
+            "value": "1/1"
+          },
+          {
+            "label": "Landskap (4:3)",
+            "value": "4/3"
+          },
+          {
+            "label": "Landskap (3:2)",
+            "value": "3/2"
+          },
+          {
+            "label": "Landskap (5:3)",
+            "value": "5/3"
+          },
+          {
+            "label": "Porträtt (3:4)",
+            "value": "3/4"
+          }
+        ]
+      },
+      {
+        "id": "rounded_corners",
+        "type": "select",
+        "label": "Rundade hörn",
+        "info": "",
+        "default": "-none",
+        "options": [
+          {
+            "label": "Inga rundade hörn",
+            "value": "-none"
+          },
+          {
+            "label": "Liten",
+            "value": "-sm"
+          },
+          {
+            "label": "Mellan",
+            "value": ""
+          },
+          {
+            "label": "Stor",
+            "value": "-md"
+          },
+          {
+            "label": "Större",
+            "value": "-lg"
+          }
+        ]
+      },
+      {
+        "id": "buttons_rounded_corners",
+        "type": "select",
+        "label": "Rundade hörn på knappar",
+        "info": "",
+        "default": "none",
+        "options": [
+          {
+            "label": "Inga rundade hörn",
+            "value": "0"
+          },
+          {
+            "label": "Liten",
+            "value": "0.125"
+          },
+          {
+            "label": "Mellan",
+            "value": "0.25"
+          },
+          {
+            "label": "Stor",
+            "value": "0.375"
+          },
+          {
+            "label": "Större",
+            "value": "0.5"
+          },
+          {
+            "label": "Helt runda",
+            "value": "9999"
+          }
+        ]
+      },
+      {
+        "id": "inputs_rounded_corners",
+        "type": "select",
+        "label": "Rundade hörn på inmatningsfält",
+        "info": "",
+        "default": "0.125",
+        "options": [
+          {
+            "label": "Inga rundade hörn",
+            "value": "0"
+          },
+          {
+            "label": "Liten",
+            "value": "0.125"
+          },
+          {
+            "label": "Mellan",
+            "value": "0.25"
+          }
+        ]
+      },
+      {
+        "id": "gap_size",
+        "type": "select",
+        "label": "Avstånd i layouten",
+        "default": "4",
+        "options": [
+          {
+            "label": "Litet",
+            "value": "0.75"
+          },
+          {
+            "label": "Mellan",
+            "value": "1"
+          },
+          {
+            "label": "Stort",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "id": "transition_speed",
+        "type": "select",
+        "label": "Hastighet på animationer",
+        "info": "",
+        "default": "0.5",
+        "options": [
+          {
+            "label": "Ingen",
+            "value": "0"
+          },
+          {
+            "label": "Snabb",
+            "value": "0.1"
+          },
+          {
+            "label": "Mellan",
+            "value": "0.5"
+          },
+          {
+            "label": "Långsam",
+            "value": "0.8"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "shadow_size",
+        "default": "none",
+        "label": "Skuggor",
+        "options": [
+          {
+            "label": "Ingen",
+            "value": "none"
+          },
+          {
+            "label": "Liten",
+            "value": "small"
+          },
+          {
+            "label": "Mellan",
+            "value": "medium"
+          },
+          {
+            "label": "Stor",
+            "value": "large"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Färger och typsnitt",
+    "id": "colors-and-fonts",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Colors & fonts"
+      },
+      {
+        "type": "select",
+        "id": "body_font_family",
+        "default": "Google_Asap_400,600,700_sans",
+        "label": "Allmän typsnitt",
+        "options": [
+          {
+            "value": "Google_Asap_400,700_sans",
+            "label": "Asap",
+            "group": "Sans-serif | Google Web Fonts"
+          },
+          {
+            "value": "Arial, 'Helvetica Neue', Helvetica, sans-serif",
+            "label": "Arial",
+            "group": "Sans-serif"
+          },
+          {
+            "value": "'Avant Garde', Avantgarde, 'Century Gothic', CenturyGothic, 'AppleGothic', sans-serif",
+            "label": "Avant Garde",
+            "group": "Sans-serif"
+          },
+          {
+            "value": "Candara, Calibri, Segoe, 'Segoe UI', Optima, Arial, sans-serif",
+            "label": "Candara",
+            "group": "Sans-serif"
+          },
+          {
+            "value": "Geneva, Tahoma, Verdana, sans-serif",
+            "label": "Geneva",
+            "group": "Sans-serif"
+          },
+          {
+            "value": "'Gill Sans', 'Gill Sans MT', Calibri, sans-serif",
+            "label": "Gill Sans",
+            "group": "Sans-serif"
+          },
+          {
+            "value": "'HelveticaNeue', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "label": "Helvetica Neue",
+            "group": "Sans-serif"
+          },
+          {
+            "value": "Google_Arimo_700_sans",
+            "label": "Arimo Bold",
+            "group": "Sans-serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Droid+Sans_400,700_sans",
+            "label": "Droid Sans",
+            "group": "Sans-serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Exo_400,600,700_sans",
+            "label": "Exo",
+            "group": "Sans-serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Karla_400,700_sans",
+            "label": "Karla",
+            "group": "Sans-serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Lato_400,700_sans",
+            "label": "Lato",
+            "group": "Sans-serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Lobster+Two_400,700_sans",
+            "label": "Lobster Two",
+            "group": "Sans-serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_IBM+Plex+Sans_400,600,700_sans, ui-sans-serif, system-ui, -apple-system, sans-serif",
+            "label": "IBM Plex Sans",
+            "group": "Sans-serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Josefin+Sans_400,600_sans",
+            "label": "Josefin Sans",
+            "group": "Sans-serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Josefin+Slab_400,600_sans",
+            "label": "Josefin Slab",
+            "group": "Sans-serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Libre+Franklin_400,700_sans, ui-sans-serif, system-ui, -apple-system, sans-serif",
+            "label": "Libre Franklin",
+            "group": "Sans-serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Merriweather_400,600,700_serif",
+            "label": "Merriweather",
+            "group": "Serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Montserrat_400,600_sans",
+            "label": "Montserrat",
+            "group": "Sans-serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Noto+Sans_400,600,700_sans, ui-sans-serif, system-ui, -apple-system, sans-serif",
+            "label": "Noto Sans",
+            "group": "Sans-serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Noto+Serif_400,600,700_serif",
+            "label": "Noto Serif",
+            "group": "Serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Open+Sans_400,700_sans",
+            "label": "Open Sans",
+            "group": "Sans-serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_PT+Sans_400,700_sans",
+            "label": "PT Sans",
+            "group": "Sans-serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Quantico_400,700_sans",
+            "label": "Quantico",
+            "group": "Sans-serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Roboto_400,700_sans",
+            "label": "Roboto",
+            "group": "Sans-serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Source+Sans+Pro_400,700_sans",
+            "label": "Source Sans Pro",
+            "group": "Sans-serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Ubuntu_400,700_sans",
+            "label": "Ubuntu",
+            "group": "Sans-serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Work-Sans_400,700_sans",
+            "label": "Work Sans",
+            "group": "Sans-serif | Google Web Fonts"
+          },
+          {
+            "value": "Baskerville, 'Baskerville Old Face', 'Hoefler Text', Garamond, 'Times New Roman', serif",
+            "label": "Baskerville",
+            "group": "Serif"
+          },
+          {
+            "value": "'Big Caslon', 'Book Antiqua', 'Palatino Linotype', Georgia, serif",
+            "label": "Big Caslon",
+            "group": "Serif"
+          },
+          {
+            "value": "'Calisto MT', 'Bookman Old Style', Bookman, 'Goudy Old Style', Garamond, 'Hoefler Text', 'Bitstream Charter', Georgia, serif",
+            "label": "Calisto MT",
+            "group": "Serif"
+          },
+          {
+            "value": "Garamond, Baskerville, 'Baskerville Old Face', 'Hoefler Text', 'Times New Roman', serif",
+            "label": "Garamond",
+            "group": "Serif"
+          },
+          {
+            "value": "TimesNewRoman, 'Times New Roman', Times, Baskerville, Georgia, serif",
+            "label": "Times New Roman",
+            "group": "Serif"
+          },
+          {
+            "value": "Google_Arvo_400,700_serif",
+            "label": "Arvo",
+            "group": "Serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Crimson+Text_400,700_serif",
+            "label": "Crimson Text",
+            "group": "Serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Droid+Serif_400,700_serif",
+            "label": "Droid Serif",
+            "group": "Serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Inter_400,700_serif",
+            "label": "Inter",
+            "group": "Serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Lora_400,700_serif",
+            "label": "Lora",
+            "group": "Serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Old+Standard+TT_400,700_serif",
+            "label": "Old Standard",
+            "group": "Serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_PT+Serif_400,700_serif",
+            "label": "PT Serif",
+            "group": "Serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Vollkorn_400,700_serif",
+            "label": "Vollkorn",
+            "group": "Serif | Google Web Fonts"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "headings_font_family",
+        "default": "Google_Epilogue_400,600,700_sans, ui-sans-serif, system-ui, -apple-system, sans-serif",
+        "label": "Rubrik typsnitt",
+        "options": [
+          {
+            "value": "Arial, 'Helvetica Neue', Helvetica, sans-serif",
+            "label": "Arial",
+            "group": "Sans-serif"
+          },
+          {
+            "value": "Google_Arimo_700_sans",
+            "label": "Arimo Bold",
+            "group": "Sans-serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Asap_400,600,700_sans, ui-sans-serif, system-ui, -apple-system, sans-serif",
+            "label": "Asap",
+            "group": "Sans-serif | Google Web Fonts"
+          },
+          {
+            "value": "'Avant Garde', Avantgarde, 'Century Gothic', CenturyGothic, 'AppleGothic', sans-serif",
+            "label": "Avant Garde",
+            "group": "Sans-serif"
+          },
+          {
+            "value": "Candara, Calibri, Segoe, 'Segoe UI', Optima, Arial, sans-serif",
+            "label": "Candara",
+            "group": "Sans-serif"
+          },
+          {
+            "value": "Google_Droid+Sans_400,700_sans",
+            "label": "Droid Sans",
+            "group": "Sans-serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Epilogue_400,600,700_sans, ui-sans-serif, system-ui, -apple-system, sans-serif",
+            "label": "Epilogue",
+            "group": "Sans-serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Fira+Sans_400,600,700_sans, ui-sans-serif, system-ui, -apple-system, sans-serif",
+            "label": "Fira Sans",
+            "group": "Sans-serif | Google Web Fonts"
+          },
+          {
+            "value": "Geneva, Tahoma, Verdana, sans-serif",
+            "label": "Geneva",
+            "group": "Sans-serif"
+          },
+          {
+            "value": "'Gill Sans', 'Gill Sans MT', Calibri, sans-serif",
+            "label": "Gill Sans",
+            "group": "Sans-serif"
+          },
+          {
+            "value": "'HelveticaNeue', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "label": "Helvetica Neue",
+            "group": "Sans-serif"
+          },
+          {
+            "value": "Google_IBM+Plex+Sans_400,600,700_sans, ui-sans-serif, system-ui, -apple-system, sans-serif",
+            "label": "IBM Plex Sans",
+            "group": "Sans-serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Karla_400,700_sans",
+            "label": "Karla",
+            "group": "Sans-serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Lato_400,700_sans",
+            "label": "Lato",
+            "group": "Sans-serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Libre+Franklin_400,700_sans, ui-sans-serif, system-ui, -apple-system, sans-serif",
+            "label": "Libre Franklin",
+            "group": "Sans-serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Lobster+Two_400,700_sans",
+            "label": "Lobster Two",
+            "group": "Sans-serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Josefin+Sans_400,600_sans",
+            "label": "Josefin Sans",
+            "group": "Sans-serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Josefin+Slab_400,600_sans",
+            "label": "Josefin Slab",
+            "group": "Sans-serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Jost_400,600,700_sans, ui-sans-serif, system-ui, -apple-system, sans-serif",
+            "label": "Jost",
+            "group": "Sans-serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Merriweather_400,600,700_serif",
+            "label": "Merriweather",
+            "group": "Serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Montserrat_400,600_sans",
+            "label": "Montserrat",
+            "group": "Sans-serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Noto+Sans_400,600,700_sans, ui-sans-serif, system-ui, -apple-system, sans-serif",
+            "label": "Noto Sans",
+            "group": "Sans-serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Noto+Serif_400,600,700_serif",
+            "label": "Noto Serif",
+            "group": "Serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Open+Sans_400,700_sans",
+            "label": "Open Sans",
+            "group": "Sans-serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Playfair+Display_400,600,700_serif",
+            "label": "Playfair Display",
+            "group": "Serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_PT+Sans_400,700_sans",
+            "label": "PT Sans",
+            "group": "Sans-serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Quantico_400,700_sans",
+            "label": "Quantico",
+            "group": "Sans-serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Quicksand_400,600,700_sans, ui-sans-serif, system-ui, -apple-system, sans-serif",
+            "label": "Quicksand",
+            "group": "Sans-serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Roboto_400,700_sans",
+            "label": "Roboto",
+            "group": "Sans-serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Source+Sans+Pro_400,700_sans",
+            "label": "Source Sans Pro",
+            "group": "Sans-serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Ubuntu_400,700_sans",
+            "label": "Ubuntu",
+            "group": "Sans-serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Work-Sans_400,700_sans",
+            "label": "Work Sans",
+            "group": "Sans-serif | Google Web Fonts"
+          },
+          {
+            "value": "Baskerville, 'Baskerville Old Face', 'Hoefler Text', Garamond, 'Times New Roman', serif",
+            "label": "Baskerville",
+            "group": "Serif"
+          },
+          {
+            "value": "'Big Caslon', 'Book Antiqua', 'Palatino Linotype', Georgia, serif",
+            "label": "Big Caslon",
+            "group": "Serif"
+          },
+          {
+            "value": "'Calisto MT', 'Bookman Old Style', Bookman, 'Goudy Old Style', Garamond, 'Hoefler Text', 'Bitstream Charter', Georgia, serif",
+            "label": "Calisto MT",
+            "group": "Serif"
+          },
+          {
+            "value": "Google_DM+Serif+Display_400,700_serif",
+            "label": "DM Serif Display",
+            "group": "Serif | Google Web Fonts"
+          },
+          {
+            "value": "Garamond, Baskerville, 'Baskerville Old Face', 'Hoefler Text', 'Times New Roman', serif",
+            "label": "Garamond",
+            "group": "Serif"
+          },
+          {
+            "value": "TimesNewRoman, 'Times New Roman', Times, Baskerville, Georgia, serif",
+            "label": "Times New Roman",
+            "group": "Serif"
+          },
+          {
+            "value": "Google_Arvo_400,700_serif",
+            "label": "Arvo",
+            "group": "Serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Crimson+Text_400,700_serif",
+            "label": "Crimson Text",
+            "group": "Serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Droid+Serif_400,700_serif",
+            "label": "Droid Serif",
+            "group": "Serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Lora_400,700_serif",
+            "label": "Lora",
+            "group": "Serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Old+Standard+TT_400,700_serif",
+            "label": "Old Standard",
+            "group": "Serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_PT+Serif_400,700_serif",
+            "label": "PT Serif",
+            "group": "Serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Vollkorn_400,700_serif",
+            "label": "Vollkorn",
+            "group": "Serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Clicker+Script_400_sans",
+            "label": "Clicker Script",
+            "group": "Sans-serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Euphoria+Script_400_sans",
+            "label": "Euphoria Script",
+            "group": "Sans-serif | Google Web Fonts"
+          },
+          {
+            "value": "Google_Bodoni+Moda_400,600,700_serif",
+            "label": "Bodoni Moda",
+            "group": "Serif | Google Web Fonts"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "base_font_size",
+        "default": "15",
+        "label": "Fontstorlek",
+        "options": [
+          {
+            "value": "14",
+            "label": "14px"
+          },
+          {
+            "value": "15",
+            "label": "15px"
+          },
+          {
+            "value": "16",
+            "label": "16px"
+          },
+          {
+            "value": "17",
+            "label": "17px"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "heading_font_size_factor",
+        "default": "1",
+        "label": "Rubrikstorlek",
+        "options": [
+          {
+            "value": "0.9",
+            "label": "Mindre"
+          },
+          {
+            "value": "1",
+            "label": "Normal"
+          },
+          {
+            "value": "1.2",
+            "label": "Stor"
+          },
+          {
+            "value": "1.5",
+            "label": "Större"
+          }
+        ]
+      },
+      {
+        "type": "color",
+        "id": "color_primary",
+        "default": "#3bb15c",
+        "label": "Primär färg",
+        "css-variables": ["--color-primary"]
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "default": "#fe6161",
+        "label": "Accentfärg",
+        "css-variables": ["--color-accent"]
+      },
+      {
+        "type": "color",
+        "id": "color_discounted_price",
+        "default": "#b2b97b",
+        "label": "Färg för nedsatt pris",
+        "css-variables": ["--color-discounted-price"]
+      },
+      {
+        "type": "color",
+        "id": "color_navbar",
+        "default": "#dddddd",
+        "label": "Textfärg i meny",
+        "css-variables": ["--color-navbar"]
+      },
+      {
+        "type": "color",
+        "id": "color_background",
+        "default": "#f5f5f5",
+        "label": "Bakgrund",
+        "css-variables": ["--bg-body"]
+      },
+      {
+        "type": "color",
+        "id": "color_input_background",
+        "default": "#f0f0f0",
+        "label": "Bakgrund inmatningsfält",
+        "css-variables": ["--input-bg"]
+      },
+      {
+        "type": "color",
+        "id": "color_input_text",
+        "default": "#505050",
+        "label": "Textfärg inmatningsfält",
+        "css-variables": ["--input-color"]
+      },
+      {
+        "type": "color",
+        "id": "color_foreground",
+        "default": "#505050",
+        "label": "Förgrund / Textfärg",
+        "css-variables": ["--color-text", "--color-foreground"]
+      },
+      {
+        "type": "color",
+        "id": "color_header_background",
+        "default": "#1f262c",
+        "label": "Bakgrund (sidhuvud)",
+        "css-variables": ["--bg-header"]
+      },
+      {
+        "type": "color",
+        "id": "color_card_background",
+        "default": "#ffffff",
+        "label": "Bakgrund (kort)",
+        "css-variables": ["--bg-card"]
+      },
+      {
+        "type": "color",
+        "id": "color_footer",
+        "default": "#dddddd",
+        "label": "Textfärg i sidfot",
+        "css-variables": ["--color-footer"]
+      },
+      {
+        "type": "color",
+        "id": "color_footer_background",
+        "default": "#505050",
+        "label": "Bakgrund (sidfot)",
+        "css-variables": ["--bg-footer"]
+      }
+    ]
+  },
+  {
+    "name": "Sidhuvud",
+    "id": "header",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "sticky_header",
+        "default": "true",
+        "label": "Fäst sidhuvud"
+      },
+      {
+        "type": "checkbox",
+        "id": "use_logo",
+        "default": "true",
+        "label": "Använd logotyp"
+      },
+      {
+        "type": "image",
+        "id": "logo.png",
+        "label": "Logotyp",
+        "max-width": 700,
+        "max-height": 300,
+        "info": "Max 700px bredd"
+      },
+      {
+        "type": "checkbox",
+        "id": "logo_center",
+        "default": "false",
+        "label": "Centrera logotyp"
+      },
+      {
+        "type": "select",
+        "id": "logo_height_desktop",
+        "default": "20",
+        "label": "Logotypens höjd i dator",
+        "options": [
+          {
+            "label": "8",
+            "value": "8"
+          },
+          {
+            "label": "10",
+            "value": "10"
+          },
+          {
+            "label": "12",
+            "value": "12"
+          },
+          {
+            "label": "14",
+            "value": "14"
+          },
+          {
+            "label": "16",
+            "value": "16"
+          },
+          {
+            "label": "20",
+            "value": "20"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "logo_height_mobile",
+        "default": "10",
+        "label": "Logotypens höjd i mobil",
+        "options": [
+          {
+            "label": "8",
+            "value": "8"
+          },
+          {
+            "label": "10",
+            "value": "10"
+          },
+          {
+            "label": "12",
+            "value": "12"
+          },
+          {
+            "label": "14",
+            "value": "14"
+          },
+          {
+            "label": "16",
+            "value": "16"
+          },
+          {
+            "label": "20",
+            "value": "20"
+          }
+        ]
+      },
+      {
+        "id": "desktop_nav_large",
+        "type": "select",
+        "label": "Menyns storlek",
+        "default": false,
+        "options": [
+          {
+            "label": "Liten meny",
+            "value": false
+          },
+          {
+            "label": "Stor meny",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "navbar_desktop_stretch",
+        "type": "checkbox",
+        "label": "Sträck ut menyn (stora menyn)",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "navbar_open_on_hover",
+        "default": "true",
+        "label": "Öppna undermeny på hover"
+      },
+      {
+        "id": "navbar_levels_depth",
+        "type": "select",
+        "label": "Antal synliga undernivåer i menyn (desktop)",
+        "default": "3",
+        "options": [
+          {
+            "label": "Inga undermenyer",
+            "value": "0"
+          },
+          {
+            "label": "1 nivå",
+            "value": "1"
+          },
+          {
+            "label": "2 nivåer",
+            "value": "2"
+          },
+          {
+            "label": "3 nivåer",
+            "value": "3"
+          }
+        ]
+      },
+      {
+        "type": "checkbox",
+        "id": "show_search",
+        "default": "true",
+        "label": "Visa sökfunktion"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_login",
+        "default": "true",
+        "label": "Visa inloggning"
+      }
+    ]
+  },
+  {
+    "name": "Sidosektion",
+    "id": "side_elements",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Sidosektion"
+      },
+      {
+        "type": "checkbox",
+        "id": "use_sidebar_menu",
+        "default": "false",
+        "label": "Använd huvudmeny som sidomeny",
+        "info": "Aktivera denna för att visa en sidomenyfunktion till vänster med huvudmenyn. Header-menyn visar då din top-meny istället."
+      },
+      {
+        "type": "checkbox",
+        "id": "sidebar_expand_first_level",
+        "default": "false",
+        "label": "Visa undermenypunkter utfällda",
+        "info": "Aktivera för att visa första nivån av undermenyer utfällda som standard. Djupare nivåer måste fortfarande fällas ut manuellt."
+      },
+      {
+        "type": "select",
+        "id": "sidebar_width",
+        "default": "3",
+        "label": "Sidofältets bredd",
+        "options": [
+          {
+            "label": "Smal",
+            "value": "2"
+          },
+          {
+            "label": "Normal",
+            "value": "3"
+          },
+          {
+            "label": "Bred",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "type": "color",
+        "id": "sidemenu_main_bgcolor",
+        "default": "",
+        "label": "Huvudmenypunkt bakgrundsfärg",
+        "css-variables": ["--sidemenu-main-bgcolor"]
+      },
+      {
+        "type": "color",
+        "id": "sidemenu_main_textcolor",
+        "default": "#000000",
+        "label": "Huvudmenypunkt textfärg",
+        "css-variables": ["--sidemenu-main-textcolor"]
+      },
+      {
+        "type": "color",
+        "id": "sidemenu_submenu_bgcolor",
+        "default": "",
+        "label": "Undermeny bakgrundsfärg",
+        "css-variables": ["--sidemenu-submenu-bgcolor"]
+      },
+      {
+        "type": "color",
+        "id": "sidemenu_submenu_textcolor",
+        "default": "#000000",
+        "label": "Undermeny textfärg",
+        "css-variables": ["--sidemenu-submenu-textcolor"]
+      },
+      {
+        "type": "dynamic_elements",
+        "id": "side_elements",
+        "default": "sidemenu",
+        "elements": [
+          {
+            "type": "sidecustom",
+            "label": "Egen sektion / HTML",
+            "settings": [
+              {
+                "id": "content",
+                "type": "textarea",
+                "label": "Innehåll",
+                "info": "Stöd för HTML"
+              }
+            ]
+          },
+          {
+            "type": "sidemenu",
+            "label": "Sidomeny",
+            "settings": [
+              {
+                "type": "text",
+                "id": "title",
+                "default": "",
+                "label": "Rubrik (valfritt)"
+              },
+              {
+                "type": "checkbox",
+                "id": "sidemenu_highlight_current",
+                "default": "false",
+                "label": "Markera aktiv sida"
+              },
+              {
+                "type": "select",
+                "id": "sidemenu_font_size",
+                "default": "sidefont-2",
+                "label": "Storlek på menyns typsnitt",
+                "options": [
+                  {
+                    "value": "sidefont-1",
+                    "label": "Extra Liten"
+                  },
+                  {
+                    "value": "sidefont-2",
+                    "label": "Liten"
+                  },
+                  {
+                    "value": "sidefont-3",
+                    "label": "Mellan"
+                  },
+                  {
+                    "value": "sidefont-4",
+                    "label": "Stor"
+                  },
+                  {
+                    "value": "sidefont-5",
+                    "label": "Extra stor"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "sidetitle",
+            "label": "Rubrik",
+            "settings": [
+              {
+                "id": "type",
+                "type": "select",
+                "label": "Välj storlek",
+                "default": "h2",
+                "options": [
+                  {
+                    "label": "Störst",
+                    "value": "h2"
+                  },
+                  {
+                    "label": "Stor",
+                    "value": "h3"
+                  },
+                  {
+                    "label": "Mellan",
+                    "value": "h4"
+                  },
+                  {
+                    "label": "Liten",
+                    "value": "h5"
+                  },
+                  {
+                    "label": "Minst",
+                    "value": "h6"
+                  }
+                ]
+              },
+              {
+                "id": "title",
+                "type": "text",
+                "label": "Rubrik",
+                "default": ""
+              },
+              {
+                "id": "optional_text",
+                "type": "text",
+                "label": "Valfri text",
+                "default": ""
+              },
+              {
+                "id": "text_align",
+                "type": "select",
+                "label": "Justera position",
+                "default": "text-left",
+                "options": [
+                  {
+                    "label": "Vänster",
+                    "value": "text-left"
+                  },
+                  {
+                    "label": "Centrera",
+                    "value": "text-center"
+                  },
+                  {
+                    "label": "Höger",
+                    "value": "text-right"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "sideseparator",
+            "label": "Skiljare/mellanrum",
+            "settings": [
+              {
+                "id": "type",
+                "type": "select",
+                "label": "Typ av skiljare",
+                "default": "visible",
+                "options": [
+                  {
+                    "label": "Med linje",
+                    "value": "visible"
+                  },
+                  {
+                    "label": "Yta utan linje",
+                    "value": "invisible"
+                  }
+                ]
+              },
+              {
+                "id": "size",
+                "type": "select",
+                "label": "Storlek på tom yta",
+                "default": "py-1",
+                "options": [
+                  {
+                    "label": "0",
+                    "value": "py-0"
+                  },
+                  {
+                    "label": "1",
+                    "value": "py-1"
+                  },
+                  {
+                    "label": "2",
+                    "value": "py-2"
+                  },
+                  {
+                    "label": "3",
+                    "value": "py-3"
+                  },
+                  {
+                    "label": "4",
+                    "value": "py-4"
+                  },
+                  {
+                    "label": "5",
+                    "value": "py-5"
+                  },
+                  {
+                    "label": "6",
+                    "value": "py-6"
+                  }
+                ]
+              },
+              {
+                "id": "text",
+                "type": "text",
+                "label": "Valfri text i linje",
+                "default": ""
+              },
+              {
+                "id": "separator_position",
+                "type": "select",
+                "label": "Position på texten",
+                "default": "text-center",
+                "options": [
+                  {
+                    "label": "Vänster",
+                    "value": "text-left"
+                  },
+                  {
+                    "label": "Centrerat",
+                    "value": "text-center"
+                  },
+                  {
+                    "label": "Höger",
+                    "value": "text-right"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "sidenewsletter",
+            "label": "Nyhetsbrev",
+            "settings": [
+              {
+                "type": "text",
+                "id": "text_placeholder",
+                "default": "Ange e-postadress",
+                "label": "Fälttext"
+              }
+            ]
+          },
+          {
+            "type": "sidesearch",
+            "label": "Sökruta",
+            "settings": [
+              {
+                "type": "text",
+                "id": "title",
+                "default": "Sök produkt",
+                "label": "Text i sökruta"
+              }
+            ]
+          },
+          {
+            "type": "sidebanner",
+            "label": "Bild med caption",
+            "settings": [
+              {
+                "id": "sideimage",
+                "type": "image",
+                "label": "Bild",
+                "max-width": 700,
+                "max-height": 1000,
+                "info": "Max. 700px bred",
+                "default": ""
+              },
+              {
+                "id": "sideimage_url",
+                "type": "text",
+                "label": "Valfri länk",
+                "default": ""
+              },
+              {
+                "id": "sideimage_text",
+                "type": "text",
+                "label": "Valfri bildtext",
+                "default": "Bildtext"
+              },
+              {
+                "id": "sideimage_textsize",
+                "type": "select",
+                "label": "Textens storlek",
+                "default": "default",
+                "options": [
+                  {
+                    "label": "Extra liten",
+                    "value": "small"
+                  },
+                  {
+                    "label": "Liten",
+                    "value": "lead"
+                  },
+                  {
+                    "label": "Mellan",
+                    "value": "default"
+                  },
+                  {
+                    "label": "Stor",
+                    "value": "h1"
+                  },
+                  {
+                    "label": "Extra stor",
+                    "value": "display-4"
+                  }
+                ]
+              },
+              {
+                "id": "sidecontent_style",
+                "type": "select",
+                "label": "Innehållets utseende",
+                "default": "dark-overlay text-white",
+                "options": [
+                  {
+                    "label": "Ljus skuggning, mörk text",
+                    "value": "light-overlay text-dark"
+                  },
+                  {
+                    "label": "Ljus skuggning, ljus text",
+                    "value": "light-overlay text-white"
+                  },
+                  {
+                    "label": "Mörk skuggning, mörk text",
+                    "value": "dark-overlay text-dark"
+                  },
+                  {
+                    "label": "Mörk skuggning, ljus text",
+                    "value": "dark-overlay text-white"
+                  },
+                  {
+                    "label": "Ingen skuggning, mörk text",
+                    "value": "text-dark"
+                  },
+                  {
+                    "label": "Ingen skuggning, ljus text",
+                    "value": "text-white"
+                  },
+                  {
+                    "label": "Ingen skuggning",
+                    "value": ""
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Kampanjbanner",
+    "id": "campaignbar",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "show_campaignbar",
+        "default": false,
+        "label": "Visa kampanjbanner"
+      },
+      {
+        "type": "text",
+        "id": "navbar_campaignbar_text",
+        "default": "REA: 20-25% på utvalda produkter",
+        "label": "Text"
+      },
+      {
+        "type": "text",
+        "id": "navbar_campaignbar_url",
+        "default": "",
+        "label": "Länk"
+      },
+      {
+        "type": "color",
+        "id": "navbar_campaignbar_bg_color",
+        "default": "#ddddaa",
+        "label": "Bakgrundsfärg",
+        "css-variables": ["--bg-campaignbar"]
+      },
+      {
+        "type": "color",
+        "id": "navbar_campaignbar_text_color",
+        "default": "#555555",
+        "label": "Textfärg",
+        "css-variables": ["--color-campaignbar"]
+      }
+    ]
+  },
+  {
+    "name": "Startsida",
+    "id": "start",
+    "settings": [
+      {
+        "type": "dynamic_elements",
+        "id": "home_elements",
+        "default": "products",
+        "elements": [
+          {
+            "type": "banners",
+            "label": "Banners",
+            "settings": [
+              {
+                "id": "fullwidth",
+                "type": "checkbox",
+                "default": false,
+                "label": "Visa i fullbredd"
+              },
+              {
+                "type": "select",
+                "id": "text_position",
+                "default": "center-left",
+                "label": "Textposition",
+                "options": [
+                  {
+                    "label": "Mitten / vänsterställd",
+                    "value": "vcenter-hleft"
+                  },
+                  {
+                    "label": "Mitten / centrerad",
+                    "value": "vcenter-hcenter"
+                  },
+                  {
+                    "label": "Botten / vänsterställd",
+                    "value": "vbottom-hleft"
+                  },
+                  {
+                    "label": "Botten / centrerad",
+                    "value": "vbottom-hcenter"
+                  }
+                ]
+              },
+              {
+                "id": "image_first_enabled",
+                "type": "checkbox",
+                "default": true,
+                "label": "Använd bild"
+              },
+              {
+                "id": "image_first",
+                "type": "image",
+                "label": "Bild på första banner (Desktop)",
+                "max-width": 2000,
+                "max-height": 2000
+              },
+              {
+                "id": "use_image_first_mobile",
+                "type": "checkbox",
+                "label": "Använd separat mobilbild för första bannern",
+                "default": false
+              },
+              {
+                "id": "image_first_mobile",
+                "type": "image",
+                "label": "Mobilbild för första banner",
+                "info": "Ladda upp en separat bild optimerad för mobil.",
+                "max-width": 1200,
+                "max-height": 1200
+              },
+              {
+                "id": "use_navbar_background_color",
+                "type": "checkbox",
+                "default": true,
+                "label": "Använd bakgrundsfärg från sidhuvud"
+              },
+              {
+                "id": "subtitle_first",
+                "type": "text",
+                "label": "Ämne",
+                "default": "Inspiration"
+              },
+              {
+                "id": "title_first",
+                "type": "text",
+                "label": "Rubrik",
+                "default": "Utvalda produkter"
+              },
+              {
+                "type": "select",
+                "id": "content_dark_first",
+                "default": "black",
+                "label": "Textfärg",
+                "options": [
+                  {
+                    "label": "Svart",
+                    "value": true
+                  },
+                  {
+                    "label": "Vit",
+                    "value": false
+                  }
+                ]
+              },
+              {
+                "type": "select",
+                "id": "overlay_first",
+                "default": "",
+                "label": "Färgtoning på bild",
+                "options": [
+                  {
+                    "label": "Ingen",
+                    "value": ""
+                  },
+                  {
+                    "label": "Mörk",
+                    "value": "dark"
+                  },
+                  {
+                    "label": "Ljus",
+                    "value": "light"
+                  }
+                ]
+              },
+              {
+                "id": "button_text_first",
+                "type": "text",
+                "label": "Text på länken",
+                "info": "Vid tom visas inte länken",
+                "default": "Se mer"
+              },
+              {
+                "id": "button_link_first",
+                "type": "text",
+                "label": "Länk",
+                "default": ""
+              },
+              {
+                "id": "show_second_banner",
+                "type": "checkbox",
+                "default": false,
+                "label": "Visa andra bannern?"
+              },
+              {
+                "id": "image_second",
+                "type": "image",
+                "label": "Bild på andra banner (Desktop)",
+                "max-width": 2000,
+                "max-height": 2000
+              },
+              {
+                "id": "use_image_second_mobile",
+                "type": "checkbox",
+                "label": "Använd separat mobilbild för andra bannern",
+                "default": false
+              },
+              {
+                "id": "image_second_mobile",
+                "type": "image",
+                "label": "Mobilbild för andra banner",
+                "info": "Ladda upp en separat bild optimerad för mobil.",
+                "max-width": 1200,
+                "max-height": 1200
+              },
+              {
+                "id": "subtitle_second",
+                "type": "text",
+                "label": "Ämne",
+                "default": "Nyheter"
+              },
+              {
+                "id": "title_second",
+                "type": "text",
+                "label": "Rubrik",
+                "default": "Senaste nytt"
+              },
+              {
+                "type": "select",
+                "id": "content_dark_second",
+                "default": "black",
+                "label": "Textfärg",
+                "options": [
+                  {
+                    "label": "Svart",
+                    "value": true
+                  },
+                  {
+                    "label": "Vit",
+                    "value": false
+                  }
+                ]
+              },
+              {
+                "type": "select",
+                "id": "overlay_second",
+                "default": "",
+                "label": "Färgtoning på bild",
+                "options": [
+                  {
+                    "label": "Ingen",
+                    "value": ""
+                  },
+                  {
+                    "label": "Mörk",
+                    "value": "dark"
+                  },
+                  {
+                    "label": "Ljus",
+                    "value": "light"
+                  }
+                ]
+              },
+              {
+                "id": "button_text_second",
+                "type": "text",
+                "label": "Text på länken",
+                "info": "Vid tom visas inte länken",
+                "default": "Se mer"
+              },
+              {
+                "id": "button_link_second",
+                "type": "text",
+                "label": "Länk",
+                "default": ""
+              },
+              {
+                "id": "show_third_banner",
+                "type": "checkbox",
+                "default": false,
+                "label": "Visa tredje bannern?"
+              },
+              {
+                "id": "image_third",
+                "type": "image",
+                "label": "Bild på tredje banner (Desktop)",
+                "max-width": 2000,
+                "max-height": 2000
+              },
+              {
+                "id": "use_image_third_mobile",
+                "type": "checkbox",
+                "label": "Använd separat mobilbild för tredje bannern",
+                "default": false
+              },
+              {
+                "id": "image_third_mobile",
+                "type": "image",
+                "label": "Mobilbild för tredje banner",
+                "info": "Ladda upp en separat bild optimerad för mobil.",
+                "max-width": 1200,
+                "max-height": 1200
+              },
+              {
+                "id": "subtitle_third",
+                "type": "text",
+                "label": "Ämne",
+                "default": "Höstkampanj"
+              },
+              {
+                "id": "title_third",
+                "type": "text",
+                "label": "Rubrik",
+                "default": "Se alla kampanjprodukter"
+              },
+              {
+                "type": "select",
+                "id": "content_dark_third",
+                "default": "black",
+                "label": "Textfärg",
+                "options": [
+                  {
+                    "label": "Svart",
+                    "value": true
+                  },
+                  {
+                    "label": "Vit",
+                    "value": false
+                  }
+                ]
+              },
+              {
+                "type": "select",
+                "id": "overlay_third",
+                "default": "",
+                "label": "Färgtoning på bild",
+                "options": [
+                  {
+                    "label": "Ingen",
+                    "value": ""
+                  },
+                  {
+                    "label": "Mörk",
+                    "value": "dark"
+                  },
+                  {
+                    "label": "Ljus",
+                    "value": "light"
+                  }
+                ]
+              },
+              {
+                "id": "button_text_third",
+                "type": "text",
+                "label": "Text på länken",
+                "info": "Vid tom visas inte länken",
+                "default": "Se mer"
+              },
+              {
+                "id": "button_link_third",
+                "type": "text",
+                "label": "Länk",
+                "default": ""
+              },
+              {
+                "id": "image_desktop_height",
+                "type": "text",
+                "label": "Bildernas höjd på dator (1-100, i procent)",
+                "default": "",
+                "info": "Anges i heltal. 100 gör att bannern fyller hela skärmen"
+              },
+              {
+                "id": "image_mobile_height",
+                "type": "text",
+                "label": "Bildernas höjd på mobila enheter (1-100, i procent)",
+                "default": "",
+                "info": "Anges i heltal"
+              }
+            ]
+          },
+          {
+            "type": "slider",
+            "label": "Bildspel",
+            "settings": [
+              {
+                "id": "fullwidth",
+                "type": "checkbox",
+                "default": false,
+                "label": "Visa i fullbredd"
+              },
+              {
+                "id": "slider_desktop_height",
+                "type": "text",
+                "label": "Bildspelets höjd på desktop (i pixlar)",
+                "default": "700",
+                "info": "Anges i heltal, t.ex. 700"
+              },
+              {
+                "id": "slider_mobile_height",
+                "type": "text",
+                "label": "Bildspelets höjd på mobil (i pixlar)",
+                "default": "500",
+                "info": "Anges i heltal, t.ex. 500"
+              },
+              {
+                "type": "select",
+                "id": "mobile_image_fit",
+                "default": "cover",
+                "label": "Bildanpassning på mobil",
+                "info": "Välj hur bilden ska visas på mindre skärmar",
+                "options": [
+                  {
+                    "label": "Täck hela området (rekommenderas)",
+                    "value": "cover"
+                  },
+                  {
+                    "label": "Visa hela bilden (kan visa bakgrund)",
+                    "value": "contain"
+                  },
+                  {
+                    "label": "Fyll bredden",
+                    "value": "cover-width"
+                  }
+                ]
+              },
+              {
+                "id": "autoplay",
+                "type": "checkbox",
+                "default": true,
+                "label": "Automatiskt bildspel"
+              },
+              {
+                "id": "autoplay_delay",
+                "type": "text",
+                "label": "Fördröjning mellan bilderna (i millisekunder)",
+                "default": "5000",
+                "info": "T.ex. 5000 för 5 sekunder"
+              },
+              {
+                "id": "image1",
+                "type": "image",
+                "label": "#1 Bild (Desktop)",
+                "max-width": 2000,
+                "max-height": 2000
+              },
+              {
+                "id": "use_image1_mobile",
+                "type": "checkbox",
+                "label": "#1 Använd separat mobilbild",
+                "default": false
+              },
+              {
+                "id": "image1_mobile",
+                "type": "image",
+                "label": "#1 Mobilbild",
+                "info": "Ladda upp en separat bild optimerad för mobil.",
+                "max-width": 1200,
+                "max-height": 1200
+              },
+              {
+                "id": "image1_title",
+                "type": "text",
+                "label": "#1 Rubrik",
+                "default": "Välkommen till vår butik"
+              },
+              {
+                "id": "image1_description",
+                "type": "textarea",
+                "label": "#1 Beskrivning",
+                "default": "Upptäck vårt sortiment av högkvalitativa produkter"
+              },
+              {
+                "id": "image1_button_text",
+                "type": "text",
+                "label": "#1 Knapptext",
+                "default": "Handla nu"
+              },
+              {
+                "id": "image1_button_link",
+                "type": "text",
+                "label": "#1 Länk",
+                "default": ""
+              },
+              {
+                "type": "select",
+                "id": "image1_text_position",
+                "default": "center-left",
+                "label": "#1 Textposition",
+                "options": [
+                  {
+                    "label": "Vänster",
+                    "value": "left"
+                  },
+                  {
+                    "label": "Mitten",
+                    "value": "center"
+                  },
+                  {
+                    "label": "Höger",
+                    "value": "right"
+                  }
+                ]
+              },
+              {
+                "type": "select",
+                "id": "image1_text_color",
+                "default": "white",
+                "label": "#1 Textfärg",
+                "options": [
+                  {
+                    "label": "Vit",
+                    "value": "white"
+                  },
+                  {
+                    "label": "Svart",
+                    "value": "black"
+                  }
+                ]
+              },
+              {
+                "type": "select",
+                "id": "image1_overlay",
+                "default": "dark",
+                "label": "#1 Färgtoning på bild",
+                "options": [
+                  {
+                    "label": "Ingen",
+                    "value": ""
+                  },
+                  {
+                    "label": "Mörk",
+                    "value": "dark"
+                  },
+                  {
+                    "label": "Ljus",
+                    "value": "light"
+                  }
+                ]
+              },
+              {
+                "id": "use_image2",
+                "type": "checkbox",
+                "label": "#2 Använd bild 2",
+                "default": false
+              },
+              {
+                "id": "image2",
+                "type": "image",
+                "label": "#2 Bild (Desktop)",
+                "max-width": 2000,
+                "max-height": 2000
+              },
+              {
+                "id": "use_image2_mobile",
+                "type": "checkbox",
+                "label": "#2 Använd separat mobilbild",
+                "default": false
+              },
+              {
+                "id": "image2_mobile",
+                "type": "image",
+                "label": "#2 Mobilbild",
+                "info": "Ladda upp en separat bild optimerad för mobil.",
+                "max-width": 1200,
+                "max-height": 1200
+              },
+              {
+                "id": "image2_title",
+                "type": "text",
+                "label": "#2 Rubrik",
+                "default": "Nya kollektionen"
+              },
+              {
+                "id": "image2_description",
+                "type": "textarea",
+                "label": "#2 Beskrivning",
+                "default": "Se årets nyheter och trender"
+              },
+              {
+                "id": "image2_button_text",
+                "type": "text",
+                "label": "#2 Knapptext",
+                "default": "Se mer"
+              },
+              {
+                "id": "image2_button_link",
+                "type": "text",
+                "label": "#2 Länk",
+                "default": ""
+              },
+              {
+                "type": "select",
+                "id": "image2_text_position",
+                "default": "center-left",
+                "label": "#2 Textposition",
+                "options": [
+                  {
+                    "label": "Vänster",
+                    "value": "left"
+                  },
+                  {
+                    "label": "Mitten",
+                    "value": "center"
+                  },
+                  {
+                    "label": "Höger",
+                    "value": "right"
+                  }
+                ]
+              },
+              {
+                "type": "select",
+                "id": "image2_text_color",
+                "default": "white",
+                "label": "#2 Textfärg",
+                "options": [
+                  {
+                    "label": "Vit",
+                    "value": "white"
+                  },
+                  {
+                    "label": "Svart",
+                    "value": "black"
+                  }
+                ]
+              },
+              {
+                "type": "select",
+                "id": "image2_overlay",
+                "default": "dark",
+                "label": "#2 Färgtoning på bild",
+                "options": [
+                  {
+                    "label": "Ingen",
+                    "value": ""
+                  },
+                  {
+                    "label": "Mörk",
+                    "value": "dark"
+                  },
+                  {
+                    "label": "Ljus",
+                    "value": "light"
+                  }
+                ]
+              },
+              {
+                "id": "use_image3",
+                "type": "checkbox",
+                "label": "#3 Använd bild 3",
+                "default": false
+              },
+              {
+                "id": "image3",
+                "type": "image",
+                "label": "#3 Bild (Desktop)",
+                "max-width": 2000,
+                "max-height": 2000
+              },
+              {
+                "id": "use_image3_mobile",
+                "type": "checkbox",
+                "label": "#3 Använd separat mobilbild",
+                "default": false
+              },
+              {
+                "id": "image3_mobile",
+                "type": "image",
+                "label": "#3 Mobilbild",
+                "info": "Ladda upp en separat bild optimerad för mobil.",
+                "max-width": 1200,
+                "max-height": 1200
+              },
+              {
+                "id": "image3_title",
+                "type": "text",
+                "label": "#3 Rubrik",
+                "default": "Specialerbjudanden"
+              },
+              {
+                "id": "image3_description",
+                "type": "textarea",
+                "label": "#3 Beskrivning",
+                "default": "Ta del av våra bästa erbjudanden"
+              },
+              {
+                "id": "image3_button_text",
+                "type": "text",
+                "label": "#3 Knapptext",
+                "default": "Upptäck mer"
+              },
+              {
+                "id": "image3_button_link",
+                "type": "text",
+                "label": "#3 Länk",
+                "default": ""
+              },
+              {
+                "type": "select",
+                "id": "image3_text_position",
+                "default": "center-left",
+                "label": "#3 Textposition",
+                "options": [
+                  {
+                    "label": "Vänster",
+                    "value": "left"
+                  },
+                  {
+                    "label": "Mitten",
+                    "value": "center"
+                  },
+                  {
+                    "label": "Höger",
+                    "value": "right"
+                  }
+                ]
+              },
+              {
+                "type": "select",
+                "id": "image3_text_color",
+                "default": "white",
+                "label": "#3 Textfärg",
+                "options": [
+                  {
+                    "label": "Vit",
+                    "value": "white"
+                  },
+                  {
+                    "label": "Svart",
+                    "value": "black"
+                  }
+                ]
+              },
+              {
+                "type": "select",
+                "id": "image3_overlay",
+                "default": "dark",
+                "label": "#3 Färgtoning på bild",
+                "options": [
+                  {
+                    "label": "Ingen",
+                    "value": ""
+                  },
+                  {
+                    "label": "Mörk",
+                    "value": "dark"
+                  },
+                  {
+                    "label": "Ljus",
+                    "value": "light"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "blog",
+            "label": "Blogg",
+            "settings": [
+              {
+                "id": "title",
+                "type": "text",
+                "label": "Rubrik",
+                "default": "Blogg"
+              },
+              {
+                "id": "description",
+                "type": "textarea",
+                "label": "Beskrivning",
+                "default": "Våra senaste nyheter"
+              },
+              {
+                "id": "posts",
+                "type": "blogtag",
+                "label": "Hämta senaste inläggen med följande tagg",
+                "info": "Lämna blankt för att hämta alla senaste",
+                "default": ""
+              },
+              {
+                "type": "select",
+                "id": "blog_posts_per_row_desktop",
+                "default": "3",
+                "label": "Antal inlägg per rad",
+                "options": [
+                  {
+                    "label": "1 per rad",
+                    "value": "1"
+                  },
+                  {
+                    "label": "2 per rad",
+                    "value": "2"
+                  },
+                  {
+                    "label": "3 per rad",
+                    "value": "3"
+                  },
+                  {
+                    "label": "4 per rad",
+                    "value": "4"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "categories",
+            "label": "Kategorier",
+            "settings": [
+              {
+                "id": "title",
+                "type": "text",
+                "label": "Rubrik",
+                "default": "Kategorier"
+              },
+              {
+                "id": "title_position",
+                "type": "select",
+                "label": "Kategorititelns position",
+                "default": "overlay",
+                "options": [
+                  {
+                    "label": "Ovanpå bilden",
+                    "value": "overlay"
+                  },
+                  {
+                    "label": "Nedanför bilden",
+                    "value": "below"
+                  },
+                  {
+                    "label": "Visa inte",
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "type": "select",
+                "id": "text_alignment",
+                "default": "left",
+                "label": "Textjustering",
+                "options": [
+                  {
+                    "label": "Vänsterställd",
+                    "value": "left"
+                  },
+                  {
+                    "label": "Centrerad",
+                    "value": "center"
+                  }
+                ]
+              },
+              {
+                "type": "select",
+                "id": "image_aspect_ratio",
+                "label": "Kategoriernas proportioner",
+                "default": "3/4",
+                "options": [
+                  {
+                    "label": "Kvadrat 1:1",
+                    "value": "1/1"
+                  },
+                  {
+                    "label": "Landskap 4:3",
+                    "value": "4/3"
+                  },
+                  {
+                    "label": "Landskap 2:1",
+                    "value": "2/1"
+                  },
+                  {
+                    "label": "Landskap 3:2",
+                    "value": "3/2"
+                  },
+                  {
+                    "label": "Porträtt 3:4",
+                    "value": "3/4"
+                  }
+                ]
+              },
+              {
+                "id": "category1",
+                "type": "categorydata",
+                "label": "Välj produktkategori",
+                "default": "1",
+                "info": ""
+              },
+              {
+                "type": "checkbox",
+                "id": "show_category1",
+                "default": true,
+                "label": "Visa kategorin"
+              },
+              {
+                "id": "category2",
+                "type": "categorydata",
+                "label": "Välj produktkategori",
+                "default": "1",
+                "info": ""
+              },
+              {
+                "type": "checkbox",
+                "id": "show_category2",
+                "default": true,
+                "label": "Visa kategorin"
+              },
+              {
+                "id": "category3",
+                "type": "categorydata",
+                "label": "Välj produktkategori",
+                "default": "1",
+                "info": ""
+              },
+              {
+                "type": "checkbox",
+                "id": "show_category3",
+                "default": true,
+                "label": "Visa kategorin"
+              },
+              {
+                "id": "category4",
+                "type": "categorydata",
+                "label": "Välj produktkategori",
+                "default": "1",
+                "info": ""
+              },
+              {
+                "type": "checkbox",
+                "id": "show_category4",
+                "default": true,
+                "label": "Visa kategorin"
+              }
+            ]
+          },
+          {
+            "type": "custom_html",
+            "label": "Egen sektion / HTML",
+            "settings": [
+              {
+                "id": "content",
+                "type": "textarea",
+                "label": "Innehåll",
+                "info": "Stöd för HTML"
+              }
+            ]
+          },
+          {
+            "type": "feature",
+            "label": "Bild med text",
+            "settings": [
+              {
+                "id": "image_first_column",
+                "type": "select",
+                "label": "Bildens och textens placering",
+                "default": "1",
+                "options": [
+                  {
+                    "label": "Bild  till vänster",
+                    "value": true
+                  },
+                  {
+                    "label": "Bild till höger",
+                    "value": false
+                  }
+                ]
+              },
+              {
+                "id": "image",
+                "type": "image",
+                "label": "Bild",
+                "max-width": 2000,
+                "max-height": 2000,
+                "default": ""
+              },
+              {
+                "id": "title",
+                "type": "text",
+                "label": "Rubrik",
+                "default": "Text med bild"
+              },
+              {
+                "id": "description",
+                "type": "textarea",
+                "label": "Beskrivning",
+                "default": "Du ändrar text och bild under Utseende > Tema"
+              },
+              {
+                "id": "button_url",
+                "type": "text",
+                "label": "Länk på knapp",
+                "default": ""
+              },
+              {
+                "id": "button_text",
+                "type": "text",
+                "label": "Text på knapp",
+                "default": "Knapptext"
+              },
+              {
+                "id": "feature_usp1_title",
+                "type": "text",
+                "label": "Första fördelspunkten",
+                "default": "Valfri text"
+              },
+              {
+                "id": "feature_usp1_text",
+                "type": "textarea",
+                "label": "Första fördelspunkten",
+                "default": "Lorem ipsum"
+              },
+              {
+                "id": "feature_usp2_title",
+                "type": "text",
+                "label": "Andra fördelspunkten",
+                "default": "Valfri text"
+              },
+              {
+                "id": "feature_usp2_text",
+                "type": "textarea",
+                "label": "Andra fördelspunkten",
+                "default": "Lorem ipsum"
+              },
+              {
+                "id": "feature_usp3_title",
+                "type": "text",
+                "label": "Tredje fördelspunkten",
+                "default": "Valfri text"
+              },
+              {
+                "id": "feature_usp3_text",
+                "type": "textarea",
+                "label": "Tredje fördelspunkten",
+                "default": "Lorem ipsum"
+              }
+            ]
+          },
+          {
+            "type": "video",
+            "label": "Video med text",
+            "settings": [
+              {
+                "id": "fullwidth",
+                "type": "checkbox",
+                "default": true,
+                "label": "Visa i fullbredd"
+              },
+              {
+                "id": "video_desktop_height",
+                "type": "text",
+                "label": "Höjd (desktop)",
+                "default": "80vh",
+                "info": "T.ex. 600px, 80vh eller 100vh"
+              },
+              {
+                "id": "video_mobile_height",
+                "type": "text",
+                "label": "Höjd (mobil)",
+                "default": "65vh",
+                "info": "T.ex. 400px eller 65vh"
+              },
+              {
+                "id": "video_url",
+                "type": "text",
+                "label": "Videolänk (MP4)",
+                "default": "",
+                "info": "Klistra in direktlänk till en MP4-fil, eller ladda upp i temats filer och klistra in URL:en."
+              },
+              {
+                "id": "poster_image",
+                "type": "image",
+                "label": "Poster / reservbild",
+                "max-width": 2000,
+                "max-height": 2000,
+                "default": "",
+                "info": "Visas medan videon laddas, eller om ingen videolänk är angiven."
+              },
+              {
+                "type": "select",
+                "id": "text_position",
+                "default": "vcenter-hcenter",
+                "label": "Textposition",
+                "options": [
+                  {
+                    "label": "Mitten / centrerad",
+                    "value": "vcenter-hcenter"
+                  },
+                  {
+                    "label": "Mitten / vänsterställd",
+                    "value": "vcenter-hleft"
+                  },
+                  {
+                    "label": "Botten / centrerad",
+                    "value": "vbottom-hcenter"
+                  },
+                  {
+                    "label": "Botten / vänsterställd",
+                    "value": "vbottom-hleft"
+                  }
+                ]
+              },
+              {
+                "type": "select",
+                "id": "text_color",
+                "default": "white",
+                "label": "Textfärg",
+                "options": [
+                  {
+                    "label": "Vit",
+                    "value": "white"
+                  },
+                  {
+                    "label": "Svart",
+                    "value": "black"
+                  }
+                ]
+              },
+              {
+                "type": "select",
+                "id": "overlay",
+                "default": "dark",
+                "label": "Färgtoning över video",
+                "options": [
+                  {
+                    "label": "Ingen",
+                    "value": ""
+                  },
+                  {
+                    "label": "Mörk",
+                    "value": "dark"
+                  },
+                  {
+                    "label": "Ljus",
+                    "value": "light"
+                  }
+                ]
+              },
+              {
+                "id": "subtitle",
+                "type": "text",
+                "label": "Ämnesrad",
+                "default": "Ny kollektion"
+              },
+              {
+                "id": "title",
+                "type": "text",
+                "label": "Rubrik",
+                "default": "Definiera din stil"
+              },
+              {
+                "id": "description",
+                "type": "textarea",
+                "label": "Beskrivning",
+                "default": "Upptäck säsongens silhuetter – tidlösa material och looker skapade för att bäras."
+              },
+              {
+                "id": "button_url",
+                "type": "text",
+                "label": "Länk på knapp",
+                "default": "/"
+              },
+              {
+                "id": "button_text",
+                "type": "text",
+                "label": "Text på knapp",
+                "default": "Utforska kollektionen"
+              },
+              {
+                "id": "autoplay",
+                "type": "checkbox",
+                "default": true,
+                "label": "Spela upp automatiskt"
+              },
+              {
+                "id": "muted",
+                "type": "checkbox",
+                "default": true,
+                "label": "Ljud av (krävs för autoplay)"
+              },
+              {
+                "id": "loop",
+                "type": "checkbox",
+                "default": true,
+                "label": "Loopa videon"
+              }
+            ]
+          },
+          {
+            "type": "page",
+            "label": "Infoga sida",
+            "settings": [
+              {
+                "id": "page",
+                "type": "page",
+                "label": "Välj sida",
+                "default": "2"
+              }
+            ]
+          },
+          {
+            "type": "products",
+            "label": "Products",
+            "settings": [
+              {
+                "id": "title",
+                "type": "text",
+                "label": "Rubrik",
+                "default": "Valfri rubrik för sektionen 'Produkter'"
+              },
+              {
+                "id": "products",
+                "type": "category",
+                "label": "Välj produktkategori",
+                "default": "1",
+                "info": "Visar upp till 4 produkter"
+              }
+            ]
+          },
+          {
+            "type": "productslider",
+            "label": "Produktkarusell",
+            "settings": [
+              {
+                "id": "fullwidth",
+                "type": "checkbox",
+                "default": false,
+                "label": "Visa i fullbredd"
+              },
+              {
+                "id": "title",
+                "type": "text",
+                "label": "Rubrik",
+                "default": "Populära produkter"
+              },
+              {
+                "id": "description",
+                "type": "textarea",
+                "label": "Beskrivning",
+                "default": ""
+              },
+              {
+                "id": "text_align",
+                "type": "select",
+                "label": "Textjustering",
+                "default": "left",
+                "options": [
+                  {
+                    "label": "Vänster",
+                    "value": "left"
+                  },
+                  {
+                    "label": "Centrerad",
+                    "value": "center"
+                  },
+                  {
+                    "label": "Höger",
+                    "value": "right"
+                  }
+                ]
+              },
+              {
+                "id": "products",
+                "type": "category",
+                "label": "Välj produktkategori",
+                "default": "1",
+                "info": "Visar produkter i ett bildspel"
+              },
+              {
+                "id": "img_crop",
+                "type": "checkbox",
+                "default": true,
+                "label": "Beskär produktbilder",
+                "info": "Beskär produktbilder för ett enhetligt intryck"
+              },
+              {
+                "id": "slides_per_view",
+                "type": "select",
+                "label": "Antal produkter per vy (desktop)",
+                "default": "4",
+                "options": [
+                  {
+                    "label": "2 produkter",
+                    "value": "2"
+                  },
+                  {
+                    "label": "3 produkter",
+                    "value": "3"
+                  },
+                  {
+                    "label": "4 produkter",
+                    "value": "4"
+                  },
+                  {
+                    "label": "5 produkter",
+                    "value": "5"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "separator",
+            "label": "Avskiljare",
+            "settings": [
+              {
+                "id": "text",
+                "type": "text",
+                "label": "Valfri text i linje",
+                "default": ""
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "label": "Rubrik och text",
+            "settings": [
+              {
+                "id": "text_align_heading",
+                "type": "select",
+                "label": "Textjustering (rubrik)",
+                "default": "center",
+                "options": [
+                  {
+                    "label": "Vänster",
+                    "value": "left"
+                  },
+                  {
+                    "label": "Centrerad",
+                    "value": "center"
+                  },
+                  {
+                    "label": "Höger",
+                    "value": "right"
+                  }
+                ]
+              },
+              {
+                "id": "size",
+                "type": "select",
+                "label": "Rubrikstorlek",
+                "default": "h2",
+                "options": [
+                  {
+                    "label": "Störst (H1)",
+                    "value": "h1"
+                  },
+                  {
+                    "label": "Mellan (H2)",
+                    "value": "h2"
+                  },
+                  {
+                    "label": "Mindre (H3)",
+                    "value": "h3"
+                  }
+                ]
+              },
+              {
+                "id": "title",
+                "type": "text",
+                "label": "Rubrik",
+                "default": "Välkommen till butiken!"
+              },
+              {
+                "id": "text_align_text",
+                "type": "select",
+                "label": "Textjustering (text)",
+                "default": "center",
+                "options": [
+                  {
+                    "label": "Vänster",
+                    "value": "left"
+                  },
+                  {
+                    "label": "Centrerad",
+                    "value": "center"
+                  },
+                  {
+                    "label": "Höger",
+                    "value": "right"
+                  },
+                  {
+                    "label": "Justerad",
+                    "value": "justify"
+                  }
+                ]
+              },
+              {
+                "id": "text",
+                "type": "textarea",
+                "label": "Valfri text",
+                "default": ""
+              }
+            ]
+          },
+          {
+            "type": "usp",
+            "label": "Fördelsboxar",
+            "settings": [
+              {
+                "id": "title",
+                "type": "text",
+                "label": "Rubrik",
+                "default": ""
+              },
+              {
+                "id": "description",
+                "type": "textarea",
+                "label": "Beskrivning",
+                "default": ""
+              },
+              {
+                "type": "checkbox",
+                "id": "show_usp1",
+                "default": "true",
+                "label": "Visa Fördel 1"
+              },
+              {
+                "id": "usp1_title",
+                "type": "text",
+                "label": "Fördel 1 titel",
+                "info": "",
+                "default": "Säkra leveranser"
+              },
+              {
+                "id": "usp1_description",
+                "type": "textarea",
+                "label": "Fördel 1 text",
+                "info": "",
+                "default": "Snabb och trygg frakt till din dörr eller ombud"
+              },
+              {
+                "id": "usp1_icon",
+                "type": "select",
+                "label": "Fördel 1 symbol",
+                "info": "",
+                "default": "icon--truck",
+                "options": [
+                  {
+                    "label": "Byggnad",
+                    "value": "icon--building"
+                  },
+                  {
+                    "label": "Kort",
+                    "value": "icon--card"
+                  },
+                  {
+                    "label": "Support",
+                    "value": "icon--chat"
+                  },
+                  {
+                    "label": "Lastbil",
+                    "value": "icon--truck"
+                  },
+                  {
+                    "label": "Sköld",
+                    "value": "icon--verified"
+                  },
+                  {
+                    "label": "Gubbar",
+                    "value": "icon--people"
+                  },
+                  {
+                    "label": "Butik",
+                    "value": "icon--store"
+                  }
+                ]
+              },
+              {
+                "type": "checkbox",
+                "id": "show_usp2",
+                "default": "true",
+                "label": "Visa fördel 2"
+              },
+              {
+                "id": "usp2_title",
+                "type": "text",
+                "label": "Fördel 2 titel",
+                "info": "",
+                "default": "Frågor eller funderingar?"
+              },
+              {
+                "id": "usp2_description",
+                "type": "textarea",
+                "label": "Fördel 2 text",
+                "info": "",
+                "default": "Kontakta oss gärna - vi hjälper dig snabbt"
+              },
+              {
+                "id": "usp2_icon",
+                "type": "select",
+                "label": "Fördel 2 symbol",
+                "info": "",
+                "default": "icon--chat",
+                "options": [
+                  {
+                    "label": "Byggnad",
+                    "value": "icon--building"
+                  },
+                  {
+                    "label": "Kort",
+                    "value": "icon--card"
+                  },
+                  {
+                    "label": "Support",
+                    "value": "icon--chat"
+                  },
+                  {
+                    "label": "Lastbil",
+                    "value": "icon--truck"
+                  },
+                  {
+                    "label": "Sköld",
+                    "value": "icon--verified"
+                  },
+                  {
+                    "label": "Gubbar",
+                    "value": "icon--people"
+                  },
+                  {
+                    "label": "Butik",
+                    "value": "icon--store"
+                  }
+                ]
+              },
+              {
+                "type": "checkbox",
+                "id": "show_usp3",
+                "default": "true",
+                "label": "Visa Fördel 3"
+              },
+              {
+                "id": "usp3_title",
+                "type": "text",
+                "label": "Fördel 3 titel",
+                "info": "",
+                "default": "Enkel betalning"
+              },
+              {
+                "id": "usp3_description",
+                "type": "textarea",
+                "label": "Fördel 3 text",
+                "info": "",
+                "default": "Flera betalningsalternativ för din bekvämlighet"
+              },
+              {
+                "id": "usp3_icon",
+                "type": "select",
+                "label": "Fördel 3 symbol",
+                "info": "",
+                "default": "icon--card",
+                "options": [
+                  {
+                    "label": "Byggnad",
+                    "value": "icon--building"
+                  },
+                  {
+                    "label": "Kort",
+                    "value": "icon--card"
+                  },
+                  {
+                    "label": "Support",
+                    "value": "icon--chat"
+                  },
+                  {
+                    "label": "Lastbil",
+                    "value": "icon--truck"
+                  },
+                  {
+                    "label": "Sköld",
+                    "value": "icon--verified"
+                  },
+                  {
+                    "label": "Gubbar",
+                    "value": "icon--people"
+                  },
+                  {
+                    "label": "Butik",
+                    "value": "icon--store"
+                  }
+                ]
+              },
+              {
+                "type": "checkbox",
+                "id": "show_usp4",
+                "default": "false",
+                "label": "Visa Fördel 4"
+              },
+              {
+                "id": "usp4_title",
+                "type": "text",
+                "label": "Fördel 4 titel",
+                "info": "",
+                "default": "Lorem ipsum"
+              },
+              {
+                "id": "usp4_description",
+                "type": "textarea",
+                "label": "Fördel 4 text",
+                "info": "",
+                "default": "Lorem ipsum"
+              },
+              {
+                "id": "usp4_icon",
+                "type": "select",
+                "label": "Fördel 4 symbol",
+                "info": "",
+                "default": "icon--store",
+                "options": [
+                  {
+                    "label": "Byggnad",
+                    "value": "icon--building"
+                  },
+                  {
+                    "label": "Kort",
+                    "value": "icon--card"
+                  },
+                  {
+                    "label": "Support",
+                    "value": "icon--chat"
+                  },
+                  {
+                    "label": "Lastbil",
+                    "value": "icon--truck"
+                  },
+                  {
+                    "label": "Sköld",
+                    "value": "icon--verified"
+                  },
+                  {
+                    "label": "Gubbar",
+                    "value": "icon--people"
+                  },
+                  {
+                    "label": "Butik",
+                    "value": "icon--store"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Kategorisida",
+    "id": "category",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Kategorisida"
+      },
+      {
+        "type": "checkbox",
+        "id": "list_show_cattitle",
+        "default": "true",
+        "label": "Visa kategorititel"
+      },
+      {
+        "type": "checkbox",
+        "id": "list_show_subcat",
+        "default": "true",
+        "label": "Visa underkategorier"
+      },
+      {
+        "id": "list_item_aspect_ratio",
+        "type": "select",
+        "label": "Kategorins proportioner",
+        "info": "",
+        "default": "3/4",
+        "options": [
+          {
+            "label": "Kvadrat (1:1)",
+            "value": "1/1"
+          },
+          {
+            "label": "Landskap (4:3)",
+            "value": "4/3"
+          },
+          {
+            "label": "Landskap (3:2)",
+            "value": "3/2"
+          },
+          {
+            "label": "Landskap (2:1)",
+            "value": "2/1"
+          },
+          {
+            "label": "Porträtt (3:4)",
+            "value": "3/4"
+          }
+        ]
+      },
+      {
+        "type": "checkbox",
+        "id": "list_show_subcat_title",
+        "default": "false",
+        "label": "Visa titel för underkategorier"
+      },
+      {
+        "id": "list_title_position",
+        "type": "select",
+        "label": "Kategorititelns position",
+        "info": "",
+        "default": "overlay",
+        "options": [
+          {
+            "label": "Ovanpå bilden",
+            "value": "overlay"
+          },
+          {
+            "label": "Nedanför bilden",
+            "value": "below"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "list_text_alignment",
+        "default": "center",
+        "label": "Textjustering",
+        "options": [
+          {
+            "label": "Vänsterställd",
+            "value": "left"
+          },
+          {
+            "label": "Centrerad",
+            "value": "center"
+          }
+        ]
+      },
+      {
+        "id": "pagination_enabled",
+        "type": "checkbox",
+        "label": "Använd paginering",
+        "default": "true",
+        "options": [
+          {
+            "value": "true",
+            "label": "Paginering aktiv"
+          }
+        ]
+      },
+      {
+        "id": "pagination_product_count",
+        "type": "text",
+        "label": "Antal produkter per sida (paginering)",
+        "default": "50"
+      }
+    ]
+  },
+  {
+    "name": "Produktsida",
+    "id": "product",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Produktsida"
+      },
+      {
+        "type": "select",
+        "id": "productpage_text_alignment",
+        "default": "left",
+        "label": "Textjustering",
+        "options": [
+          {
+            "label": "Vänsterställd",
+            "value": "left"
+          },
+          {
+            "label": "Centrerad",
+            "value": "center"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "id": "productpage_ctabtn_text",
+        "default": "Lägg i korgen",
+        "label": "Köpknapp - I lager:"
+      },
+      {
+        "type": "text",
+        "id": "productpage_ctabtn_soldouttext",
+        "default": "Ej tillgänglig",
+        "label": "Köpknapp - Ej i lager:"
+      },
+      {
+        "type": "text",
+        "id": "productpage_txt_instock",
+        "default": "Finns i lager",
+        "label": "Lagerstatus text - I lager:"
+      },
+      {
+        "type": "text",
+        "id": "productpage_text_outofstock",
+        "default": "Produkten slut i lager",
+        "label": "Lagerstatus för produkt - Ej i lager:"
+      },
+      {
+        "type": "text",
+        "id": "productpage_text_variant_outofstock",
+        "default": "Produktvarianten slut i lager",
+        "label": "Lagerstatus för produktvariant - Ej i lager"
+      },
+      {
+        "type": "text",
+        "id": "productpage_description_text",
+        "default": "Produktbeskrivning",
+        "label": "Titel för produktbeskrivning"
+      },
+      {
+        "type": "text",
+        "id": "productpage_reviews_text",
+        "default": "Recensioner",
+        "label": "Titel för recensioner"
+      },
+      {
+        "type": "text",
+        "id": "productpage_rp_title",
+        "default": "Relaterade produkter",
+        "label": "Titel för relaterade produkter"
+      },
+      {
+        "type": "select",
+        "id": "productpage_show_stockstatus",
+        "default": "show",
+        "label": "Visa lagerstatus",
+        "options": [
+          {
+            "label": "Visa inte",
+            "value": "hidden"
+          },
+          {
+            "label": "Visa endast ej i lager",
+            "value": "show_out_of_stock"
+          },
+          {
+            "label": "Visa alltid",
+            "value": "show"
+          }
+        ]
+      },
+      {
+        "type": "checkbox",
+        "id": "productpage_thumbnails_crop",
+        "default": "false",
+        "label": "Beskär thumbnailbilder"
+      },
+      {
+        "type": "checkbox",
+        "id": "productpage_show_stockqty",
+        "default": "true",
+        "label": "Visa lagersaldo"
+      },
+      {
+        "type": "checkbox",
+        "id": "productpage_show_cart_quantity_picker",
+        "default": "true",
+        "label": "Visa antalväljare"
+      },
+      {
+        "type": "checkbox",
+        "id": "productpage_show_sku",
+        "default": "true",
+        "label": "Visa artikelnummer"
+      },
+      {
+        "type": "checkbox",
+        "id": "productpage_show_shortdesc",
+        "default": "true",
+        "label": "Visa kort beskrivning"
+      },
+      {
+        "type": "checkbox",
+        "id": "productpage_show_supplier_name",
+        "default": "true",
+        "label": "Visa leverantörsnamn"
+      },
+      {
+        "type": "checkbox",
+        "id": "use_productpage_rp",
+        "default": "true",
+        "label": "Visa relaterade produkter"
+      },
+      {
+        "type": "select",
+        "id": "productpage_rp_max_count",
+        "default": "5",
+        "label": "Max antal relaterade produkter",
+        "options": [
+          {
+            "label": "4",
+            "value": "4"
+          },
+          {
+            "label": "5",
+            "value": "5"
+          },
+          {
+            "label": "6",
+            "value": "6"
+          },
+          {
+            "label": "7",
+            "value": "7"
+          },
+          {
+            "label": "8",
+            "value": "8"
+          },
+          {
+            "label": "9",
+            "value": "9"
+          },
+          {
+            "label": "9",
+            "value": "9"
+          },
+          {
+            "label": "10",
+            "value": "10"
+          },
+          {
+            "label": "11",
+            "value": "11"
+          },
+          {
+            "label": "12",
+            "value": "12"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Kontaktsida",
+    "id": "contact",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Toppsektion"
+      },
+      {
+        "type": "text",
+        "id": "contact_title",
+        "default": "Hur kan vi hjälpa dig?",
+        "label": "Titel för kontaktsida"
+      },
+      {
+        "type": "textarea",
+        "id": "contact_text",
+        "default": "",
+        "label": "Text för kontaktsida"
+      },
+      {
+        "type": "checkbox",
+        "id": "contact_show_form",
+        "default": "true",
+        "label": "Visa kontaktformulär"
+      },
+      {
+        "type": "checkbox",
+        "id": "contact_show_contact_details",
+        "default": "true",
+        "label": "Visa kontaktuppgifter"
+      },
+      {
+        "type": "checkbox",
+        "id": "contact_show_address",
+        "default": "true",
+        "label": "Visa adressuppgifter"
+      },
+      {
+        "type": "checkbox",
+        "id": "contact_show_socialicons",
+        "default": "false",
+        "label": "Visa sociala medier"
+      },
+      {
+        "type": "checkbox",
+        "id": "contact_show_map",
+        "default": "false",
+        "label": "Visa karta"
+      },
+      {
+        "id": "map_marker_icon",
+        "type": "select",
+        "label": "Kartsymbol",
+        "info": "",
+        "default": "icon--marker",
+        "options": [
+          {
+            "label": "Markör",
+            "value": "icon--marker"
+          },
+          {
+            "label": "Markör 2",
+            "value": "icon--marker-2"
+          },
+          {
+            "label": "Knappnål",
+            "value": "icon--marker-3"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "contact_initial_zoom",
+        "default": "14",
+        "label": "Zoom",
+        "options": [
+          {
+            "label": "Mer utzoomad",
+            "value": "8"
+          },
+          {
+            "label": "Utzoomad",
+            "value": "10"
+          },
+          {
+            "label": "Nära",
+            "value": "12"
+          },
+          {
+            "label": "Närmare",
+            "value": "14"
+          },
+          {
+            "label": "Mer inzoomad",
+            "value": "18"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Sidfot",
+    "id": "footer",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "use_footer_menu",
+        "default": "true",
+        "label": "Visa fotmeny"
+      },
+      {
+        "type": "text",
+        "id": "footer_menu_heading",
+        "label": "Rubrik för fotmeny",
+        "default": "Läs mer"
+      },
+      {
+        "type": "checkbox",
+        "id": "use_footer_poweredby",
+        "default": "true",
+        "label": "Visa Powered by Quickbutik"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_footer_socialicons",
+        "default": "false",
+        "label": "Visa sociala medier"
+      },
+      {
+        "type": "text",
+        "id": "link_facebook",
+        "label": "Facebook-sida",
+        "default": ""
+      },
+      {
+        "type": "text",
+        "id": "link_linkedin",
+        "label": "LinkedIn-sida",
+        "default": ""
+      },
+      {
+        "type": "text",
+        "id": "link_x",
+        "label": "X-sida",
+        "default": ""
+      },
+      {
+        "type": "text",
+        "id": "link_instagram",
+        "label": "Instagram-sida",
+        "default": ""
+      },
+      {
+        "type": "text",
+        "id": "link_youtube",
+        "label": "YouTube-sida",
+        "default": ""
+      },
+      {
+        "type": "text",
+        "id": "link_snapchat",
+        "label": "Snapchat-länk",
+        "default": ""
+      },
+      {
+        "type": "text",
+        "id": "link_pinterest",
+        "label": "Pinterest-sida",
+        "default": ""
+      },
+      {
+        "type": "text",
+        "id": "link_tiktok",
+        "label": "Tiktok-sida",
+        "default": ""
+      },
+      {
+        "type": "checkbox",
+        "id": "use_footer_paymentmethods",
+        "default": "true",
+        "label": "Visa betalsättikoner"
+      },
+      {
+        "type": "checkbox",
+        "id": "paymentmethod_apple_pay",
+        "default": "false",
+        "label": "Apple Pay"
+      },
+      {
+        "type": "checkbox",
+        "id": "paymentmethod_google_pay",
+        "default": "false",
+        "label": "Google Pay"
+      },
+      {
+        "type": "checkbox",
+        "id": "paymentmethod_klarna_color",
+        "default": "false",
+        "label": "Klarna"
+      },
+      {
+        "type": "checkbox",
+        "id": "paymentmethod_kustom_color",
+        "default": "false",
+        "label": "Kustom"
+      },
+      {
+        "type": "checkbox",
+        "id": "paymentmethod_qliro_color",
+        "default": "false",
+        "label": "Qliro"
+      },
+      {
+        "type": "checkbox",
+        "id": "paymentmethod_stripe_color",
+        "default": "false",
+        "label": "Stripe"
+      },
+      {
+        "type": "checkbox",
+        "id": "paymentmethod_mastercard_color",
+        "default": "true",
+        "label": "MasterCard"
+      },
+      {
+        "type": "checkbox",
+        "id": "paymentmethod_mobilepay_color",
+        "default": "false",
+        "label": "MobilePay"
+      },
+      {
+        "type": "checkbox",
+        "id": "paymentmethod_nets_color",
+        "default": "false",
+        "label": "Nets"
+      },
+      {
+        "type": "checkbox",
+        "id": "paymentmethod_paypal_color",
+        "default": "false",
+        "label": "PayPal"
+      },
+      {
+        "type": "checkbox",
+        "id": "paymentmethod_payson_color",
+        "default": "false",
+        "label": "Payson"
+      },
+      {
+        "type": "checkbox",
+        "id": "paymentmethod_svea_color",
+        "default": "false",
+        "label": "Svea"
+      },
+      {
+        "type": "checkbox",
+        "id": "paymentmethod_swish_color",
+        "default": "false",
+        "label": "Swish"
+      },
+      {
+        "type": "checkbox",
+        "id": "paymentmethod_vipps_color",
+        "default": "false",
+        "label": "Vipps"
+      },
+      {
+        "type": "checkbox",
+        "id": "paymentmethod_visa_color",
+        "default": "true",
+        "label": "VISA"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_footer_newsletter_signup",
+        "default": "false",
+        "label": "Visa formulär för nyhetsbrev"
+      },
+      {
+        "type": "text",
+        "id": "footer_newsletter_header",
+        "default": "Prenumerera på vårt nyhetsbrev",
+        "label": "Rubrik nyhetsbrev"
+      },
+      {
+        "type": "text",
+        "id": "footer_newsletter_placeholder_text",
+        "default": "Ange e-postadress",
+        "label": "Fälttext"
+      },
+      {
+        "type": "text",
+        "id": "footer_newsletter_button_text",
+        "default": "Prenumerera",
+        "label": "Knapptext"
+      }
+    ]
+  }
+]

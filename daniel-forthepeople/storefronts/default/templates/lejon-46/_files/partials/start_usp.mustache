@@ -1,0 +1,91 @@
+{{#is_usp}}
+<section data-qb-element="usp" class="py-16">
+  <div class="container mx-auto">
+      
+    <!-- Title -->
+    {{#element.title}}
+    <div class="max-w-xl mx-auto mb-16 px-4 text-center">
+      <h2 data-qb-setting="title" class="text-h1 font-heading mb-6">{{#lang}}{{element.title}}{{/lang}}</h2>
+    </div>
+    {{/element.title}}
+    
+    <!-- Description -->
+    {{#element.description}}
+    <div class="max-w-xl mx-auto mb-16 px-4 text-center">
+      <p data-qb-setting="description" class="leading-8">{{#lang}}{{element.description}}{{/lang}}</p>
+    </div>
+    {{/element.description}}
+
+    <div class="flex flex-wrap justify-center lg:divide-x divide-gray-400/40">
+      
+      <!-- USP 1 -->
+      {{#element.show_usp1}}
+      <div class="flex w-full md:w-1/2 lg:w-1/4 md:px-8 mb-4 lg:mb-0">
+        <div class="mr-8">
+          <div class="relative w-10 h-10 mx-auto">
+            <svg data-qb-setting="usp1_icon" class="inline-block w-full h-full mx-auto text-accent">
+              <use xlink:href="#{{element.usp1_icon}}"></use>
+            </svg>
+          </div>
+        </div>
+        <div>
+          {{#element.usp1_title}}<h3 data-qb-setting="usp1_title" class="text-h6 font-bold mt-2 mb-2">{{#lang}}{{element.usp1_title}}{{/lang}}</h3>{{/element.usp1_title}}
+          {{#element.usp1_description}}<p data-qb-setting="usp1_description" class="text-sm leading-6 opacity-70">{{#lang}}{{element.usp1_description}}{{/lang}}</p>{{/element.usp1_description}}
+        </div>
+      </div>
+      {{/element.show_usp1}}
+
+      <!-- USP 2 -->
+      {{#element.show_usp2}}
+      <div class="flex w-full md:w-1/2 lg:w-1/4 md:px-8 mb-4 lg:mb-0">
+        <div class="mr-8">
+          <div class="relative w-10 h-10 mx-auto">
+            <svg data-qb-setting="usp2_icon" class="inline-block w-full h-full mx-auto text-accent">
+              <use xlink:href="#{{element.usp2_icon}}"></use>
+            </svg>
+          </div>
+        </div>
+        <div>
+          {{#element.usp2_title}}<h3 data-qb-setting="usp2_title" class="text-h6 font-bold mt-2 mb-2">{{#lang}}{{element.usp2_title}}{{/lang}}</h3>{{/element.usp2_title}}
+          {{#element.usp2_description}}<p data-qb-setting="usp2_description" class="text-sm leading-6 opacity-70">{{#lang}}{{element.usp2_description}}{{/lang}}</p>{{/element.usp2_description}}
+        </div>
+      </div>
+      {{/element.show_usp2}}
+
+      <!-- USP 3 -->
+      {{#element.show_usp3}}
+      <div class="flex w-full md:w-1/2 lg:w-1/4 md:px-8 mb-4 lg:mb-0">
+        <div class="mr-8">
+          <div class="relative w-10 h-10 mx-auto">
+            <svg data-qb-setting="usp3_icon" class="inline-block w-full h-full mx-auto text-accent">
+              <use xlink:href="#{{element.usp3_icon}}"></use>
+            </svg>
+          </div>
+        </div>
+        <div>
+          {{#element.usp3_title}}<h3 data-qb-setting="usp3_title" class="text-h6 font-bold mt-2 mb-2">{{#lang}}{{element.usp3_title}}{{/lang}}</h3>{{/element.usp3_title}}
+          {{#element.usp3_description}}<p data-qb-setting="usp3_description" class="text-sm leading-6 opacity-70">{{#lang}}{{element.usp3_description}}{{/lang}}</p>{{/element.usp3_description}}
+        </div>
+      </div>
+      {{/element.show_usp3}}
+
+      <!-- USP 4 -->
+      {{#element.show_usp4}}
+      <div class="flex w-full md:w-1/2 lg:w-1/4 md:px-8 mb-4 lg:mb-0">
+        <div class="mr-8">
+          <div class="relative w-10 h-10 mx-auto">
+            <svg data-qb-setting="usp4_icon" class="inline-block w-full h-full mx-auto text-accent">
+              <use xlink:href="#{{element.usp4_icon}}"></use>
+            </svg>
+          </div>
+        </div>
+        <div>
+          {{#element.usp4_title}}<h3 data-qb-setting="usp4_title" class="text-h6 font-bold mt-2 mb-2">{{#lang}}{{element.usp4_title}}{{/lang}}</h3>{{/element.usp4_title}}
+          {{#element.usp4_description}}<p data-qb-setting="usp4_description" class="text-sm leading-6 opacity-70">{{#lang}}{{element.usp4_description}}{{/lang}}</p>{{/element.usp4_description}}
+        </div>
+      </div>
+      {{/element.show_usp4}}
+    </div>
+  </div>
+</section>
+{{/is_usp}}

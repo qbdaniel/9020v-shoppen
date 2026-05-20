@@ -1,0 +1,184 @@
+{{#var_if}}{{settings.list_per_row_desktop}}=1=flex-wrap!flex-col|save:product_container_class{{/var_if}}
+{{#var_if}}{{settings.list_per_row_desktop}}=1=md:w-1/4 block|save:product_link_class{{/var_if}}
+{{#var_if}}{{settings.list_per_row_desktop}}=1=!items-center|save:product_content_container_class{{/var_if}}
+
+{{#var_if}}{{settings.list_per_row_desktop}}=1=mx-auto md:mx-0 w-40 lg:h-60 object-contain!w-full|save:product_image_class{{/var_if}}
+
+<!-- Move CTA-buttons to own row in mobile 2 items per row -->
+{{#var_if}}{{settings.list_per_row_mobile}}=2=justify-center mt-4 sm:absolute sm:mt-0!absolute {{#settings.card_text_padding}}px-{{settings.card_text_padding}} pb-{{settings.card_text_padding}}{{/settings.card_text_padding}}|save:mobile_cta_classes{{/var_if}}
+
+<div
+  class="product flex items-center h-full flex-1 relative bg-card shadow-default rounded{{settings.rounded_corners}} {{#settings.card_padding}}p-{{settings.card_padding}}{{/settings.card_padding}} {{#var_get}}product_container_class{{/var_get}} overflow-hidden"
+  
+  data-qb-selector="product-item"
+  data-product-id="{{id}}"
+  data-pid="{{id}}"
+  
+  data-s-title="{{title}}"
+  data-s-price="{{^user.logged_out_hide_prices}}{{price_raw}}{{/user.logged_out_hide_prices}}"
+  data-price="{{^user.logged_out_hide_prices}}{{price_raw}}{{/user.logged_out_hide_prices}}"
+>
+
+  <!-- Image container -->
+  <div class="block relative w-full overflow-hidden {{^settings.card_padding}}rounded{{settings.rounded_corners}}{{/settings.card_padding}}">
+
+    <!-- Image -->
+    <a class="block relative w-full {{#var_get}}product_link_class{{/var_get}}" href="{{url}}">
+      <div class="relative group">
+        <img loading="lazy" 
+          class="{{#var_get}}product_image_class{{/var_get}} {{#settings.list_image_crop}}object-cover{{/settings.list_image_crop}}{{^settings.list_image_crop}}object-contain{{/settings.list_image_crop}} object-center aspect-{{settings.list_image_aspect_ratio}} {{#settings.product_lists_show_second_image_on_hover}}{{#has_secondimage}}group-hover:opacity-0{{/has_secondimage}}{{/settings.product_lists_show_second_image_on_hover}} transition duration-default"
+          ix-src="{{firstimage}}" ix-params='{"auto":"format,compress"}' ix-sizes="auto" alt="{{title}}">
+        
+        {{#settings.product_lists_show_second_image_on_hover}}
+        {{#has_secondimage}}
+        <img loading="lazy"
+          class="{{#var_get}}product_image_class{{/var_get}} absolute top-0 left-0 {{#settings.list_image_crop}}object-cover{{/settings.list_image_crop}}{{^settings.list_image_crop}}object-contain{{/settings.list_image_crop}} object-center aspect-{{settings.list_image_aspect_ratio}} opacity-0 group-hover:opacity-100 transition duration-default"
+          ix-src="{{secondimage}}" ix-params='{"auto":"format,compress"}' ix-sizes="auto" alt="{{title}}">
+        {{/has_secondimage}}
+        {{/settings.product_lists_show_second_image_on_hover}}
+        
+      </div>
+    </a>
+  
+  </div>
+
+  <div class="flex flex-col flex-1 justify-between w-full {{#settings.card_text_padding}}px-{{settings.card_text_padding}} pb-{{settings.card_text_padding}}{{/settings.card_text_padding}}">
+    <div class="block w-full text-{{settings.list_text_alignment}}">
+      <a href="{{url}}" class="block pt-4 {{^settings.card_padding}}pb-{{settings.card_padding}}{{/settings.card_padding}}">
+      
+        <!-- Title -->
+        <h3 class="font-body text-base font-bold leading-5">
+          {{title}}
+        </h3>
+
+        <!-- Price -->
+        {{#settings.product_lists_show_price}}
+        {{^user.logged_out_hide_prices}}
+        <div class="block mt-2">
+
+          {{#settings.product_lists_show_from_label}}
+          {{#hasOptions}}<span data-qb-area="general" data-qb-element="product_lists_show_from_label" class="opacity-50">{{#lang}}From{{/lang}}</span> {{/hasOptions}}
+          {{/settings.product_lists_show_from_label}}
+          
+          <!-- Current price -->
+          {{#price}}
+          <span>
+            <span data-qb-area="general" data-qb-element="product_lists_show_price" class="{{#has_before_price}}text-discounted-price{{/has_before_price}}{{^has_before_price}}text-base{{/has_before_price}} font-normal">{{price}}</span>
+          </span>
+          {{/price}}
+          
+          <!-- Original price -->
+          {{#has_before_price}}
+          <span class="opacity-40 line-through mr-2">
+            {{before_price}}
+          </span>
+          {{/has_before_price}}
+
+        </div>
+        {{/user.logged_out_hide_prices}}
+        {{/settings.product_lists_show_price}}
+
+      </a>
+
+      <!-- Reviews container -->
+      <div class="d-flex mt-2" data-qb-selector="product-apps-reviews-item-reviews"></div>
+
+    </div>
+
+    <!-- Add to basket -->
+    <div class="flex {{#var_get}}mobile_cta_classes{{/var_get}} {{#settings.card_padding}}right-{{settings.card_padding}} bottom-{{settings.card_padding}}{{/settings.card_padding}}{{^settings.card_padding}}{{^settings.card_text_padding}}right-0 bottom-0{{/settings.card_text_padding}}{{/settings.card_padding}} {{#settings.card_text_padding}}right-{{settings.card_text_padding}} bottom-{{settings.card_text_padding}}{{/settings.card_text_padding}}">
+
+      <!-- Wishlist -->
+      <div data-qb-selector="product-item-wishlist" data-product-id="{{id}}" class="inline-block"></div>
+
+      <!-- Buy button -->
+      {{#settings.product_lists_show_buy_functionality}}
+      {{^user.logged_out_hide_add_to_cart}}
+
+        <!-- No options -->
+        {{^soldOut}}
+        {{^hasOptions}}
+        <button @click="$store.cart.add({
+                    productID: {{id}},
+                    quantity: 1
+                  })"
+          aria-label="{{#lang}}{{settings.productpage_ctabtn_text}}{{/lang}}"
+          class="qs-cart-submit hover-opacity transition duration-default ml-2 font-bold text-sm button-rounding focus:outline-none">
+          
+          <!-- Icon (bag) -->
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+          </svg>
+
+        </button>
+        {{/hasOptions}}
+        {{/soldOut}}
+
+        <!-- Has options -->
+        {{^soldOut}}
+        {{#hasOptions}}
+        <a href="{{url}}" aria-label="{{title}}" class="block ml-1 hover-opacity text-center transition duration-default font-bold text-sm button-rounding focus:outline-none">
+
+          <!-- Icon (arrow) -->
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+
+        </a>
+        {{/hasOptions}}
+        {{/soldOut}}
+
+        <!-- Sold out -->
+        {{#soldOut}}
+        <a href="{{url}}" aria-label="{{title}}" class="block ml-1 hover-opacity text-center transition duration-default font-bold text-sm button-rounding focus:outline-none">
+
+          <!-- Icon (arrow) -->
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+
+        </a>
+        {{/soldOut}}
+
+      {{/user.logged_out_hide_add_to_cart}}
+      {{/settings.product_lists_show_buy_functionality}}
+      
+      {{#settings.product_lists_show_buy_functionality}}
+      {{#user.logged_out_hide_add_to_cart}}
+        <a href="{{url}}" aria-label="{{title}}" class="block ml-1 hover-opacity text-center transition duration-default font-bold text-sm button-rounding focus:outline-none">
+
+          <!-- Icon (arrow) -->
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+
+        </a>
+      {{/user.logged_out_hide_add_to_cart}}
+      {{/settings.product_lists_show_buy_functionality}}
+
+
+    </div>
+
+    <!-- Stock status -->
+    <template x-if="outOfStockStatus == 'show' || (outOfStockStatus == 'show_out_of_stock' && '{{soldOut}}' == true)">
+    <div class="text-{{settings.list_text_alignment}} text-xs">
+      <hr class="border-foreground opacity-10 mb-3 mt-3">
+
+      <!-- In stock -->
+      {{^soldOut}}
+      <span data-qb-area="general" data-qb-element="product_lists_show_stockstatus" class="inline-block max-w-64 sm:max-w-48 px-2 py-1 rounded-sm bg-green-500 bg-opacity-10 text-green-600"
+        data-in-stock-text="{{settings.productpage_txt_instock}}"
+        data-out-of-stock-text="{{settings.productpage_txt_outofstock}}"
+        data-combination-not-exist-text="{{#lang}}Variant does not exist{{/lang}}">{{#lang}}{{settings.productpage_txt_instock}}{{/lang}}</span>
+      {{/soldOut}}
+
+      <!-- Sold out -->
+      {{#soldOut}}
+      <span data-qb-area="general" data-qb-element="product_lists_show_stockstatus" class="inline-block px-2 py-1 rounded-sm bg-rose-500 bg-opacity-10 text-rose-600">{{#lang}}{{settings.productpage_ctabtn_soldouttext}}{{/lang}}</span>
+      {{/soldOut}}
+
+    </div>
+    </template>
+
+  </div>
+</div>

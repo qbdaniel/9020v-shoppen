@@ -1,0 +1,94 @@
+<section data-qb-area="category" class="py-16" data-qb-category-id="{{category.id}}">
+  <div class="container mx-auto">
+
+    <!-- Title -->
+    {{#settings.list_show_cattitle}}
+    <h1 data-qb-element="list_show_cattitle" class="mb-8 font-heading text-center text-h1">
+      {{category.name}}
+    </h1>
+    {{/settings.list_show_cattitle}}
+
+    <!-- Description -->
+    {{#category.description1}}
+    <div class="mx-auto max-w-3xl text-lg mb-16 applyTailwindClasses">
+      {{{category.description1}}}
+    </div>
+    {{/category.description1}}
+
+    <!-- Categories -->
+    {{#settings.list_show_subcat}}
+    {{#linklist.main}} {{#current}} {{#hasChildren}}
+    <section>
+
+        <div class="grid grid-cols-{{settings.list_per_row_mobile}} sm:grid-cols-{{settings.list_per_row_tablet}} lg:grid-cols-{{settings.list_per_row_desktop}} gap-size">
+          
+          {{#children}} {{^current}} {{#current_url}}
+          {{>category_item}}
+          {{/current_url}} {{/current}} {{#current}}
+          {{#hasChildren2}} {{#children}} {{^current}} {{#current_url}}
+          
+          {{>category_item}}
+          {{/current_url}} {{/current}} {{#current}}
+          {{#hasChildren3}} {{#children}} {{^current}} {{#current_url}}
+          
+          {{>category_item}}
+          {{/current_url}} {{/current}} {{#current}}
+          {{#hasChildren4}} {{#children}} {{^current}} {{#current_url}}
+          
+          {{>category_item}}
+          {{/current_url}} {{/current}} {{/children}}
+          {{/hasChildren4}} {{/current}} {{/children}} {{/hasChildren3}}
+          {{/current}} {{/children}} {{/hasChildren2}} {{/current}}
+          {{/children}}
+
+        </div>
+
+    </section>
+    {{/hasChildren}} {{/current}} {{/linklist.main}}
+    {{/settings.list_show_subcat}}
+
+    <hr class="border-foreground opacity-10 mt-16">
+
+    <!-- Products filter and sort -->
+    <div class="w-full my-6 flex justify-between">
+      <div class="gap-2 flex justify-end" data-qb-selector="filter-container"></div>
+      <div class="flex items-start">
+        <div class="flex justify-end" data-qb-selector="sort-container"></div>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap mt-6">
+      <div class="w-full">
+        <div 
+          x-data="{
+            outOfStockStatus: '{{settings.product_lists_show_stockstatus}}',
+            cardPadding: '{{settings.card_padding}}',
+            cardTextPadding: '{{settings.card_text_padding}}'
+          }"
+          id="productList" class="grid grid-cols-{{settings.list_per_row_mobile}} sm:grid-cols-{{settings.list_per_row_tablet}} lg:grid-cols-{{settings.list_per_row_desktop}} gap-size">
+
+          <!-- Products -->
+          {{#products}}
+
+            {{#product}}
+            {{>product_item}}
+            {{/product}}
+
+          {{/products}}
+          
+        </div>
+      </div>
+    </div>
+
+    <!-- Pagination -->
+    {{>pagination}}
+
+    <!-- Description (2) -->
+    {{#category.description2}}
+    <div class="mt-4 applyTailwindClasses">
+      {{{category.description2}}}
+    </div>
+    {{/category.description2}}
+
+  </div>
+</section>

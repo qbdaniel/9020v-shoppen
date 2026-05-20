@@ -1,0 +1,53 @@
+{{#is_productslider}}
+
+<section data-qb-element="productslider" {{^element.fullwidth}}class="my-16"{{/element.fullwidth}}>
+  <div class="{{^element.fullwidth}}container mx-auto{{/element.fullwidth}}">
+    
+    <!-- Header -->
+    {{#element.title}}
+    <div class="mb-8 text-{{element.text_align}}">
+      <h2 data-qb-setting="title" class="text-h2 font-heading font-bold mb-2">{{#lang}}{{element.title}}{{/lang}}</h2>
+      {{#element.description}}
+      <p data-qb-setting="description" class="text-lg opacity-70">{{#lang}}{{element.description}}{{/lang}}</p>
+      {{/element.description}}
+    </div>
+    {{/element.title}}
+
+    <!-- Swiper Container -->
+    <div class="relative" x-data="{outOfStockStatus:'{{settings.product_lists_show_stockstatus}}'}">
+      <div class="product-slider swiper relative overflow-hidden"
+           data-slider-id="productslider-{{number}}"
+           data-slides-per-view="{{element.slides_per_view}}">
+        
+        <div class="swiper-wrapper">
+          <!-- Product Slides -->
+          {{#element.products}}
+          {{#product}}         
+          <div class="swiper-slide h-auto">
+            {{>product_item}} 
+          </div>
+          {{/product}}
+          {{/element.products}}
+        </div>
+
+        <!-- Navigation -->
+        <div class="swiper-button-prev hidden lg:flex items-center justify-center">
+          <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+          </svg>
+        </div>
+        <div class="swiper-button-next hidden lg:flex items-center justify-center">
+          <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Pagination -->
+      <div class="swiper-pagination mt-8"></div>
+    </div>
+  </div>
+</section>
+
+{{/is_productslider}}
+

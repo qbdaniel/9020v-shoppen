@@ -1,0 +1,23 @@
+{{#is_products}}
+<section data-qb-element="products" class="py-16">
+  <div class="container mx-auto">
+
+    {{#element.title}}
+    <h2 data-qb-setting="title" class="mb-8 font-heading text-center text-h1">{{#lang}}{{element.title}}{{/lang}}</h2>
+    {{/element.title}}
+
+    <div
+      x-data="{outOfStockStatus:'{{settings.product_lists_show_stockstatus}}'}"
+      class="items-center">
+      <div class="grid grid-cols-{{settings.list_per_row_mobile}} sm:grid-cols-{{settings.list_per_row_tablet}} lg:grid-cols-{{settings.list_per_row_desktop}} gap-size">
+        {{#element.products}}
+          {{#product}}
+            {{>product_item}}
+          {{/product}}
+        {{/element.products}}
+      </div>
+    </div>
+
+  </div>
+</section>
+{{/is_products}}

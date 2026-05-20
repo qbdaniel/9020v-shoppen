@@ -1,0 +1,24 @@
+{{#is_blog}}
+<section data-qb-element="blog" class="py-16">
+  <div class="container mx-auto px-4">
+    <div class="text-center mb-20">
+      
+      <!-- Section title-->
+      <h2 data-qb-setting="title" class="mb-6 mx-auto font-heading font-bold text-center text-h1">{{#lang}}{{element.title}}{{/lang}}</h2>
+      
+      <!-- Description -->
+      <p data-qb-setting="description" class="md:max-w-lg mx-auto text-lg opacity-50">{{#lang}}{{element.description}}{{/lang}}</p>
+
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-{{element.blog_posts_per_row_desktop}} gap-size">
+      
+      {{#element.posts}}
+        {{#post}}
+          {{>blog_item}}
+        {{/post}}
+      {{/element.posts}}
+
+    </div>
+  </div>
+</section>
+{{/is_blog}}

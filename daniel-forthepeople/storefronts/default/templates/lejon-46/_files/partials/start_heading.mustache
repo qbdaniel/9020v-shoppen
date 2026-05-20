@@ -1,0 +1,23 @@
+{{#is_heading}}
+  {{#var_if}}{{element.size}}=h1=text-h1|save:heading_classes{{/var_if}}
+  {{#var_if}}{{element.size}}=h2=text-h2|save:heading_classes{{/var_if}}
+  {{#var_if}}{{element.size}}=h3=text-h3|save:heading_classes{{/var_if}}
+
+  <section data-qb-element="heading" class="my-16">
+    <div class="container mx-auto">
+
+      <!-- Heading -->
+      {{#element.title}}
+        <{{element.size}} data-qb-setting="title" class="font-heading font-bold {{#var_get}}heading_classes{{/var_get}} mb-4 text-{{element.text_align_heading}}">
+          {{#lang}}{{element.title}}{{/lang}}
+        </{{element.size}}>
+      {{/element.title}}
+      
+      <!-- Text -->
+      {{#element.text}}
+        <div data-qb-setting="text" class="text-lg mx-auto max-w-2xl text-{{element.text_align_text}}">{{#lang}}{{{element.text}}}{{/lang}}</div>
+      {{/element.text}}
+      
+    </div>
+  </section>
+{{/is_heading}}

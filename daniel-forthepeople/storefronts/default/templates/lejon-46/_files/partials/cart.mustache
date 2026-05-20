@@ -1,0 +1,261 @@
+<div x-data x-cloak
+  x-show="$store.cart.cartOpen"
+  @keydown.escape="$store.cart.hideCart()"
+  @pageshow.window="$store.cart.init()"
+  class="navbar-menu fixed top-0 right-0 bottom-0 w-full sm:max-w-md z-50">
+
+  <!-- Overlay -->
+  <div
+    x-show='$store.cart.cartOpen'
+    @click='$store.cart.hideCart()'
+    x-transition:enter='transition ease-out duration-default transform'
+    x-transition:enter-start='opacity-0'
+    x-transition:enter-end='opacity-100'
+    x-transition:leave='transition ease-in duration-default transform'
+    x-transition:leave-start='opacity-100'
+    x-transition:leave-end='opacity-0'
+    class='fixed inset-0 transition-opacity bg-overlay bg-opacity-40'
+    aria-hidden='true'
+  ></div>
+  
+  <!-- Cart -->
+  <div
+    x-show='$store.cart.cartOpen'
+    @keydown.escape="$store.cart.hideCart()"
+    class="relative flex flex-col h-full bg-body"
+    x-transition:enter='transition ease-out duration-default transform'
+    x-transition:enter-start='opacity-0 translate-x-10 sm:translate-x-10'
+    x-transition:enter-end='opacity-100 translate-x-0'
+    x-transition:leave='transition ease-in duration-default transform'
+    x-transition:leave-start='opacity-100 translate-x-0'
+    x-transition:leave-end='opacity-0 translate-x-10 sm:translate-x-10'
+  >
+    <header class="flex items-center justify-between p-6">
+      
+      <!-- Title -->
+      <span class="items-center font-heading text-h3">
+        {{#lang}}Cart{{/lang}}
+      </span>
+
+      <div class="flex">
+
+        <!-- Close button -->
+        <button
+          @click="$store.cart.hideCart()"
+          class="flex cart-close cursor-pointer py-2 px-4 -mr-4 focus:outline-none hover-opacity"
+          type="button"
+          aria-label="{{#lang}}Close{{/lang}}"
+        >
+          <span>{{#lang}}Close{{/lang}}</span>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 ml-2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+
+      </div>
+
+    </header>
+
+    <!-- Cart contents -->
+    <div class="h-full p-6 overflow-y-auto">
+
+      <!-- Cart messages -->
+      <div class="qs-cart-message"></div>
+
+      <!-- Empty cart snippet-->
+      <!-- In case of empty cart - display this snippet + remove .d-none-->
+      <div class="hidden qs-cart-empty flex items-center h-full {{^basket.isEmpty}}hidden{{/basket.isEmpty}} opacity-50 text-center">
+        <div>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="inline-block w-16 h-16 mb-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"></path>
+          </svg>
+          <p>
+            {{#lang}}Your cart is empty{{/lang}}
+          </p>
+        </div>
+      </div>
+
+      <!-- Cart items -->
+      <div class="grid grid-cols-1 {{^settings.card_padding}}divide-y divide-gray-400/20{{/settings.card_padding}}">
+
+        <template
+          x-for="product in $store.cart.products"
+          :key="`${product.item.id}-${product.qty}-${product.uid}`"
+        >
+          <div class="bg-card shadow-default rounded{{settings.rounded_corners}} {{#settings.card_padding}}p-{{settings.card_padding}}{{/settings.card_padding}} {{#settings.card_padding}}mb-{{settings.card_padding}}{{/settings.card_padding}}{{^settings.card_padding}}py-4{{/settings.card_padding}}">
+            
+            <div class="flex w-full">
+
+              <!-- Product image -->
+              <div class="flex shrink-0 justify-center items-start pr-4 w-36">
+                <a :href="product.item.url">
+                  <img loading="lazy" :src="product.item.firstimage + '?w=150&h=150'" class="object-contain object-center w-full h-full rounded{{settings.rounded_corners}}" :alt="product.item.title">
+                </a>
+              </div>
+              <div class="flex flex-1 flex-col overflow-hidden">
+
+                <div class="flex flex-col">
+
+                  <!-- Product title -->
+                  <a :href="product.item.url">
+                    <h4 class="font-body font-bold" x-text="product.item.title"></h4>
+                  </a>
+                  
+                  <!-- Product variant -->
+                  <template x-if="product.variant_name">
+                    <span x-text="product.variant_name" class="text-sm opacity-50"></span>
+                  </template>
+
+                  <!-- Product propertiers -->
+                  <template x-if="product.properties">
+                    <template x-for="property in Object.values(product.properties)">
+                      <small class="truncate text-ellipsis" x-text="property"></small>
+                    </template>
+                  </template>
+
+                </div>
+
+                <!-- Current price -->
+                <span class="text-sm">
+                  <span
+                    :class="product.item.has_discount ? 'text-discounted-price' : ''"
+                    x-text="product.item.price"
+                  ></span>
+
+                  <!-- Original price (only show if has discount) -->
+                  <template x-if="product.item.has_discount">
+                    <span
+                      class="opacity-50 line-through ml-1"
+                      x-text="product.item.original_price"
+                    ></span>
+                  </template>            
+                </span>
+
+                <div class="flex flex-1 grow-1">
+                  <div class="flex self-end flex-1 justify-between"
+                    x-data="{
+                      quantity: product.qty,
+                    }"
+                    x-init="$watch('quantity',  Alpine.debounce((value) => {
+                      if (value && value > 0) {
+                        $store.cart.update({
+                          productID: product.item.id, 
+                          quantity: value
+                        })
+                      }
+                    }, 500))"
+                  >
+                    <div class="flex input-bg input-text border input-border input-rounding overflow-hidden">
+
+                      <!-- Decrease quantity -->
+                      <button
+                        type="button"
+                        class="w-8 font-bold cursor-pointer input-bg input-text focus:outline-none hover:bg-gray-100 py-1 px-2"
+                        @click="quantity = Math.max(1, quantity - 1)"
+                      >
+                        -
+                      </button>
+
+                      <!-- Quantity input -->
+                      <input
+                        required
+                        min="1"
+                        step="1"
+                        type="number"
+                        class="w-12 qs-cart-qty navbar-cart-product-qty input-bg input-text border-0 input-items text-center focus:outline-none"
+                        @input="quantity = Math.floor(Number($event.target.value))"
+                        x-model="quantity"
+                      >
+
+                      <!-- Increase quantity -->
+                      <button
+                        type="button"
+                        class="w-8 font-bold cursor-pointer input-bg input-text focus:outline-none hover:bg-gray-100 py-1 px-2"
+                        @click="quantity = Number(quantity) + 1"
+                      >
+                        +
+                      </button>
+                    </div>
+
+                    <!-- Remove from cart -->
+                    <button
+                      type="button"
+                      class="font-medium text-baseThird qs-cart-delete py-2 px-4 -mr-2 hover:text-red-700"
+                      data-pid="{{item.id}}"
+                      @click="$store.cart.delete({
+                        productID: product.item.id,
+                      })"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+        </template>
+        
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-auto p-8 bg-body">
+
+      <!-- Total discount (only show if there's a discount) -->
+      <div class="flex items-end mb-2" x-show="$store.cart.totalDiscountRaw && $store.cart.totalDiscountRaw > 0">
+        <div class="flex-1">
+          <span class="text-sm font-medium text-discounted-price">{{#lang}}Discount{{/lang}}</span>
+        </div>
+        <div class="flex-1 text-right">
+          <span
+            class="text-sm font-medium text-discounted-price"
+            x-text="'-' + $store.cart.totalDiscount"
+          ></span>
+        </div>
+      </div>
+      
+      <div class="flex items-end mb-4">
+        <div class="w-8/12">
+          <span class="text-sm font-bold">{{#lang}}Total{{/lang}}
+        
+            <!-- Tax -->
+            {{#shop.taxtoggle_active}}
+            <span class="lowercase opacity-50 font-normal whitespace-nowrap">
+              {{^shop.exclude_tax}}
+                ({{#lang}}Tax Incl.{{/lang}})
+              {{/shop.exclude_tax}}
+              {{#shop.exclude_tax}}
+                ({{#lang}}Tax Excl.{{/lang}})
+              {{/shop.exclude_tax}}
+              </span>
+            </span>
+            {{/shop.taxtoggle_active}}
+
+        </div>
+        <div class="w-6/12 text-right">
+          
+          <!-- Cart total amount -->
+          <span
+            class="text-lg font-bold text-primary"
+            x-text="$store.cart.totalAmount"
+          ></span>
+        </div>
+      </div>
+      
+      <!-- Buttons -->
+      <div>
+        <a href="{{paylink}}" class="block button-px button-py mb-2 text-center text-white font-bold bg-primary hover:bg-gray-900 button-rounding focus:outline-none">
+          {{#lang}}Checkout{{/lang}}
+        </a>
+        <button @click='$store.cart.hideCart()' class="block w-full button-px button-py text-center text-primary hover:text-body button-rounding focus:outline-none">
+          {{#lang}}Continue Shopping{{/lang}}
+        </button>
+      </div>
+    </footer>
+
+  </div>
+</div>

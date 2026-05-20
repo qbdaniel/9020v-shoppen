@@ -1,0 +1,120 @@
+<!-- Search modal -->
+<template x-teleport='body'>
+  <div
+    x-data='appSearchModal'
+    x-cloak
+    x-show='$store.search.searchOpen'
+    @keydown.escape='$store.search.hideSearch()'
+    class='fixed inset-0 z-50 overflow-y-auto'
+    aria-labelledby='modal-title'
+    role='dialog'
+    aria-modal='true'
+  >
+    <div class='flex items-end justify-center min-h-screen px-4 text-center md:items-center sm:block sm:p-0'>
+
+      <!-- Overlay -->
+      <div
+        @click='$store.search.hideSearch()'
+        x-show='$store.search.searchOpen'
+        x-transition:enter='transition ease-out duration-default transform'
+        x-transition:enter-start='opacity-0'
+        x-transition:enter-end='opacity-100'
+        x-transition:leave='transition ease-in duration-default transform'
+        x-transition:leave-start='opacity-100'
+        x-transition:leave-end='opacity-0'
+        class='fixed inset-0 transition-opacity bg-overlay bg-opacity-40'
+        aria-hidden='true'
+      ></div>
+
+      <!-- Modal -->
+      <div
+        modal="search"
+        x-show='$store.search.searchOpen'
+        x-transition:enter='transition ease-out duration-default transform'
+        x-transition:enter-start='opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95'
+        x-transition:enter-end='opacity-100 translate-y-0 sm:scale-100'
+        x-transition:leave='transition ease-in duration-default transform'
+        x-transition:leave-start='opacity-100 translate-y-0 sm:scale-100'
+        x-transition:leave-end='opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95'
+        class='flex flex-col h-screen sm:inline-block w-full h-max-screen sm:max-w-xl 2xl:max-w-2xl fixed top-0 bottom-0 sm:top-auto sm:bottom-auto sm:static sm:my-20 overflow-hidden text-left transition-all transform'
+        style='@media (min-width: 576px) { max-height: calc(80vh) }'
+      >
+        <div class="pointer-events-auto relative flex w-full flex-col max-h-full overflow-hidden border-none bg-body shadow-xl">
+
+          <!-- Header -->
+          <header class='flex flex-col flex-shrink-0 p-6'>
+
+            <div class="flex items-center justify-between pb-6">
+
+              <!-- Title -->
+              <span class='text-h2 font-bold font-heading'>{{#lang}}Search{{/lang}}</span>
+
+              <!-- Close button -->
+              <button
+                @click='$store.search.hideSearch()'
+                class='text-body focus:outline-none hover-opacity'>
+                <svg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='1.5' stroke='currentColor' class='w-6 h-6'>
+                  <path stroke-linecap='round' stroke-linejoin='round' d='M6 18L18 6M6 6l12 12'></path>
+                </svg>
+              </button>
+            </div>
+
+            <form
+              action='{{search_endpoint}}'
+              method='get' class='flex'>
+              <div class='flex w-full relative'>
+                <div class="flex h-full flex-col justify-center absolute top-0 left-0 pl-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 opacity-40">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+                  </svg>
+                </div>
+                <input
+                  type='search'
+                  name='s'
+                  x-model='searchTerm'
+                  id='searchInput'
+                  @input.debounce.500ms="search"
+                  placeholder='{{#lang}}Search products{{/lang}}'
+                  aria-label='{{#lang}}Search{{/lang}}'
+                  aria-describedby='button-search-desktop'
+                  class='flex flex-1 py-3 pr-3 pl-14 input-bg input-text input-border border input-rounding focus:outline-none'
+                >
+              </div>
+            </form>
+          </header>
+
+          <!-- No results found -->
+          <div x-show='searchTerm && noResults' class="px-6 mb-8">
+            <p class="mt-8 text-center">
+              {{#lang}}No search results found{{/lang}}
+            </p>
+          </div>
+
+          <!-- Search results -->
+          <div x-show='!noResults && searchTerm != ""' class="relative overflow-y-auto pb-6">
+            <template x-for='result in results'>
+              <a :href='result.product.url'>
+                <div class="flex py-2 px-6 transition duration-default hover-opacity">
+                  <div class="flex flex-0 w-16 h-16 mr-6">
+                    <img :src="result.product.firstimage + '?w=100&h=100'" ix-sizes="auto" :alt="result.product.title" class="w-full object-contain object-center">
+                  </div>
+                  <div class="flex flex-1 flex-col justify-center">
+                    <span x-html='highlightTitle(result.product.title)'></span>
+                  </div>
+                  <div class="flex flex-col justify-center">
+                    <span x-text='result.product.price'></span>
+                  </div>
+                </div>
+                <hr class="border-foreground opacity-10">
+              </a>
+            </template>
+          </div>
+      
+        </div>
+
+      </div>
+    </div>
+  </div>
+</template>
+
+{{! Path: lua/_files/partials/modal-settings.mustache }}

@@ -1,0 +1,245 @@
+{{#is_banners}}
+
+<!-- Calculate banner count, at least one -->
+{{#var_if}}{{element.show_second_banner}}{{element.show_third_banner}}=11=3|save:grid_columns{{/var_if}}
+{{#var_if}}{{element.show_second_banner}}{{element.show_third_banner}}=1=2|save:grid_columns{{/var_if}}
+{{#var_if}}{{element.show_second_banner}}{{element.show_third_banner}}==1|save:grid_columns{{/var_if}}
+
+<!-- Full-width -->
+{{#var_if}}{{element.fullwidth}}=1=fullwidth!not|save:fullwidth{{/var_if}}
+{{#var_if}}{{#var_get}}fullwidth{{/var_get}}{{element.show_second_banner}}{{element.show_third_banner}}=fullwidth=pt-20 pb-16!px-8 xl:px-16 pt-20 pb-16|save:first_banner_size_and_spacing{{/var_if}}
+
+<!-- Full-height -->
+{{#var_if}}{{element.image_desktop_height}}=100=fullheight!not|save:fullheight{{/var_if}}
+
+<!-- Set default height to 50vh if element.image_desktop_height is empty -->
+{{^element.image_desktop_height}}
+{{#var_if}}1=1=50!auto|save:banner_default_height{{/var_if}}
+{{/element.image_desktop_height}}
+
+<!-- Set default height to auto if element.image_desktop_height has value -->
+{{#element.image_desktop_height}}
+{{#var_if}}1=1=height:auto|save:one_fullsize_banner_default_height{{/var_if}}
+{{/element.image_desktop_height}}
+
+
+<!-- Text alignment -->
+{{#var_if}}{{element.text_position}}=like_vbottom=items-end!|save:vposition{{/var_if}}
+{{#var_if}}{{element.text_position}}=like_vcenter=items-center!|save:vposition{{/var_if}}
+{{#var_if}}{{element.text_position}}=like_hcenter=justify-center mx-auto!justify-normal|save:hposition{{/var_if}}
+{{#var_if}}{{element.text_position}}=like_hcenter=w-full!max-w-xl|save:hsize{{/var_if}}
+{{#var_if}}{{element.text_position}}=like_hcenter=text-center!text-left|save:text-align{{/var_if}}
+
+<!-- Overlay colors -->
+{{#var_if}}{{element.overlay_first}}=dark=bg-black!|save:overlay-bg-color-first{{/var_if}}
+{{#var_if}}{{element.overlay_first}}=light=bg-white!|save:overlay-bg-color-first{{/var_if}}
+{{#var_if}}{{element.overlay_first}}==NONE!|save:overlay-bg-color-first{{/var_if}}
+{{#var_if}}{{element.overlay_second}}=dark=bg-black!|save:overlay-bg-color-second{{/var_if}}
+{{#var_if}}{{element.overlay_second}}=light=bg-white!|save:overlay-bg-color-second{{/var_if}}
+{{#var_if}}{{element.overlay_second}}==NONE!|save:overlay-bg-color-second{{/var_if}}
+{{#var_if}}{{element.overlay_third}}=dark=bg-black!|save:overlay-bg-color-third{{/var_if}}
+{{#var_if}}{{element.overlay_third}}=light=bg-white!|save:overlay-bg-color-third{{/var_if}}
+{{#var_if}}{{element.overlay_third}}==NONE!|save:overlay-bg-color-third{{/var_if}}
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function(event) {
+
+  if ('{{#var_get}}fullheight{{/var_get}}' == 'fullheight') {
+    const header = document.querySelector('#main-nav')
+    const headerHeight = header.offsetHeight
+
+    const campaignbar = document.querySelector('#campaignbar')
+    const campaignbarHeight = (campaignbar) ? campaignbar.offsetHeight : 0
+
+    // Get the banner elements
+    const bannerElements_{{number}} = document.querySelectorAll('.banner-{{number}}')
+
+    // Set the height of the banner dynamically
+    bannerElements_{{number}}.forEach((bannerElement) => {
+      bannerElement.style.height = `calc(100vh - ${headerHeight}px - ${campaignbarHeight}px)`;
+    });
+  }
+})
+</script>
+<style>
+  @media(min-width:768px) {
+    .banner-{{number}} {
+      height: {{#element.image_desktop_height}}{{element.image_desktop_height}}{{/element.image_desktop_height}}{{^element.image_desktop_height}}{{#var_get}}banner_default_height{{/var_get}}{{/element.image_desktop_height}}vh;
+    }
+  }
+
+  {{#element.image_mobile_height}}
+  @media(max-width:768px) {
+    .banner-{{number}} {
+      height: {{element.image_mobile_height}}vh !important;
+    }
+  }
+  {{/element.image_mobile_height}}
+</style>
+
+<section data-qb-element="banners" {{^element.fullwidth}}class="my-16"{{/element.fullwidth}}>
+  <div class="{{^element.fullwidth}}container mx-auto{{/element.fullwidth}}">
+    <div class="grid grid-cols-1 md:grid-cols-{{#var_get}}grid_columns{{/var_get}} gap-size">
+      
+      <!-- First banner -->
+      {{#element.button_link_first}}
+      <a href="{{#lang}}{{element.button_link_first}}{{/lang}}" aria-label="{{#lang}}{{element.title_first}}{{/lang}}{{#element.button_text_first}} – {{#lang}}{{element.button_text_first}}{{/lang}}{{/element.button_text_first}}">
+      {{/element.button_link_first}}
+        <div class="banner-{{number}} relative {{#element.use_navbar_background_color}}bg-header{{/element.use_navbar_background_color}} {{^element.use_navbar_background_color}}bg-black/5{{/element.use_navbar_background_color}} {{#element.show_second_banner}}rounded{{settings.rounded_corners}}{{/element.show_second_banner}}{{^element.show_second_banner}}{{^element.fullwidth}}rounded{{settings.rounded_corners}}{{/element.fullwidth}}{{/element.show_second_banner}} overflow-hidden h-full w-full {{#element.content_dark_first}}text-black{{/element.content_dark_first}}{{^element.content_dark_first}}text-white{{/element.content_dark_first}}">
+          
+          {{#element.image_first_enabled}}
+            {{#element.use_image_first_mobile}}
+              <!-- Picture element för att välja rätt bild baserat på media query -->
+              <picture class="absolute top-0 left-0 right-0 bottom-0 z-0 w-full h-full pointer-events-none">
+                <source media="(min-width: 768px)" srcset="{{element.image_first}}&q=70&auto=format&fit=crop&w=2000">
+                <img src="{{element.image_first_mobile}}&q=70&auto=format&fit=crop&w=1200" class="w-full h-full object-cover object-center transform transition-all duration-default {{#element.button_link_first}}hover:scale-105{{/element.button_link_first}}" alt="{{#lang}}{{element.title_first}}{{/lang}}">
+              </picture>
+            {{/element.use_image_first_mobile}}
+            {{^element.use_image_first_mobile}}
+              <!-- Samma bild överallt -->
+              <img ix-src="{{element.image_first}}" ix-sizes="auto" class="absolute top-0 left-0 right-0 bottom-0 z-0 w-full h-full object-cover object-center transform transition-all duration-default {{#element.button_link_first}}hover:scale-105{{/element.button_link_first}}" alt="{{#lang}}{{element.title_first}}{{/lang}}">
+            {{/element.use_image_first_mobile}}
+          {{/element.image_first_enabled}}
+
+          <!-- Overlay -->
+          {{#element.overlay_first}}
+          <div class="block absolute z-20 top-0 left-0 w-full h-full {{#var_get}}overlay-bg-color-first{{/var_get}} opacity-40"></div>
+          {{/element.overlay_first}}
+
+          {{#element.fullwidth}}{{^element.show_second_banner}}
+          <div class="flex h-full {{#var_get}}hposition{{/var_get}} container mx-auto">
+          {{/element.show_second_banner}}{{/element.fullwidth}}
+
+          <div class="flex relative h-full {{#var_get}}vposition{{/var_get}} {{#var_get}}hposition{{/var_get}} pointer-events-none z-30 {{#var_get}}first_banner_size_and_spacing{{/var_get}} {{#element.show_second_banner}}{{#var_get}}hsize{{/var_get}}{{/element.show_second_banner}}{{^element.show_second_banner}}max-w-4xl{{/element.show_second_banner}}">
+            <div class="{{#var_get}}text-align{{/var_get}}">
+              {{#element.subtitle_first}}
+              <span data-qb-setting="subtitle_first" class="block mb-2 text-h4 opacity-70">{{#lang}}{{element.subtitle_first}}{{/lang}}</span>
+              {{/element.subtitle_first}}
+              {{#element.title_first}}
+              <h2 data-qb-setting="title_first" class="{{#element.button_text_first}}mb-3{{/element.button_text_first}} text-h1 font-heading">{{#lang}}{{element.title_first}}{{/lang}}</h2>
+              {{/element.title_first}}
+
+              {{#element.button_text_first}}
+              <span class="flex {{#var_get}}hposition{{/var_get}} opacity-50">
+                <span data-qb-setting="button_text_first">{{#lang}}{{element.button_text_first}}{{/lang}}</span>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 ml-2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </span>
+              {{/element.button_text_first}}
+            </div>
+          </div>
+
+          {{#element.fullwidth}}{{^element.show_second_banner}}
+          </div>
+          {{/element.show_second_banner}}{{/element.fullwidth}}
+
+        </div>
+      {{#element.button_link_first}}
+      </a>
+      {{/element.button_link_first}}
+
+
+      <!-- Second banner -->
+      {{#element.show_second_banner}}
+      
+      {{#element.button_link_second}}
+      <a href="{{#lang}}{{element.button_link_second}}{{/lang}}" aria-label="{{#lang}}{{element.title_second}}{{/lang}}">
+      {{/element.button_link_second}}
+        <div class="banner-{{number}} relative bg-black/5 rounded{{settings.rounded_corners}} overflow-hidden h-full w-full {{#element.content_dark_second}}text-black{{/element.content_dark_second}}{{^element.content_dark_second}}text-white{{/element.content_dark_second}}">
+          {{#element.use_image_second_mobile}}
+            <!-- Picture element för att välja rätt bild baserat på media query -->
+            <picture class="absolute top-0 left-0 right-0 bottom-0 z-0 w-full h-full pointer-events-none">
+              <source media="(min-width: 768px)" srcset="{{element.image_second}}&q=70&auto=format&fit=crop&w=2000">
+              <img src="{{element.image_second_mobile}}&q=70&auto=format&fit=crop&w=1200" class="w-full h-full object-cover object-center transform transition-all duration-default {{#element.button_link_second}}hover:scale-105{{/element.button_link_second}}" alt="{{#lang}}{{element.title_second}}{{/lang}}">
+            </picture>
+          {{/element.use_image_second_mobile}}
+          {{^element.use_image_second_mobile}}
+            <!-- Samma bild överallt -->
+            <img ix-src="{{element.image_second}}" ix-sizes="auto" class="absolute top-0 left-0 right-0 bottom-0 z-0 w-full h-full object-cover object-center transform transition-all duration-default {{#element.button_link_second}}hover:scale-105{{/element.button_link_second}}" alt="{{#lang}}{{element.title_second}}{{/lang}}">
+          {{/element.use_image_second_mobile}}
+
+          <!-- Overlay -->
+          {{#element.overlay_second}}
+          <div class="block absolute z-20 top-0 left-0 w-full h-full {{#var_get}}overlay-bg-color-second{{/var_get}} opacity-40"></div>
+          {{/element.overlay_second}}
+
+          <div class="flex relative h-full {{#var_get}}vposition{{/var_get}} {{#var_get}}hposition{{/var_get}} pointer-events-none z-30 px-8 xl:px-16 pt-20 pb-16 {{#var_get}}hsize{{/var_get}}">
+            <div class="{{#var_get}}text-align{{/var_get}}">
+              {{#element.subtitle_second}}
+              <span data-qb-setting="subtitle_second" class="block mb-2 text-h4 opacity-70">{{#lang}}{{element.subtitle_second}}{{/lang}}</span>
+              {{/element.subtitle_second}}
+              {{#element.title_second}}
+              <h2 data-qb-setting="title_second" class="{{#element.button_text_second}}mb-3{{/element.button_text_second}} text-h1 font-heading">{{#lang}}{{element.title_second}}{{/lang}}</h2>
+              {{/element.title_second}}
+              {{#element.button_text_second}}
+              <span class="flex {{#var_get}}hposition{{/var_get}} opacity-50">
+                <span data-qb-setting="button_text_second">{{#lang}}{{element.button_text_second}}{{/lang}}</span>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 ml-4">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </span>
+              {{/element.button_text_second}}
+            </div>
+          </div>
+        </div>
+      {{#element.button_link_second}}
+      </a>
+      {{/element.button_link_second}}
+
+      {{/element.show_second_banner}}
+
+      <!-- Third banner -->
+      {{#element.show_third_banner}}
+      
+      {{#element.button_link_third}}
+      <a href="{{#lang}}{{element.button_link_third}}{{/lang}}" aria-label="{{#lang}}{{element.title_third}}{{/lang}}">
+      {{/element.button_link_third}}
+        <div class="banner-{{number}} relative bg-black/5 rounded{{settings.rounded_corners}} overflow-hidden h-full w-full {{#element.content_dark_third}}text-black{{/element.content_dark_third}}{{^element.content_dark_third}}text-white{{/element.content_dark_third}}">
+          {{#element.use_image_third_mobile}}
+            <!-- Picture element för att välja rätt bild baserat på media query -->
+            <picture class="absolute top-0 left-0 right-0 bottom-0 z-0 w-full h-full pointer-events-none">
+              <source media="(min-width: 768px)" srcset="{{element.image_third}}&q=70&auto=format&fit=crop&w=2000">
+              <img src="{{element.image_third_mobile}}&q=70&auto=format&fit=crop&w=1200" class="w-full h-full object-cover object-center transform transition-all duration-default {{#element.button_link_third}}hover:scale-105{{/element.button_link_third}}" alt="{{#lang}}{{element.title_third}}{{/lang}}">
+            </picture>
+          {{/element.use_image_third_mobile}}
+          {{^element.use_image_third_mobile}}
+            <!-- Samma bild överallt -->
+            <img ix-src="{{element.image_third}}" ix-sizes="auto" class="absolute top-0 left-0 right-0 bottom-0 z-0 w-full h-full object-cover object-center transform transition-all duration-default {{#element.button_link_third}}hover:scale-105{{/element.button_link_third}}" alt="{{#lang}}{{element.title_third}}{{/lang}}">
+          {{/element.use_image_third_mobile}}
+
+          <!-- Overlay -->
+          {{#element.overlay_third}}
+          <div class="block absolute z-20 top-0 left-0 w-full h-full {{#var_get}}overlay-bg-color-third{{/var_get}} opacity-40"></div>
+          {{/element.overlay_third}}
+
+          <div class="flex relative h-full {{#var_get}}vposition{{/var_get}} {{#var_get}}hposition{{/var_get}} pointer-events-none z-30 px-8 xl:px-16 pt-20 pb-16 {{#var_get}}hsize{{/var_get}}">
+            <div class="{{#var_get}}text-align{{/var_get}}">
+              {{#element.subtitle_third}}
+              <span data-qb-setting="subtitle_third" class="block mb-2 text-h4 opacity-70">{{#lang}}{{element.subtitle_third}}{{/lang}}</span>
+              {{/element.subtitle_third}}
+              {{#element.title_third}}
+              <h2 data-qb-setting="title_third" class="{{#element.button_text_third}}mb-3{{/element.button_text_third}} text-h1 font-heading">{{#lang}}{{element.title_third}}{{/lang}}</h2>
+              {{/element.title_third}}
+              {{#element.button_text_third}}
+              <span class="flex {{#var_get}}hposition{{/var_get}} opacity-50">
+                <span data-qb-setting="button_text_third">{{#lang}}{{element.button_text_third}}{{/lang}}</span>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 ml-4">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </span>
+              {{/element.button_text_third}}
+            </div>
+          </div>
+        </div>
+      {{#element.button_link_third}}
+      </a>
+      {{/element.button_link_third}}
+
+      {{/element.show_third_banner}}
+
+    </div>
+  </div>
+</section>
+{{/is_banners}}

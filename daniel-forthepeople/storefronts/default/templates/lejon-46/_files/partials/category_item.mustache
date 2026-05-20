@@ -1,0 +1,69 @@
+{{#element.image_aspect_ratio}}
+{{#var_set}}{{element.image_aspect_ratio}}|save:image_aspect_ratio{{/var_set}}
+{{/element.image_aspect_ratio}}
+{{^element.image_aspect_ratio}}
+{{#var_set}}{{settings.list_item_aspect_ratio}}|save:image_aspect_ratio{{/var_set}}
+{{/element.image_aspect_ratio}}
+
+<!-- Categories on start page -->
+{{#var_if}}{{element.title_position}}=overlay=flex h-full items-center!hidden|save:start_title_position_overlay{{/var_if}}
+{{#var_if}}{{element.title_position}}=below=flex text-body!hidden|save:start_title_position_below{{/var_if}}
+{{#var_if}}{{element.title_position}}==hidden|save:start_title_position_overlay{{/var_if}}
+{{#var_if}}{{element.title_position}}==hidden|save:start_title_position_below{{/var_if}}
+
+<!-- Categories on list -->
+{{#var_if}}{{settings.list_title_position}}=overlay=flex h-full items-center!hidden|save:list_title_position_overlay{{/var_if}}
+{{#var_if}}{{settings.list_title_position}}==flex h-16|save:list_title_position_overlay{{/var_if}}
+{{#var_if}}{{settings.list_title_position}}=below=flex text-body!hidden|save:list_title_position_below{{/var_if}}
+
+<div class="flex w-full max-w-xl flex-col">
+  <div class="relative bg-gray-400 bg-opacity-60 rounded{{settings.rounded_corners}} aspect-{{#var_get}}image_aspect_ratio{{/var_get}} overflow-hidden shadow-default h-full w-full text-white">
+    <a href="{{url}}" aria-label="{{#lang}}{{category.name}}{{/lang}}">
+      <img ix-src="{{image}}" ix-sizes="auto" class="absolute top-0 left-0 right-0 bottom-0 z-0 w-full h-full object-cover object-center transform transition-all duration-500 hover:scale-105" alt="{{#lang}}{{category.name}}{{/lang}}">
+      <div class="relative pointer-events-none flex h-full">
+
+        <!-- Show category name according to START:categories component -->
+        {{#isStart}}
+          <h2 class="z-10 px-4 flex flex-1 {{#var_get}}start_title_position_overlay{{/var_get}} text-{{element.text_alignment}} justify-{{element.text_alignment}}{{^element.text_alignment}}center text-center{{/element.text_alignment}} text-h4 font-heading">{{#lang}}{{name}}{{/lang}}</h2>
+        {{/isStart}}
+
+        <!-- Category name for subcategories on list -->
+        {{^isStart}}
+          {{#settings.list_show_subcat_title}}
+            <h2 class="z-10 px-4 flex-1 {{#var_get}}list_title_position_overlay{{/var_get}} text-{{settings.list_text_alignment}} justify-{{settings.list_text_alignment}}{{^settings.list_text_alignment}}center text-center{{/settings.list_text_alignment}} text-h4 font-heading">{{#lang}}{{name}}{{/lang}}</h2>
+          {{/settings.list_show_subcat_title}}
+
+          <!-- Show title if image is missing -->
+          {{^settings.list_show_subcat_title}}{{^image}}
+            <h2 class="z-10 px-4 flex-1 {{#var_get}}list_title_position_overlay{{/var_get}} text-{{settings.list_text_alignment}} justify-{{settings.list_text_alignment}}{{^settings.list_text_alignment}}center text-center{{/settings.list_text_alignment}} font-heading">{{#lang}}{{name}}{{/lang}}</h2>
+          {{/image}}{{/settings.list_show_subcat_title}}
+          
+        {{/isStart}}
+
+      </div>
+    </a>
+  </div>
+
+  <!-- Show category name according to START:categories component -->
+  {{#isStart}}
+  <div class="{{#var_get}}start_title_position_below{{/var_get}}">
+    <a href="{{url}}" class="flex flex-1">
+      <h2 class="z-10 pt-4 flex flex-1 h-16 items-start text-{{element.text_alignment}} justify-{{element.text_alignment}}{{^element.text_alignment}}center{{/element.text_alignment}} text-lg font-heading">{{#lang}}{{name}}{{/lang}}</h2>
+    </a>
+  </div>
+  {{/isStart}}
+
+  <!-- Category name for subcategories on list -->
+  {{^isStart}}
+  <div class="{{#var_get}}list_title_position_below{{/var_get}}">
+    <a href="{{url}}" class="flex flex-1">
+
+      {{#settings.list_show_subcat_title}}
+        <h2 class="z-10 pt-4 flex flex-1 h-16 items-start text-{{settings.list_text_alignment}} justify-{{settings.list_text_alignment}}{{^settings.list_text_alignment}}center{{/settings.list_text_alignment}} text-lg font-heading">{{#lang}}{{name}}{{/lang}}</h2>
+      {{/settings.list_show_subcat_title}}
+    
+    </a>
+  </div>
+  {{/isStart}}
+
+</div>

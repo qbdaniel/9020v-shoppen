@@ -1,0 +1,20 @@
+<section class="py-16">
+  <div class="container mx-auto">
+    <div class="flex flex-wrap items-center">
+      <div class="w-full mx-auto">
+        
+        <!-- Title -->
+        {{#is_list}}
+        <h1 class="mb-8 font-heading text-center text-h1">{{blog.title_current}}</h1>
+        {{>blog_list}}
+        {{/is_list}}
+        
+        <!-- Content -->
+        {{#is_post}}
+          {{>blog_post}}
+        {{/is_post}}
+
+      </div>
+    </div>
+  </div>
+</section>

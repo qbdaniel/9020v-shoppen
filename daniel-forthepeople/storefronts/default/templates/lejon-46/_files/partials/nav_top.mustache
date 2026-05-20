@@ -1,0 +1,274 @@
+<div class="overflow-y-auto">
+  {{#var_if}}{{settings.navbar_levels_depth}}=above_0=!hidden|save:dropdown_indicator_class{{/var_if}}
+
+  {{! När sidomeny är aktiv, använd linklist.top, annars linklist.main }}
+  {{#settings.use_sidebar_menu}}
+    <ul
+      x-data="{ navbarLevelsDepth: {{#settings.navbar_levels_depth}}{{settings.navbar_levels_depth}}{{/settings.navbar_levels_depth}}{{^settings.navbar_levels_depth}}0{{/settings.navbar_levels_depth}} }"
+      class="{{^settings.navbar_desktop_stretch}}flex{{/settings.navbar_desktop_stretch}} flex-wrap {{^settings.desktop_nav_large}}justify-end{{/settings.desktop_nav_large}} {{#settings.desktop_nav_large}}justify-center{{/settings.desktop_nav_large}} {{#settings.navbar_desktop_stretch}}grid grid-flow-col justify-stretch{{/settings.navbar_desktop_stretch}}">
+
+      {{#linklist.top}}
+
+        {{^hasChildren}}
+          <li class="mx-2">
+            <a href="{{url}}" class="flex {{#settings.navbar_desktop_stretch}}flex-auto{{/settings.navbar_desktop_stretch}} justify-center py-2 px-2 transition ease-in-out hover-opacity {{#current}}active{{/current}}"
+              title="{{name}}">
+              <span>{{name}}</span>
+            </a>
+          </li>
+        {{/hasChildren}}
+
+        {{#hasChildren}}
+          <li x-data="dropdown" {{#settings.navbar_open_on_hover}}@mouseover="open = navbarLevelsDepth >= 1 && true" @mouseleave="open = false"{{/settings.navbar_open_on_hover}} class="mx-2 group">
+            <div class="relative flex {{#settings.navbar_desktop_stretch}}flex-auto{{/settings.navbar_desktop_stretch}} justify-center items-center">
+              <a href="{{url}}" id="menu-item-{{id}}"
+                class="flex justify-center py-2 px-2 transition ease-in-out hover-opacity {{#current}}active{{/current}}">
+                <span>{{name}}</span>
+              </a>
+              <svg x-show="navbarLevelsDepth >= 1" {{^settings.navbar_open_on_hover}}@click="toggle()"{{/settings.navbar_open_on_hover}} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                  stroke-width="1.5" stroke="currentColor"
+                  class="w-4 h-4 cursor-pointer transform rotate-90 {{#var_get}}dropdown_indicator_class{{/var_get}}" :class="{'rotate-0' : open}">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"></path>
+              </svg>
+            </div>
+
+            <!-- First drop down -->
+            <ul x-cloak
+              x-show="open"
+              {{^settings.navbar_open_on_hover}}@click.away="open = false{{/settings.navbar_open_on_hover}}"
+              x-transition:enter='transition ease-out transform'
+              x-transition:enter-start='opacity-0 -translate-y-4'
+              x-transition:enter-end='opacity-100 translate-y-0'
+              x-transition:leave='transition ease-in transform'
+              x-transition:leave-start='opacity-100 translate-y-0'
+              x-transition:leave-end='opacity-0 -translate-y-4'
+              class="absolute z-50 w-full max-w-xs px-6 py-2 bg-body text-body shadow-default rounded{{settings.rounded_corners}}" aria-labelledby="menu-item-{{id}}">
+              {{#children}}
+
+                {{#hasChildren2}}
+                  <li x-data="dropdown" {{#settings.navbar_open_on_hover}}@mouseover="open = navbarLevelsDepth >= 2 && true" @mouseleave="open = false"{{/settings.navbar_open_on_hover}} class="relative">
+                    <div class="flex">
+                      <a href="{{url}}" class="flex flex-1 py-3 transition ease-in-out hover-opacity" aria-expanded="false">
+                        <span>{{name}}</span>
+                      </a>
+                      <div x-show="navbarLevelsDepth >= 2" {{^settings.navbar_open_on_hover}}@click="toggle()"{{/settings.navbar_open_on_hover}} class="flex h-full flex-col -mr-3 p-3 cursor-pointer rounded-full hover-opacity">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                          stroke="currentColor" class="w-4 h-4">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"></path>
+                        </svg>
+                      </div>
+                    </div>
+
+                  <!-- Second dropdown (to the right) -->
+                  <ul x-show="open"
+                      x-init="$watch('open', value => isInViewport($el, value))"
+                      {{^settings.navbar_open_on_hover}}@click.away="open = false"{{/settings.navbar_open_on_hover}}
+                      x-transition:enter='transition ease-out transform'
+                      x-transition:enter-start='opacity-0 -translate-x-10'
+                      x-transition:enter-end='opacity-100 translate-x-0'
+                      x-transition:leave='transition ease-in transform'
+                      x-transition:leave-start='opacity-100 translate-x-0'
+                      x-transition:leave-end='opacity-0 -translate-x-10'
+                      aria-labelledby="categoryDropdown{{id}}"
+                      class="absolute top-0 left-full ml-3 z-50 w-full max-w-xs px-6 py-2 text-body bg-body shadow-default rounded{{settings.rounded_corners}}">
+                      {{#children}}
+
+                        {{#hasChildren3}}
+                          <li x-data="dropdown" {{#settings.navbar_open_on_hover}}@mouseover="open = navbarLevelsDepth >= 3 && true" @mouseleave="open = false"{{/settings.navbar_open_on_hover}} class="relative">
+                            <div class="flex">
+                              <a href="{{url}}" class="flex flex-1 py-3 transition ease-in-out hover-opacity" aria-expanded="false">
+                                <span>{{name}}</span>
+                              </a>
+                              <div x-show="navbarLevelsDepth >= 3" @click="toggle()" class="flex h-full flex-col -mr-3 p-3 cursor-pointer rounded-full hover:bg-gray-100">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                  stroke="currentColor" class="w-4 h-4">
+                                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"></path>
+                                </svg>
+                              </div>
+                            </div>
+
+                          <!-- Third and last level (to the right) -->
+                          <ul x-show="open"
+                              x-init="$watch('open', value => isInViewport($el, value))"
+                              {{^settings.navbar_open_on_hover}}@click.away="open = false{{/settings.navbar_open_on_hover}}"
+                              x-transition:enter='transition ease-out transform'
+                              x-transition:enter-start='opacity-0 -translate-x-10'
+                              x-transition:enter-end='opacity-100 translate-x-0'
+                              x-transition:leave='transition ease-in transform'
+                              x-transition:leave-start='opacity-100 translate-x-0'
+                              x-transition:leave-end='opacity-0 -translate-x-10'
+                              aria-labelledby="categoryDropdown{{id}}"
+                              class="absolute top-0 left-full ml-3 z-50 w-full max-w-xs px-6 py-2 text-body bg-body shadow-default rounded{{settings.rounded_corners}}">
+                              {{#children}}
+                                {{#hasChildren4}}
+                                  <li><a href="{{url}}" class="block py-3 transition ease-in-out hover-opacity {{#current}}active{{/current}}">{{name}}</a></li>
+                                  {{#children}}
+                                  <li><a href="{{url}}" class="block py-3 pl-2 transition ease-in-out hover-opacity {{#current}}active{{/current}}"><span class="opacity-30 mr-2">&mdash;</span> {{name}}</a></li>
+                                  {{/children}}
+                                {{/hasChildren4}}
+                                {{^hasChildren4}}
+                                  <li><a href="{{url}}" class="block py-3 transition ease-in-out hover-opacity {{#current}}active{{/current}}">{{name}}</a></li>
+                                {{/hasChildren4}}
+                              {{/children}}
+                            </ul>
+                          </li>
+                        {{/hasChildren3}}
+
+                        {{^hasChildren3}}
+                          <li><a href="{{url}}" class="block py-3 transition ease-in-out hover-opacity {{#current}}active{{/current}}">{{name}}</a></li>
+                        {{/hasChildren3}}
+
+                      {{/children}}
+                    </ul>
+                  </li>
+                {{/hasChildren2}}
+
+                {{^hasChildren2}}
+                  <li><a href="{{url}}" class="block py-3 transition ease-in-out hover-opacity {{#current}}active{{/current}}">{{name}}</a></li>
+                {{/hasChildren2}}
+
+              {{/children}}
+            </ul>
+          </li>
+        {{/hasChildren}}
+
+      {{/linklist.top}}
+    
+    </ul>
+  {{/settings.use_sidebar_menu}}
+  
+  {{^settings.use_sidebar_menu}}
+  <ul
+    x-data="{ navbarLevelsDepth: {{#settings.navbar_levels_depth}}{{settings.navbar_levels_depth}}{{/settings.navbar_levels_depth}}{{^settings.navbar_levels_depth}}0{{/settings.navbar_levels_depth}} }"
+    class="{{^settings.navbar_desktop_stretch}}flex{{/settings.navbar_desktop_stretch}} flex-wrap {{^settings.desktop_nav_large}}justify-end{{/settings.desktop_nav_large}} {{#settings.desktop_nav_large}}justify-center{{/settings.desktop_nav_large}} {{#settings.navbar_desktop_stretch}}grid grid-flow-col justify-stretch{{/settings.navbar_desktop_stretch}}">
+
+    {{#linklist.main}}
+
+      {{^hasChildren}}
+        <li class="mx-2">
+          <a href="{{url}}" class="flex {{#settings.navbar_desktop_stretch}}flex-auto{{/settings.navbar_desktop_stretch}} justify-center py-2 px-2 transition ease-in-out hover-opacity {{#current}}active{{/current}}"
+            title="{{name}}">
+            <span>{{name}}</span>
+          </a>
+        </li>
+      {{/hasChildren}}
+
+      {{#hasChildren}}
+        <li x-data="dropdown" {{#settings.navbar_open_on_hover}}@mouseover="open = navbarLevelsDepth >= 1 && true" @mouseleave="open = false"{{/settings.navbar_open_on_hover}} class="mx-2 group">
+          <div class="relative flex {{#settings.navbar_desktop_stretch}}flex-auto{{/settings.navbar_desktop_stretch}} justify-center items-center">
+            <a href="{{url}}" id="menu-item-{{id}}"
+              class="flex justify-center py-2 px-2 transition ease-in-out hover-opacity {{#current}}active{{/current}}">
+              <span>{{name}}</span>
+            </a>
+            <svg x-show="navbarLevelsDepth >= 1" {{^settings.navbar_open_on_hover}}@click="toggle()"{{/settings.navbar_open_on_hover}} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                stroke-width="1.5" stroke="currentColor"
+                class="w-4 h-4 cursor-pointer transform rotate-90 {{#var_get}}dropdown_indicator_class{{/var_get}}" :class="{'rotate-0' : open}">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"></path>
+            </svg>
+          </div>
+
+          <!-- First drop down -->
+          <ul x-cloak
+            x-show="open"
+            {{^settings.navbar_open_on_hover}}@click.away="open = false{{/settings.navbar_open_on_hover}}"
+            x-transition:enter='transition ease-out transform'
+            x-transition:enter-start='opacity-0 -translate-y-4'
+            x-transition:enter-end='opacity-100 translate-y-0'
+            x-transition:leave='transition ease-in transform'
+            x-transition:leave-start='opacity-100 translate-y-0'
+            x-transition:leave-end='opacity-0 -translate-y-4'
+            class="absolute z-50 w-full max-w-xs px-6 py-2 bg-body text-body shadow-default rounded{{settings.rounded_corners}}" aria-labelledby="menu-item-{{id}}">
+            {{#children}}
+
+              {{#hasChildren2}}
+                <li x-data="dropdown" {{#settings.navbar_open_on_hover}}@mouseover="open = navbarLevelsDepth >= 2 && true" @mouseleave="open = false"{{/settings.navbar_open_on_hover}} class="relative">
+                  <div class="flex">
+                    <a href="{{url}}" class="flex flex-1 py-3 transition ease-in-out hover-opacity" aria-expanded="false">
+                      <span>{{name}}</span>
+                    </a>
+                    <div x-show="navbarLevelsDepth >= 2" {{^settings.navbar_open_on_hover}}@click="toggle()"{{/settings.navbar_open_on_hover}} class="flex h-full flex-col -mr-3 p-3 cursor-pointer rounded-full hover-opacity">
+                      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                        stroke="currentColor" class="w-4 h-4">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"></path>
+                      </svg>
+                    </div>
+                  </div>
+
+                <!-- Second dropdown (to the right) -->
+                <ul x-show="open"
+                    x-init="$watch('open', value => isInViewport($el, value))"
+                    {{^settings.navbar_open_on_hover}}@click.away="open = false"{{/settings.navbar_open_on_hover}}
+                    x-transition:enter='transition ease-out transform'
+                    x-transition:enter-start='opacity-0 -translate-x-10'
+                    x-transition:enter-end='opacity-100 translate-x-0'
+                    x-transition:leave='transition ease-in transform'
+                    x-transition:leave-start='opacity-100 translate-x-0'
+                    x-transition:leave-end='opacity-0 -translate-x-10'
+                    aria-labelledby="categoryDropdown{{id}}"
+                    class="absolute top-0 left-full ml-3 z-50 w-full max-w-xs px-6 py-2 text-body bg-body shadow-default rounded{{settings.rounded_corners}}">
+                    {{#children}}
+
+                      {{#hasChildren3}}
+                        <li x-data="dropdown" {{#settings.navbar_open_on_hover}}@mouseover="open = navbarLevelsDepth >= 3 && true" @mouseleave="open = false"{{/settings.navbar_open_on_hover}} class="relative">
+                          <div class="flex">
+                            <a href="{{url}}" class="flex flex-1 py-3 transition ease-in-out hover-opacity" aria-expanded="false">
+                              <span>{{name}}</span>
+                            </a>
+                            <div x-show="navbarLevelsDepth >= 3" @click="toggle()" class="flex h-full flex-col -mr-3 p-3 cursor-pointer rounded-full hover:bg-gray-100">
+                              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                stroke="currentColor" class="w-4 h-4">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"></path>
+                              </svg>
+                            </div>
+                          </div>
+
+                        <!-- Third and last level (to the right) -->
+                        <ul x-show="open"
+                            x-init="$watch('open', value => isInViewport($el, value))"
+                            {{^settings.navbar_open_on_hover}}@click.away="open = false{{/settings.navbar_open_on_hover}}"
+                            x-transition:enter='transition ease-out transform'
+                            x-transition:enter-start='opacity-0 -translate-x-10'
+                            x-transition:enter-end='opacity-100 translate-x-0'
+                            x-transition:leave='transition ease-in transform'
+                            x-transition:leave-start='opacity-100 translate-x-0'
+                            x-transition:leave-end='opacity-0 -translate-x-10'
+                            aria-labelledby="categoryDropdown{{id}}"
+                            class="absolute top-0 left-full ml-3 z-50 w-full max-w-xs px-6 py-2 text-body bg-body shadow-default rounded{{settings.rounded_corners}}">
+                            {{#children}}
+                              {{#hasChildren4}}
+                                <li><a href="{{url}}" class="block py-3 transition ease-in-out hover-opacity {{#current}}active{{/current}}">{{name}}</a></li>
+                                {{#children}}
+                                <li><a href="{{url}}" class="block py-3 pl-2 transition ease-in-out hover-opacity {{#current}}active{{/current}}"><span class="opacity-30 mr-2">&mdash;</span> {{name}}</a></li>
+                                {{/children}}
+                              {{/hasChildren4}}
+                              {{^hasChildren4}}
+                                <li><a href="{{url}}" class="block py-3 transition ease-in-out hover-opacity {{#current}}active{{/current}}">{{name}}</a></li>
+                              {{/hasChildren4}}
+                            {{/children}}
+                          </ul>
+                        </li>
+                      {{/hasChildren3}}
+
+                      {{^hasChildren3}}
+                        <li><a href="{{url}}" class="block py-3 transition ease-in-out hover-opacity {{#current}}active{{/current}}">{{name}}</a></li>
+                      {{/hasChildren3}}
+
+                    {{/children}}
+                  </ul>
+                </li>
+              {{/hasChildren2}}
+
+              {{^hasChildren2}}
+                <li><a href="{{url}}" class="block py-3 transition ease-in-out hover-opacity {{#current}}active{{/current}}">{{name}}</a></li>
+              {{/hasChildren2}}
+
+            {{/children}}
+          </ul>
+        </li>
+      {{/hasChildren}}
+
+    {{/linklist.main}}
+  
+  </ul>
+  {{/settings.use_sidebar_menu}}
+</div>

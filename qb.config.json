@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "stores": [
+    {
+      "name": "Daniel.ForThePeople",
+      "storeId": "9020V",
+      "directory": "daniel-forthepeople"
+    }
+  ]
+}

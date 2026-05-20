@@ -1,0 +1,19 @@
+<section data-qb-setting="use_productpage_rp" class="pb-24">
+  <div class="container mx-auto">
+
+    {{#settings.productpage_rp_title}}
+    <h2 data-qb-setting="productpage_rp_title" class="mb-8 font-heading font-bold text-center text-h2">{{settings.productpage_rp_title}}</h2>
+    {{/settings.productpage_rp_title}}
+
+    <div x-data="{outOfStockStatus:'{{settings.product_lists_show_stockstatus}}'}" class="items-center">
+      <div class="grid grid-cols-{{settings.list_per_row_mobile}} sm:grid-cols-{{settings.list_per_row_tablet}} lg:grid-cols-{{settings.list_per_row_desktop}} gap-size">
+        {{#related_products}}
+          {{#rp}}
+            {{>product_item}}
+          {{/rp}}
+        {{/related_products}}
+      </div>
+    </div>
+
+  </div>
+</section>

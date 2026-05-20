@@ -1,0 +1,27 @@
+<section class="py-16">
+  <div class="container mx-auto">
+      <div class="customer-pages">
+              
+        <!-- Customer pages navigation -->
+        <aside class="{{^page.isCustomerIndex}}hidden {{/page.isCustomerIndex}}lg:block">
+
+          <!-- Back button if shop sidebar menu is enabled, disabled here -->
+          {{#settings.use_sidebar_menu}}
+          <div class="mb-4">
+            <a href="{{shop.url}}" class="block btn btn-primary py-4 text-center">&larr; {{#lang}}Return to store{{/lang}}</a>
+          </div>
+          {{/settings.use_sidebar_menu}}
+
+          <div class="card" style="padding: 0;">
+            {{{page.customerNavigation}}}
+          </div>
+        </aside>
+      
+        <!-- Content -->
+        <div>
+          {{{page.content}}}
+        </div>
+
+      </div>
+  </div>
+</section>

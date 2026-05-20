@@ -1,0 +1,17 @@
+<!-- Pagination -->
+{{#pagination.has_more_pages}}
+<div class="container py-8">
+  <div class="flex justify-center gap-size">
+    {{#pagination.previous_page_url}}
+    <a href="{{pagination.previous_page_url}}#products" class="inline-block px-2 py-2 text-center text-sm text-white bg-primary" style="display:inline-block; width:150px">{{#lang}}Previous page{{/lang}}</a>
+    {{/pagination.previous_page_url}}
+    
+    {{#pagination.next_page_url}}
+    <a href="{{pagination.next_page_url}}#products" class="inline-block px-2 py-2 text-center text-sm text-white bg-primary" style="display:inline-block; width:150px">{{#lang}}Next page{{/lang}}</a>
+    {{/pagination.next_page_url}}
+  </div>
+  <div class="pt-2 text-center small opacity-60">
+    {{#lang}}Showing page{{/lang}} {{pagination.current_page}} {{#lang}}of{{/lang}} {{pagination.total_page_count}}, {{#lang}}total of{{/lang}} {{pagination.total_product_count}} {{#lang}}products{{/lang}}
+  </div>
+</div>
+{{/pagination.has_more_pages}}

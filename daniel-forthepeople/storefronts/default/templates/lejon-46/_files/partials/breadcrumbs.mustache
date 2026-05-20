@@ -1,0 +1,28 @@
+{{#settings.show_breadcrumbs}}
+{{^isStart}}
+<section data-qb-area="general" data-qb-setting="show_breadcrumbs" class="py-4 bg-gray-400 bg-opacity-10 text-sm">
+  <div class="container mx-auto">
+    <ul class="flex flex-wrap">
+    
+      {{#breadcrumbs}}
+      <li class="flex items-center mr-3">
+          
+        {{#last}}
+        <span class="inline-block opacity-70" href="#">{{title}}</span>
+        {{/last}}
+        
+        {{^last}}
+        <a class="inline-block mr-3 opacity-70 transition duration-default hover:opacity-100" href="{{url}}">{{title}}</a>
+        <span class="inline-block opacity-30">
+          /
+        </span>
+        {{/last}}
+
+      </li>
+      {{/breadcrumbs}}
+
+    </ul>
+  </div>
+</section>
+{{/isStart}}
+{{/settings.show_breadcrumbs}}

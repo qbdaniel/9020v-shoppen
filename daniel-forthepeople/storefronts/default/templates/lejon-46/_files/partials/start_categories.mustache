@@ -1,0 +1,59 @@
+{{#is_categories}}
+<section data-qb-element="categories" class="my-16">
+  <div class="container mx-auto">
+
+    <!-- Title -->
+    {{#element.title}}
+    <h2 data-qb-setting="title" class="text-center mb-12 font-heading text-h1">{{#lang}}{{element.title}}{{/lang}}</h2>
+    {{/element.title}}
+
+    <!-- Categories -->
+    <div class="grid grid-cols-{{settings.list_per_row_mobile}} sm:grid-cols-{{settings.list_per_row_tablet}} lg:flex justify-center gap-size">
+
+      <!-- Category 1 -->
+      {{#element.category1}}
+      {{#element.show_category1}}
+
+        {{#category}}
+          {{>category_item}}
+        {{/category}}
+
+      {{/element.show_category1}}
+      {{/element.category1}}
+
+      <!-- Category 2 -->
+      {{#element.category2}}
+      {{#element.show_category2}}
+
+        {{#category}}
+          {{>category_item}}
+        {{/category}}
+
+      {{/element.show_category2}}
+      {{/element.category2}}
+
+      <!-- Category 3 -->
+      {{#element.category3}}
+      {{#element.show_category3}}
+
+        {{#category}}
+          {{>category_item}}
+        {{/category}}
+
+      {{/element.show_category3}}
+      {{/element.category3}}
+
+      <!-- Category 4 -->
+      {{#element.category4}}
+      {{#element.show_category4}}
+
+        {{#category}}
+          {{>category_item}}
+        {{/category}}
+
+      {{/element.show_category4}}
+      {{/element.category4}}
+    </div>
+  </div>
+</section>
+{{/is_categories}}

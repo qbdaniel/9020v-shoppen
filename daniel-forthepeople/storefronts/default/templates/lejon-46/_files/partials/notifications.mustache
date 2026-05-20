@@ -1,0 +1,37 @@
+<section x-data class="w-full" data-qb-element="notifications">
+  <template x-for="notification in $store.notifications.notifications" :key="notification.id">
+    <div x-show="notification.visible" x-on:click="$store.notifications.removeNotification(notification.id)"
+    x-transition:enter='transition ease-out duration-default transform'
+    x-transition:enter-start='opacity-0 -translate-y-4'
+    x-transition:enter-end='opacity-100 translate-y-0'
+    x-transition:leave='transition ease-in duration-default transform'
+    x-transition:leave-start='opacity-100 translate-y-0'
+    x-transition:leave-end='opacity-0 -translate-y-4'
+    >
+      <div class="relative w-full px-4 sm:px-8 py-4 bg-black" :style="{'background-color': notification.backgroundColor || '#000'}">
+        <div class="relative z-10 flex items-center justify-between -m-2">
+          <div class="flex-1 p-2" :style="{'color': notification.textColor || '#fff'}">
+            <template x-if="notification.message">
+              <h3 class="font-heading font-semibold text-lg" x-html="notification.message"></h3>
+            </template>
+            <template x-if="notification.htmlContent">
+              <div x-html="notification.htmlContent"></div>
+            </template>
+          </div>
+          <div class="p-2">
+            <button
+              class="w-8 h-8 flex items-center justify-center rounded-full hover:opacity-75 transition-opacity duration-200 cursor-pointer"
+              :style="{'color': notification.textColor || '#fff'}"
+              x-on:click.stop="$store.notifications.removeNotification(notification.id)"
+              aria-label="Close notification"
+            >
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 4L4 12M4 4L12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+</section>

@@ -1,0 +1,12 @@
+# Shop auth/config — contains tokens (never commit)
+**/shop.json
+
+# qb CLI sync metadata (machine-local)
+**/.qb/
+
+# OS & editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

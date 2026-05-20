@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="{{html_lang}}">
+
+<head>
+  <title>{{seo.title}}</title>
+  <meta charset="utf-8">
+
+  <meta name="author" content="Quickbutik" />
+  <meta name="description" content="{{seo.description}}" />
+
+  <meta property="og:description" content="{{seo.description}}" />
+  <meta property="og:title" content="{{seo.title}}" />
+  <meta property="og:url" content="{{url_current}}" />
+  <meta property="og:site_name" content="{{shop.name}}" />
+  <meta property="og:type" content="website" /> 
+  <meta property="og:image" content="{{og.image}}" />
+  
+  <meta property="twitter:card" content="summary" />
+  <meta property="twitter:title" content="{{shop.name}}" />
+  <meta property="twitter:description" content="{{seo.description}}" />
+  <meta property="twitter:image" content="{{og.image}}" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <link rel="canonical" href="{{url_current}}">
+
+  <!-- Google Fonts -->
+  {{#var_set}}{{settings.body_font_family}}|save:google_font|saveadd:WILD7C|remove:_=0,end|replace:_=:{{/var_set}}
+  {{#var_set}}{{settings.headings_font_family}}|save:google_font|saveadd:WILD7C|remove:_=0,end|replace:_=:{{/var_set}}
+  {{#var_if}}{{settings.body_font_family}}{{settings.headings_font_family}}=like_Google=1!0|save:any_google_fonts{{/var_if}}
+  {{#var_if}}any_google_fonts=1=<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>|is_var:1{{/var_if}}
+  {{#var_if}}any_google_fonts=1=<link rel="preload" href="https://fonts.googleapis.com/css?family={{#var_get}}google_font{{/var_get}}&display=swap" as="style">|is_var:1{{/var_if}}
+  {{#var_if}}any_google_fonts=1=<link href="https://fonts.googleapis.com/css?family={{#var_get}}google_font{{/var_get}}&display=swap" rel="stylesheet" type="text/css" media="all">|is_var:1{{/var_if}}
+
+  <!-- Preload images -->
+  {{#settings.use_logo}}
+  <link rel="preload" as="image" href="{{#assets}}logo.png{{/assets}}&fit=clip&h=160&w=300">
+  {{/settings.use_logo}}
+  
+  <!-- Favicon -->
+  {{#settings.use_favicon}}
+  <link rel="icon" type="image/png" href="{{#assets}}favicon.png{{/assets}}">
+  {{/settings.use_favicon}}
+
+  <!-- Components -->
+  <script defer src="{{#assets}}js/settings.js{{/assets}}"></script>
+  <script defer src="{{#assets}}js/tailwind-styling.js{{/assets}}"></script>
+
+  <script src="{{#assets}}js/appsOverrides.js{{/assets}}"></script>
+  
+  <!-- Quickbutik -->
+  {{&quickbutik_js}}
+
+  <!-- Libraries -->
+  {{&quickbutik_imageprovider_js}}
+  <script defer src="{{#assets}}js/swiper-bundle.min.js{{/assets}}"></script>
+  <script defer src="{{#assets}}js/photoswipe-lightbox.umd.min.js{{/assets}}"></script>
+  <script defer src="{{#assets}}js/photoswipe.umd.min.js{{/assets}}"></script>
+
+  <!-- Default parameters for Imgix -->
+  <script>document.addEventListener("DOMContentLoaded", () => { imgix.config.defaultParams = { auto: 'format' } })</script>
+
+  <!-- Scripts in head -->  
+  {{#shop.widgets.head_scripts}}
+	  {{&shop.widgets.head_scripts}}
+  {{/shop.widgets.head_scripts}}
+
+  <!-- Stylesheet -->
+  <style>[x-cloak]{display: none !important;}img[ix-sizes="auto"]{display:block;width:100%;}img[src=""],img[src="#"],img:not([src]){visibility: hidden;}</style>
+  <link rel="preload" href="{{#assets}}css/swiper-bundle.min.css{{/assets}}" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="{{#assets}}css/swiper-bundle.min.css{{/assets}}"></noscript>
+  <link rel="preload" href="{{#assets}}css/photoswipe.css{{/assets}}" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="{{#assets}}css/photoswipe.css{{/assets}}"></noscript>
+  <link type="text/css" rel="stylesheet" href="{{#assets}}css/theme.css{{/assets}}">
+</head>
+
+{{#var_if}}{{settings.sidebar_width}}=2=10|save:content_width{{/var_if}}
+{{#var_if}}{{settings.sidebar_width}}=3=9|save:content_width{{/var_if}}
+{{#var_if}}{{settings.sidebar_width}}=4=8|save:content_width{{/var_if}}
+
+<body class="antialiased bg-body text-body font-body">
+  {{>header}}
+  
+  <!-- Campaign bar -->
+  {{>campaignbar}}
+
+  {{#isCustomer}}
+    {{>content}}
+  {{/isCustomer}}
+
+  {{^isCustomer}}
+  {{#settings.use_sidebar_menu}}
+  <!-- Layout with sidebar -->
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="lg:grid lg:grid-cols-12 lg:gap-8">
+      <!-- Sidebar -->
+      {{>sidebar}}
+      
+      <!-- Main content -->
+      <div class="lg:col-span-{{#var_get}}content_width{{/var_get}}">
+        {{#isStart}}
+          {{>startpage}}
+        {{/isStart}}
+
+        {{^isStart}}
+          <!-- Breadcrumbs -->
+          {{>breadcrumbs}}
+          {{>content}}
+        {{/isStart}}
+      </div>
+    </div>
+  </div>
+  {{/settings.use_sidebar_menu}}
+  {{/isCustomer}}
+
+  {{^isCustomer}}
+  {{^settings.use_sidebar_menu}}
+  <!-- Standard layout utan sidomeny -->
+  {{#isStart}}
+    {{>startpage}}
+  {{/isStart}}
+
+  {{^isStart}}
+    <!-- Breadcrumbs -->
+    {{>breadcrumbs}}
+    {{>content}}
+  {{/isStart}}
+  {{/settings.use_sidebar_menu}}
+  {{/isCustomer}}
+
+  {{>footer}}
+  {{>cart}}
+  {{>modal}}
+
+  {{>svg_icons}}
+</body>
+
+</html>

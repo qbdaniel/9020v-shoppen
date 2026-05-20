@@ -1,0 +1,28 @@
+{{#is_sidebanner}}
+<div data-qb-element="sidebanner" class="sidebar-banner relative overflow-hidden rounded{{settings.rounded_corners}}">
+  {{#element.sideimage_url}}
+  <a href="{{#lang}}{{element.sideimage_url}}{{/lang}}" class="block">
+  {{/element.sideimage_url}}
+    <div class="relative">
+      <img 
+        srcset="{{#img_srcset}}{{element.sideimage}}{{/img_srcset}}" 
+        src="{{element.sideimage}}" 
+        alt="{{#lang}}{{element.sideimage_text}}{{/lang}}" 
+        class="w-full h-auto" 
+      />
+      {{#element.sideimage_text}}
+      <div class="absolute inset-0 flex items-center justify-center {{element.sidecontent_style}}">
+        <div class="text-center px-4">
+          <h2 data-qb-setting="sideimage_text" class="{{element.sideimage_textsize}} font-bold">
+            {{#lang}}{{element.sideimage_text}}{{/lang}}
+          </h2>
+        </div>
+      </div>
+      {{/element.sideimage_text}}
+    </div>
+  {{#element.sideimage_url}}
+  </a>
+  {{/element.sideimage_url}}
+</div>
+{{/is_sidebanner}}
+

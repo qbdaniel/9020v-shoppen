@@ -1,0 +1,166 @@
+<header
+  data-qb-area="header" data-qb-element=""
+  id="main-nav"
+  x-data="{navMenuOpen: false}"
+  @keydown.escape="navMenuOpen = false; $store.cart.hideCart(); $store.settings.hideSettings();"
+  class="header-two-row {{#settings.sticky_header}}sticky top-0 z-50{{/settings.sticky_header}} bg-header">
+
+  {{>notifications}}
+
+  <!-- Top row: logo, search, account & cart -->
+  <nav class="text-navbar">
+    <div class="container mx-auto px-4">
+      <div class="flex items-center justify-between gap-3 py-3 lg:py-4 min-h-{{settings.logo_height_mobile}} lg:min-h-{{settings.logo_height_desktop}}">
+
+        <!-- Logo (left-aligned) -->
+        {{^settings.logo_center}}
+        <div class="flex shrink-0 items-center">
+          <a data-qb-element="use_logo" href="{{shop.url}}" class="content-center transition-all duration-200">
+            {{#settings.use_logo}}
+            <img src="{{#assets}}logo.png{{/assets}}&fit=clip&h=160&w=400&dpr=2" alt="{{shop.name}}" class="transition-all duration-200 h-{{settings.logo_height_mobile}} lg:h-{{settings.logo_height_desktop}} object-contain object-left max-w-[180px] lg:max-w-[220px]">
+            {{/settings.use_logo}}
+            {{^settings.use_logo}}
+            <div class="flex items-center transition-all duration-200 h-12 lg:h-16 text-h3 font-heading text-navbar font-bold">{{shop.name}}</div>
+            {{/settings.use_logo}}
+          </a>
+        </div>
+        {{/settings.logo_center}}
+
+        <!-- Logo (centered) -->
+        {{#settings.logo_center}}
+        <div class="flex shrink-0 items-center lg:absolute lg:left-1/2 lg:-translate-x-1/2">
+          <a data-qb-element="use_logo" href="{{shop.url}}" class="content-center transition-all duration-200">
+            {{#settings.use_logo}}
+            <img src="{{#assets}}logo.png{{/assets}}&fit=clip&h=160&w=400&dpr=2" alt="{{shop.name}}" class="transition-all duration-200 h-{{settings.logo_height_mobile}} lg:h-{{settings.logo_height_desktop}} object-contain object-center max-w-[180px] lg:max-w-[220px]">
+            {{/settings.use_logo}}
+            {{^settings.use_logo}}
+            <div class="flex items-center transition-all duration-200 h-12 lg:h-16 text-h3 font-heading text-navbar font-bold">{{shop.name}}</div>
+            {{/settings.use_logo}}
+          </a>
+        </div>
+        {{/settings.logo_center}}
+
+        <!-- Desktop inline search -->
+        {{#settings.show_search}}
+        <form
+          action="{{search_endpoint}}"
+          method="get"
+          class="header-search-form hidden lg:flex flex-1 max-w-2xl xl:max-w-3xl mx-4"
+          role="search">
+          <div class="relative flex w-full items-center">
+            <input
+              type="search"
+              name="s"
+              placeholder="{{#lang}}Search products{{/lang}}..."
+              aria-label="{{#lang}}Search{{/lang}}"
+              class="header-search-input w-full">
+            <button
+              type="submit"
+              aria-label="{{#lang}}Search{{/lang}}"
+              class="header-search-submit absolute right-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-white transition duration-200 hover:opacity-90 focus:outline-none">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="h-4 w-4">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+              </svg>
+            </button>
+          </div>
+        </form>
+        {{/settings.show_search}}
+
+        <div class="flex shrink-0 items-center justify-end gap-1">
+
+          <!-- Mobile search (opens modal) -->
+          {{#settings.show_search}}
+          <button
+            data-qb-element="show_search"
+            @click="$store.search.showSearch(); $nextTick(() => document.getElementById('searchInput').focus());"
+            aria-label="{{#lang}}Search{{/lang}}"
+            class="header-icon-btn px-2 lg:hidden">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-6 w-6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+            </svg>
+          </button>
+          {{/settings.show_search}}
+
+          <!-- Login -->
+          {{#shop.login_active}}
+          <a data-qb-element="show_login" href="{{login_endpoint}}"
+            aria-label="{{#user.logged_in}}{{#lang}}Account{{/lang}}{{/user.logged_in}}{{^user.logged_in}}{{#lang}}Login{{/lang}}{{/user.logged_in}}"
+            class="header-icon-btn hidden px-2 lg:flex">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-6 w-6 lg:h-7 lg:w-7">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0012 15.75a7.488 7.488 0 00-5.982 2.975m11.963 0a9 9 0 10-11.963 0m11.963 0A8.966 8.966 0 0112 21a8.966 8.966 0 01-5.982-2.275M15 9.75a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </a>
+          {{/shop.login_active}}
+
+          <!-- Wishlist -->
+          {{#shop.app.wishlists}}
+          <a href="{{wishlist_endpoint}}"
+            aria-label="{{#lang}}Wishlist{{/lang}}"
+            class="header-icon-btn hidden px-2 lg:flex">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-6 w-6 lg:h-7 lg:w-7">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+            </svg>
+          </a>
+          {{/shop.app.wishlists}}
+
+          <!-- Settings -->
+          {{#var_if}}{{shop.has_multilanguages}}{{shop.taxtoggle_active}}{{shop.cconverter_active}}==display:none|save:hide_settings{{/var_if}}
+          <button @click="$store.settings.showSettings()" aria-label="{{#lang}}Settings{{/lang}}"
+            class="header-icon-btn hidden px-2 lg:flex"
+            style="{{#var_get}}hide_settings{{/var_get}}">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-6 w-6 lg:h-7 lg:w-7">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </button>
+
+          <!-- Cart -->
+          {{^user.logged_out_hide_add_to_cart}}
+          <button @click="$store.cart.toggleCart()" aria-label="{{#lang}}Cart{{/lang}}"
+            class="header-icon-btn relative px-2">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-6 w-6 lg:h-7 lg:w-7">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"></path>
+            </svg>
+            <template x-if="$store.cart.totalQuantity > 0">
+              <span x-text="$store.cart.totalQuantity" class="cart-bubble absolute flex items-center justify-center -top-2 -right-0.5 h-5 w-5 border-2 border-header bg-primary text-white font-bold text-xs rounded-full"></span>
+            </template>
+          </button>
+          {{/user.logged_out_hide_add_to_cart}}
+
+          <!-- Mobile menu -->
+          <div class="flex lg:hidden -mr-1">
+            <button @click="navMenuOpen = !navMenuOpen" aria-label="{{#lang}}Menu{{/lang}}"
+              class="header-icon-btn px-2">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M3.5 7C3.22386 7 3 6.77614 3 6.5C3 6.22386 3.22386 6 3.5 6H20.5C20.7761 6 21 6.22386 21 6.5C21 6.77614 20.7761 7 20.5 7H3.5ZM3.5 12C3.22386 12 3 11.7761 3 11.5C3 11.2239 3.22386 11 3.5 11H20.5C20.7761 11 21 11.2239 21 11.5C21 11.7761 20.7761 12 20.5 12H3.5ZM3 16.5C3 16.7761 3.22386 17 3.5 17H20.5C20.7761 17 21 16.7761 21 16.5C21 16.2239 20.7761 16 20.5 16H3.5C3.22386 16 3 16.2239 3 16.5Z" fill="currentColor"></path>
+              </svg>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Bottom row: navigation + hotline (desktop) -->
+  <nav class="header-bottom-nav hidden lg:block text-navbar border-t border-accent/30">
+    <div class="container mx-auto flex items-center justify-between gap-6 px-4 py-2.5">
+      <div class="header-nav-row min-w-0 flex-1 overflow-x-auto">
+        {{>nav_top}}
+      </div>
+      <p class="header-hotline shrink-0 whitespace-nowrap text-sm">
+        {{#lang}}Hotline{{/lang}}:
+        {{#shop.phone}}
+        <a href="tel:{{shop.phone}}" class="transition duration-200 hover:opacity-80">{{shop.phone}}</a>
+        {{/shop.phone}}
+        {{^shop.phone}}
+        <span>(0123) 456 798</span>
+        {{/shop.phone}}
+      </p>
+    </div>
+  </nav>
+
+  {{>nav_mobile}}
+  {{>settings_modal}}
+  {{>search_modal}}
+</header>
