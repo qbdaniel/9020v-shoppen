@@ -1,6 +1,6 @@
-# quick9020
+# 9020v-shoppen
 
-Local Quickbutik workspace for template development (shop **Daniel.ForThePeople**, template `lejon-46`).
+Local Quickbutik workspace for template development (shop **Daniel.ForThePeople** / `9020V`, template `lejon-46`).
 
 ## Setup
 
